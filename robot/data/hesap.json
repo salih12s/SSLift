@@ -1,0 +1,439 @@
+{
+ "tekerlek yükü": {
+  "boş": {
+   "yük tekerleri kg": 24,
+   "yan tekerler kg": 93,
+   "tahrik kg": 242
+  },
+  "yüklü": {
+   "yük tekerleri kg": 1078,
+   "yan tekerler kg": 327,
+   "tahrik kg": 454
+  },
+  "yüklü, palet 60 mm önde": {
+   "yük tekerleri kg": 1144,
+   "yan tekerler kg": 261,
+   "tahrik kg": 454
+  }
+ },
+ "paylar": {
+  "yan tekerler yere basıyor, boş": {
+   "pay": 3.05,
+   "istenen": 1,
+   "not": "en az 300 N"
+  },
+  "yan tekerler yere basıyor, yüklü": {
+   "pay": 10.7,
+   "istenen": 1,
+   "not": "en az 300 N"
+  },
+  "yan tekerler yere basıyor, yüklü, palet 60 mm önde": {
+   "pay": 8.54,
+   "istenen": 1,
+   "not": "en az 300 N"
+  },
+  "yük tekeri taşıma": {
+   "pay": 1.47,
+   "istenen": 1.2,
+   "not": "Blickle 80x70, 630 kg, yük 50 mm yanda"
+  },
+  "tahrik taşıma": {
+   "pay": 1.23,
+   "istenen": 1.2,
+   "not": "HW210 700 kg"
+  },
+  "devrilme yüklü, fren (gövde önde)": {
+   "pay": 7.36,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "devrilme yüklü, fren (çatal önde)": {
+   "pay": 2.5,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "devrilme yüklü, dönüş 0,6 m/s2": {
+   "pay": 1.82,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "devrilme yüklü, uzun yük (ağırlık merkezi 1,2 m) dönüş 0,5 m/s2": {
+   "pay": 1.66,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "devrilme boş, fren (çatal önde)": {
+   "pay": 6.91,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "devrilme boş, dönüş 1,5 m/s2": {
+   "pay": 3.24,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "sürekli çekiş, yüklü %2 yokuş": {
+   "pay": 1.17,
+   "istenen": 1.1,
+   "not": "640 N, motor 748 N"
+  },
+  "kalkış, motor zorlanması": {
+   "pay": 1.56,
+   "istenen": 1.3,
+   "not": "1199 N, kısa süre 2,5 kat (A)"
+  },
+  "kalkış, yere tutunma": {
+   "pay": 1.67,
+   "istenen": 1.1,
+   "not": "tutunma 0,45"
+  },
+  "fren yokuşta tutar": {
+   "pay": 4.29,
+   "istenen": 2,
+   "not": ""
+  },
+  "koruma alanı sığıyor, yüklü, gövde önde": {
+   "pay": 2.03,
+   "istenen": 1.0,
+   "not": ""
+  },
+  "koruma alanı sığıyor, boş, gövde önde": {
+   "pay": 4.0,
+   "istenen": 1.0,
+   "not": ""
+  },
+  "koruma alanı sığıyor, boş, çatal önde": {
+   "pay": 2.72,
+   "istenen": 1.0,
+   "not": ""
+  },
+  "çekme çubuğu gözü": {
+   "pay": 3.41,
+   "istenen": 1.5,
+   "not": "104 MPa"
+  },
+  "çekme çubuğu yorulma": {
+   "pay": 1.76,
+   "istenen": 1.1,
+   "not": "sınıf 90"
+  },
+  "çubuk pimi kesme": {
+   "pay": 6.69,
+   "istenen": 1.5,
+   "not": "61 MPa, iki yandan tutuluyor"
+  },
+  "çubuk pimi eğilme": {
+   "pay": 2.78,
+   "istenen": 1.5,
+   "not": "251 MPa"
+  },
+  "kaldırma kolu eğilme": {
+   "pay": 4.74,
+   "istenen": 1.5,
+   "not": "148 MPa, S700 çelik"
+  },
+  "teker mili eğilme": {
+   "pay": 12.16,
+   "istenen": 1.5,
+   "not": "58 MPa"
+  },
+  "kol mili kesme": {
+   "pay": 5.42,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "çatal duvarında mil ezilmesi": {
+   "pay": 4.02,
+   "istenen": 1.5,
+   "not": "132 MPa"
+  },
+  "çatal, düz bölüm": {
+   "pay": 3.88,
+   "istenen": 1.5,
+   "not": "92 MPa, x 445, 1.77 kNm"
+  },
+  "çatal yorulma, düz bölüm": {
+   "pay": 1.87,
+   "istenen": 1.1,
+   "not": "sınıf 71 kaynak"
+  },
+  "çatal, pencere bölüm": {
+   "pay": 6.74,
+   "istenen": 1.5,
+   "not": "53 MPa, x -410, -0.76 kNm"
+  },
+  "çatal yorulma, pencere bölüm": {
+   "pay": 3.91,
+   "istenen": 1.1,
+   "not": "sınıf 71 kaynak"
+  },
+  "çatal, takviyeli bölüm": {
+   "pay": 3.63,
+   "istenen": 1.5,
+   "not": "98 MPa, x 0, 2.4 kNm"
+  },
+  "çatal yorulma, takviyeli bölüm": {
+   "pay": 2.38,
+   "istenen": 1.1,
+   "not": "sınıf 71 kaynak"
+  },
+  "kaldırma kızağı ortası": {
+   "pay": 7.95,
+   "istenen": 1.5,
+   "not": "45 MPa"
+  },
+  "kızak yorulma": {
+   "pay": 3.68,
+   "istenen": 1.1,
+   "not": "sınıf 71"
+  },
+  "yan pabuç basıncı": {
+   "pay": 1.69,
+   "istenen": 1.5,
+   "not": "12 MPa, dökme poliamid 20 MPa (A)"
+  },
+  "ray sırtı, yan yük": {
+   "pay": 5.72,
+   "istenen": 1.5,
+   "not": "62 MPa"
+  },
+  "makara mili": {
+   "pay": 11.79,
+   "istenen": 1.5,
+   "not": "makarada 3.1 kN"
+  },
+  "ray kolu yatağı kökü": {
+   "pay": 4.94,
+   "istenen": 1.5,
+   "not": "72 MPa"
+  },
+  "ray kolu yatağı oluğu": {
+   "pay": 2.27,
+   "istenen": 1.5,
+   "not": "156 MPa"
+  },
+  "ray kolu yatağı yorulma": {
+   "pay": 2.29,
+   "istenen": 1.1,
+   "not": "sınıf 71"
+  },
+  "silindir ayağı": {
+   "pay": 23.25,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "şasi yan sacları": {
+   "pay": 15.24,
+   "istenen": 1.5,
+   "not": ""
+  },
+  "tahrik kolu kulağı": {
+   "pay": 5.29,
+   "istenen": 1.5,
+   "not": "67 MPa"
+  },
+  "kaldırma mili burkulma": {
+   "pay": 121.58,
+   "istenen": 5,
+   "not": ""
+  },
+  "pompa basıncı": {
+   "pay": 1.91,
+   "istenen": 1.25,
+   "not": "84 bar"
+  },
+  "pompa gücü": {
+   "pay": 1.12,
+   "istenen": 1.05,
+   "not": "717 W"
+  },
+  "yağ deposu": {
+   "pay": 4.43,
+   "istenen": 2,
+   "not": "0.23 l"
+  },
+  "pompa gücü, palet 50 mm yanda": {
+   "pay": 1.03,
+   "istenen": 1.0,
+   "not": "778 W"
+  },
+  "katı model: kol": {
+   "pay": 1.38,
+   "istenen": 1.2,
+   "not": "509 MPa, yalnız köşede"
+  },
+  "katı model: çubuk": {
+   "pay": 1.43,
+   "istenen": 1.2,
+   "not": "488 MPa, delik kenarında"
+  },
+  "katı model: çatal ve kızak": {
+   "pay": 1.15,
+   "istenen": 1.1,
+   "not": "310 MPa, yalnız köşede"
+  },
+  "katı model: kol yorulma": {
+   "pay": 1.29,
+   "istenen": 1.1,
+   "not": "S700, işlenmiş"
+  },
+  "katı model: çubuk yorulma": {
+   "pay": 1.34,
+   "istenen": 1.1,
+   "not": "S700, işlenmiş"
+  },
+  "katı model: çatal deliği yorulma": {
+   "pay": 1.5,
+   "istenen": 1.1,
+   "not": "S355, işlenmiş"
+  },
+  "katı model: makara mili yorulma": {
+   "pay": 2.19,
+   "istenen": 1.1,
+   "not": "299 MPa, S700, işlenmiş"
+  },
+  "katı model: kesim kenarı yorulma": {
+   "pay": 1.49,
+   "istenen": 1.1,
+   "not": "155 MPa, yer [612, 204, 51], sınıf 125"
+  },
+  "katı model: kaynak yorulma": {
+   "pay": 1.13,
+   "istenen": 1.1,
+   "not": "148 MPa, yer [-470, 257, 82], sınıf 90"
+  },
+  "motor ısınması (etkin kuvvet)": {
+   "pay": 4.07,
+   "istenen": 1.3,
+   "not": "184 N"
+  },
+  "pompa çalışma oranı %10": {
+   "pay": 4.38,
+   "istenen": 1.2,
+   "not": "%2.3"
+  },
+  "akü akımı": {
+   "pay": 1.57,
+   "istenen": 1.3,
+   "not": "64 A, hepsi birden"
+  }
+ },
+ "yan teker başına gereken kg": 320,
+ "fren": {
+  "kuvvet N": 1567,
+  "yüklü m/s2": 0.99,
+  "boş m/s2": 3.08
+ },
+ "durma": {
+  "yüklü, gövde önde": {
+   "hız m/s": 1.2,
+   "durma mm": 1310,
+   "koruma alanı mm": 1475,
+   "tarayıcının kalan görüşü mm": 3000
+  },
+  "boş, gövde önde": {
+   "hız m/s": 1.2,
+   "durma mm": 584,
+   "koruma alanı mm": 749,
+   "tarayıcının kalan görüşü mm": 3000
+  },
+  "boş, çatal önde": {
+   "hız m/s": 1.0,
+   "durma mm": 449,
+   "koruma alanı mm": 614,
+   "tarayıcının kalan görüşü mm": 1672
+  },
+  "yüklü, çatal önde": {
+   "hız m/s": 0.3,
+   "durma mm": 140,
+   "koruma alanı mm": 305,
+   "tarayıcının kalan görüşü mm": null
+  }
+ },
+ "kaldırma kolu": {
+  "teker yükü bir yanda kN": 7.7,
+  "çekme çubukları kN": 37.4
+ },
+ "çatal": {
+  "en yüksek gerilme MPa": {
+   "düz": 92,
+   "pencere": 53,
+   "takviyeli": 98
+  },
+  "zemin 4 mm eğriyken teker yükü değişimi kg": 108,
+  "orta sehim mm (kaba)": 1.0
+ },
+ "kızak makarası kN": 3.1,
+ "kızak yan pabucu kN": 8.4,
+ "kaldırma": {
+  "basınç bar": 84,
+  "süre s": 4.4,
+  "hız mm/s": 26,
+  "güç W": 717
+ },
+ "katı model": {
+  "kaldırma kolu MPa": 509,
+  "çekme çubuğu MPa": 488,
+  "çatal delik kenarı MPa": 310,
+  "çatal ve kızak, en yüksek köşe MPa": 200,
+  "kaynak dikişi (darbesiz) MPa": 148,
+  "kaynak yeri": [
+   -470,
+   257,
+   82
+  ],
+  "çatal ucu sehimi mm": 8.37
+ },
+ "akü": {
+  "palet başına Wh": 18.8,
+  "palet başına s": 193,
+  "saatte palet": 18.7,
+  "süre saat": 12.3,
+  "24 V hattı W": 144
+ },
+ "yorulma varsayımı": {
+  "kaldırma sayısı": 400000,
+  "palet dağılımı (oran, kg)": [
+   [
+    0.2,
+    1500
+   ],
+   [
+    0.4,
+    1000
+   ],
+   [
+    0.4,
+    600
+   ]
+  ]
+ },
+ "kütle": {
+  "robot kg": 364,
+  "yüklü kg": 1864
+ },
+ "palete giriş": {
+  "EPAL 1, 800 mm kenar": {
+   "side_mm": 29,
+   "left_after_docking_error_mm": 8.5,
+   "above_mm": 15,
+   "above_after_floor_mm": 11
+  },
+  "EPAL 3, 1000 mm kenar": {
+   "side_mm": 29,
+   "left_after_docking_error_mm": 8.5,
+   "above_mm": 14,
+   "above_after_floor_mm": 10
+  },
+  "ISO 6780 alt sınır": {
+   "side_mm": 29,
+   "left_after_docking_error_mm": 8.5,
+   "above_mm": 13,
+   "above_after_floor_mm": 9
+  }
+ },
+ "dönüş": {
+  "dönme yarıçapı mm": 1923,
+  "boy mm": 2050
+ }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>SSLift: yerden palet alan robot</title>
+<meta name="claude:search" content="Interactive 3D design of a low heavy-duty mobile robot for factories. Press a button to watch its two flat forks slide under a pallet on the floor, lift it and carry it away, or take the covers off to see the drive, battery and lift linkage. Dark studio look, red and black robot, text in Turkish. Also: pallet AMR, AGV, pallet entry clearance, wiring diagram.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--panel:#14171c;--line:#2a2f37;--ink:#f3f4f6;--soft:#b4bac4;--red:#ff4140}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header,main>section{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header{padding-top:26px;padding-bottom:14px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px;font-weight:700}
+p{margin:0;max-width:68ch;color:var(--soft)}
+#stage{position:relative;height:min(70vh,680px);min-height:400px;background:radial-gradient(ellipse at 50% 35%,#2a2e36,#0c0e12 75%);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#tags[hidden]{display:none}#tags span{position:absolute;left:0;top:0;font-size:13px;font-weight:500;white-space:nowrap;padding:3px 9px;border-radius:5px;background:#07080ad9;pointer-events:none}
+#tags span::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:var(--h,22px);background:#fff9}
+#bar{background:var(--panel);border-block:1px solid var(--line)}
+#bar>div{max-width:1240px;margin:auto;padding:14px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.set{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Manrope,system-ui,sans-serif;color:var(--ink);background:#23272e;border:1px solid #3a404a;border-radius:7px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{background:#2e333c}button[aria-pressed=true],#go{background:#d92020;border-color:#d92020;color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft)}output{color:var(--ink);font-weight:700;width:4.2em;font-variant-numeric:tabular-nums}
+input{width:190px;height:44px;accent-color:var(--red)}
+main>section{padding-block:clamp(30px,4vw,54px)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px 28px;margin:0}
+dt{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.02em}dd{margin:4px 0 0;color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 56px}
+ul{margin:0;padding:0;list-style:none}li{padding:11px 0;border-top:1px solid var(--line);color:var(--soft)}li b{color:var(--ink)}
+#say{position:absolute;left:max(16px,3vw);top:16px;color:var(--ink);font-weight:700;background:#07080ad9;padding:7px 14px;border-radius:7px}#say small{display:block;font-weight:500;font-size:13px;color:var(--soft)}svg{display:block;width:100%;height:auto;margin:0 0 14px}section>p,.two p{margin-top:12px}.scroll{overflow-x:auto}.wide svg{min-width:860px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}thead th{border:0;color:var(--soft);font-weight:500}tbody th{font-weight:600}
+@media(max-width:600px){#tags{display:none}#stage{height:56vh}label{width:100%;justify-content:space-between}input{width:45%}}
+</style></head><body>
+<header><h1>SSLift: yerden palet alan robot</h1><p>Alçak bir gövde ve iki yassı çatal. Yerdeki paletin altına girer, kaldırır ve götürür. Ölçüler gerçek paletlere ve satılan parçalara göre hesaplandı, robot henüz üretilmedi.</p></header>
+<div id="stage"><canvas id="view" aria-label="Robotun 3B modeli. Sürükleyerek döndürün."></canvas><div id="tags"></div><p id="say" role="status" hidden></p><div id="wait">Model yükleniyor</div></div>
+<div id="bar"><div>
+<button id="go">Paleti al ve götür</button>
+<div class="set"><button id="open" aria-pressed="false">Kapakları aç</button><button id="load" aria-pressed="true">Palet</button></div>
+<button id="film">Simülasyondaki koşuyu izle</button>
+<label>Kaldırma <input id="up" type="range" min="0" max="115" value="0"><output id="upv">0 mm</output></label>
+</div></div>
+<main>
+<section><dl>
+<div><dt>1.500 kg</dt><dd>taşıma hedefi, palet dahil</dd></div>
+<div><dt>85 mm</dt><dd>çatal inikken, palet boşluğu 100 mm</dd></div>
+<div><dt>115 mm</dt><dd>kaldırma, yaklaşık 4,4 saniyede</dd></div>
+<div><dt>205 × 80 × 32 cm</dt><dd>boy, en, gövde yüksekliği</dd></div>
+<div><dt>364 kg</dt><dd>robotun hesaplanan ağırlığı</dd></div>
+<div><dt>12 saat</dt><dd>tek şarjla, saatte yaklaşık 19 palet</dd></div>
+</dl></section>
+<section class="two">
+<div><h2>Gerçek palete giriyor mu?</h2><svg viewBox="-440 0 880 262" role="img" aria-label="Çatalların palet boşluğundaki yeri" font-family="Manrope,system-ui,sans-serif"><rect x="-440" y="200" width="880" height="3" fill="#4a515c"/><rect x="-400" y="100" width="100" height="100" fill="#b98a55"/><rect x="-72.5" y="100" width="145" height="100" fill="#b98a55"/><rect x="300" y="100" width="100" height="100" fill="#b98a55"/><rect x="-400" y="78" width="800" height="22" fill="#b98a55"/><rect x="-400.0" y="56" width="145" height="22" fill="#b98a55"/><rect x="-222.5" y="56" width="100" height="22" fill="#b98a55"/><rect x="-72.5" y="56" width="145" height="22" fill="#b98a55"/><rect x="122.5" y="56" width="100" height="22" fill="#b98a55"/><rect x="255.0" y="56" width="145" height="22" fill="#b98a55"/><rect x="106" y="115" width="160" height="55" rx="5" fill="#d92020"/><rect x="151" y="120" width="70" height="80" rx="4" fill="#e0752e"/><rect x="-266" y="115" width="160" height="55" rx="5" fill="#d92020"/><rect x="-221" y="120" width="70" height="80" rx="4" fill="#e0752e"/><text x="186" y="226" fill="#f3f4f6" text-anchor="middle" font-size="19" font-weight="600">160</text><text x="-186" y="226" fill="#f3f4f6" text-anchor="middle" font-size="19" font-weight="600">160</text><text x="0" y="155" fill="#f3f4f6" text-anchor="middle" font-size="19" font-weight="600">145</text><text x="-350" y="155" fill="#f3f4f6" text-anchor="middle" font-size="19" font-weight="600">100</text><text x="350" y="155" fill="#f3f4f6" text-anchor="middle" font-size="19" font-weight="600">100</text><path d="M72.5 212H300M72.5 206v12M300 206v12" stroke="#b4bac4" stroke-width="1.5" fill="none" transform="translate(0 26)"/><text x="186" y="258" fill="#b4bac4" text-anchor="middle" font-size="19" font-weight="600">boşluk 227,5</text><text x="0" y="40" fill="#b4bac4" text-anchor="middle" font-size="19" font-weight="600">EPAL 1 palet, 800 mm kenardan bakış (mm)</text></svg><p>Çatal ölçüsü fabrikalardaki transpaletlerle aynı düzende: 160 mm geniş, inikken 85 mm. Palet ölçüleri EPAL'in kendi çizimlerinden, en kötü tolerans alındı.</p></div>
+<div><h2>Kalan boşluk</h2><div class="scroll"><table><thead><tr><th scope="col">Palet</th><th scope="col">Yanda</th><th scope="col">Yanaşma hatasıyla</th><th scope="col">Üstte</th></tr></thead><tbody><tr><th scope="row">EPAL 1, 800 mm kenar</th><td>29 mm</td><td>8,5 mm</td><td>11 mm</td></tr><tr><th scope="row">EPAL 3, 1000 mm kenar</th><td>29 mm</td><td>8,5 mm</td><td>10 mm</td></tr><tr><th scope="row">ISO 6780 alt sınır</th><td>29 mm</td><td>8,5 mm</td><td>9 mm</td></tr></tbody></table></div>
+<p>Yanaşma hatası 10 mm ve 1 derece, zemin farkı 4 mm alındı. Uzun kenardan ve alt tahtası çatalın önünü kesen paletlere giremez.</p></div>
+</section>
+<section class="two">
+<div><h2>Nasıl kaldırıyor?</h2><ul>
+<li><b>Tek silindir</b> öndeki kızağı iki çatalla birlikte yukarı iter (84 bar).</li>
+<li><b>Çekme çubukları</b> çatalın içinden geçer, uçtaki tekerleri aynı anda aşağı bastırır. Çatal hep düz kalkar.</li>
+<li><b>Yük tekerleri</b> 1.078 kg taşır, yan tekerler 327 kg, tahrik 454 kg.</li>
+<li><b>Tahrik tekeri</b> yük arttıkça yere daha sıkı basar, bu yüzden kaymadan çeker ve fren yapar.</li>
+</ul></div>
+<div><h2>Henüz bilinmeyenler</h2><ul>
+<li>Her şey hesap ve simülasyon. Robot üretilmedi, hiçbir parça denenmedi.</li>
+<li>Palet yüklüyken çatal tarafını güvenlik tarayıcısı göremez. Çatal ucundaki mesafe sensörleri yakını görür ama güvenlik sensörü sayılmaz. O yöne en çok 0,3 m/s ile gider.</li>
+<li>Durmadan robota yürüyen birine robot çok yavaşlamış da olsa değebiliyor.</li>
+<li>Boşken yanları ve arkayı tamamen görür. Yalnız çatalların arasında, gövdenin dibinde 21 cm'lik bir yer kör kalıyor.</li>
+<li>Güvenlik standardı (ISO 3691-4) okunmadı, belgelendirme yapılmadı.</li>
+</ul></div>
+</section>
+<section><h2>Simülasyon ne gösterdi?</h2><dl>
+<div><dt>100 / 100</dt><dd>rastgele taşıma işi başarıyla bitti</dd></div>
+<div><dt>40 / 40</dt><dd>kötü kamera, kaygan ve daha eğimli zemin</dd></div>
+<div><dt>24 / 24</dt><dd>yanlış siparişte dokunmadan vazgeçti</dd></div>
+<div><dt>310 MPa</dt><dd>çatal ve kızakta en yüksek gerilme, çeliğin sınırı 355</dd></div>
+</dl><p>Her işte palet, yük, zemin ve kamera hatası baştan rastgele seçildi. Robot paleti kendi kamerasıyla buldu, altına girdi, kaldırdı, dönüşlü bir yoldan götürüp bıraktı. Bu bir bilgisayar denemesi, gerçek robotla yapılmadı.</p></section>
+<section><h2>Elektrik şeması</h2><div class="scroll wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 590" font-family="Manrope,system-ui,sans-serif" role="img" aria-label="SSLift elektrik şeması"><rect width="1180" height="590" fill="#14171c"/>
+<polyline points="180,81 230,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="390,81 440,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="415,81 415,181 440,181" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="415,181 415,281 440,281" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="620,81 690,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="655,81 655,161 690,161" fill="none" stroke="#ff6a5e" stroke-width="3" />
+<polyline points="880,81 950,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="880,161 915,161 915,111 950,111" fill="none" stroke="#ff6a5e" stroke-width="3" />
+<polyline points="620,181 640,181 640,241 950,241" fill="none" stroke="#ff6a5e" stroke-width="4" />
+<polyline points="620,281 640,281 640,331 690,331" fill="none" stroke="#f2b705" stroke-width="3" />
+<polyline points="620,281 640,281 640,421 690,421" fill="none" stroke="#f2b705" stroke-width="3" />
+<polyline points="880,331 950,331" fill="none" stroke="#f2b705" stroke-width="3" />
+<polyline points="230,441 200,441 200,121 505,121 505,112" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="390,441 415,441 415,341 600,341 600,212" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="180,361 205,361 205,430 230,430" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="180,441 230,441" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="180,521 205,521 205,452 230,452" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="690,441 390,461" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="950,421 880,421" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="785,390 785,372 668,372 668,95 690,95" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<g><rect x="20" y="50" width="160" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="100.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Akü</text><text x="100.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">51,2 V, 105 Ah</text></g>
+<g><rect x="230" y="50" width="160" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="310.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Ana sigorta</text><text x="310.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">63 A, 16 mm²</text></g>
+<g><rect x="440" y="50" width="180" height="62" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="530.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">K1 ve K2</text><text x="530.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">hareketi keser</text></g>
+<g><rect x="440" y="150" width="180" height="62" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="530.0" y="177" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">K3</text><text x="530.0" y="197" text-anchor="middle" fill="#c3c9d2" font-size="13">kaldırmayı keser</text></g>
+<g><rect x="440" y="250" width="180" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="530.0" y="277" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">48/24 V çevirici</text><text x="530.0" y="297" text-anchor="middle" fill="#c3c9d2" font-size="13">240 W, 10 A sigorta</text></g>
+<g><rect x="690" y="50" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Yürüme sürücüsü</text><text x="785.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">50 A sigorta</text></g>
+<g><rect x="690" y="130" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="157" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Yön sürücüsü</text><text x="785.0" y="177" text-anchor="middle" fill="#c3c9d2" font-size="13">10 A sigorta</text></g>
+<g><rect x="950" y="50" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">HW210 tahrik</text><text x="1055.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">1 kW, fren, yön motoru</text></g>
+<g><rect x="950" y="210" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="237" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Hidrolik ünite</text><text x="1055.0" y="257" text-anchor="middle" fill="#c3c9d2" font-size="13">0,8 kW, 30 A sigorta</text></g>
+<g><rect x="690" y="300" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="327" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Fren, ışık, ses</text><text x="785.0" y="347" text-anchor="middle" fill="#c3c9d2" font-size="13">24 V</text></g>
+<g><rect x="950" y="300" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="327" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Sensörler</text><text x="1055.0" y="347" text-anchor="middle" fill="#c3c9d2" font-size="13">basınç, yükseklik</text></g>
+<g><rect x="690" y="390" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="417" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Bilgisayar</text><text x="785.0" y="437" text-anchor="middle" fill="#c3c9d2" font-size="13">yolu ve paleti bulur</text></g>
+<g><rect x="950" y="390" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="417" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Palet kamerası</text><text x="1055.0" y="437" text-anchor="middle" fill="#c3c9d2" font-size="13">kızağın önünde</text></g>
+<g><rect x="20" y="330" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="100.0" y="357" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">3 tarayıcı</text><text x="100.0" y="377" text-anchor="middle" fill="#c3c9d2" font-size="13">çevreyi görür</text></g>
+<g><rect x="20" y="410" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="100.0" y="437" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">2 acil stop</text><text x="100.0" y="457" text-anchor="middle" fill="#c3c9d2" font-size="13">iki yanda</text></g>
+<g><rect x="20" y="490" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="100.0" y="517" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">2 çatal ucu</text><text x="100.0" y="537" text-anchor="middle" fill="#c3c9d2" font-size="13">yakını görür</text></g>
+<g><rect x="230" y="410" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="310.0" y="437" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Güvenlik</text><text x="310.0" y="457" text-anchor="middle" fill="#c3c9d2" font-size="13">Flexi Soft</text></g>
+<polyline points="440,540 490,540" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<text x="500" y="545" fill="#c3c9d2" font-size="13">48 V güç</text>
+<polyline points="590,540 640,540" fill="none" stroke="#f2b705" stroke-width="3" />
+<text x="650" y="545" fill="#c3c9d2" font-size="13">24 V</text>
+<polyline points="720,540 770,540" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="780" y="545" fill="#c3c9d2" font-size="13">sinyal ve veri</text>
+</svg></div><p>Kağıt tasarım. İnsan görüldüğünde ya da düğmeye basıldığında güvenlik birimi K1 ve K2'yi bırakır, yaylı fren robotu durdurur.</p></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{
+const r=new T.WebGLRenderer({canvas:$('view'),antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,50,30000);
+scene.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;scene.environmentIntensity=.42;
+const sun=new T.DirectionalLight('#fff4e8',2.1);sun.position.set(1500,4200,2600);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=4;
+Object.assign(sun.shadow.camera,{left:-3200,right:3200,top:3000,bottom:-2600,near:300,far:11000});scene.add(sun);
+const rim=new T.DirectionalLight('#9cc4ff',.6);rim.position.set(-2500,2000,-3500);scene.add(rim);
+const world=new T.Group();world.rotation.x=-Math.PI/2;scene.add(world); // CAD axes: X along the forks, Y left, Z up
+const M=(color,metalness,roughness,more={})=>new T.MeshPhysicalMaterial({color,metalness,roughness,...more});
+const mats={red:M('#a3070d',.1,.36,{clearcoat:.5,clearcoatRoughness:.3}),graphite:M('#2a2f35',.5,.42),gunmetal:M('#4d555d',.8,.38),rubber:M('#15171a',0,.85),orange:M('#c4561a',0,.6),lens:M('#0c3a5c',.2,.05,{clearcoat:1}),tyre:M('#1c1e21',0,.7),
+steel:M('#b9c0c6',.95,.3),chrome:M('#eef2f5',1,.08),alloy:M('#8d959c',.85,.38),white:M('#f1f3f5',0,.45),black:M('#08090b',.2,.35),glass:M('#0d1822',.1,.04,{clearcoat:1}),
+yellow:M('#f2b705',0,.4),stop:M('#e01018',0,.3,{clearcoat:.6}),led:M('#ffffff',0,.3,{emissive:'#dcefff',emissiveIntensity:1.5}),screen:M('#0b2a3f',0,.15,{emissive:'#1c7fb5',emissiveIntensity:.5}),
+brass:M('#d2a24a',.95,.28),motor:M('#e08a1e',.2,.4),battery:M('#2f7fd6',.2,.4),hydro:M('#7a4fb0',.2,.4),board:M('#1d7a4b',.1,.5),wood:M('#b98a55',0,.85),standgrey:M('#c3c8cc',.3,.45),carton:M('#a9793f',0,.9),tape:M('#d8b98a',0,.4)};
+const floorAt={value:new T.Vector3()};const floorMat=M('#34363a',0,.95);floorMat.transparent=true;floorMat.onBeforeCompile=s=>{s.uniforms.uF=floorAt;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position.xy;');
+s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;uniform vec3 uF;').replace('#include <dithering_fragment>','#include <dithering_fragment>\nvec2 g=(vP+uF.xy)/1000.,q=abs(fract(g-.5)-.5)/fwidth(g);gl_FragColor.rgb+=uF.z*(1.-min(min(q.x,q.y),1.));gl_FragColor.a*=1.-smoothstep(1700.,5000.,length(vP));')};
+const floor=new T.Mesh(new T.CircleGeometry(5200,64),floorMat);floor.receiveShadow=true;world.add(floor);
+const G={};for(const k of ['robot','Base','Skin','Steer','Slot','Pair','Lift','LevF','LevR','Rod','pallet'])G[k]=new T.Group();
+world.add(G.robot,G.pallet);for(const k in G)if(k!='robot'&&k!='pallet')G.robot.add(G[k]);
+const ARM=135,PZ=37,PIV={LevF:-470,LevR:500},BAR=30,A0=Math.asin((PZ-40)/ARM),A1=Math.asin((PZ+115-40)/ARM); // same linkage as spec.py
+const barAt=a=>{const q=Math.PI/2+(A0+A1)/2-a;return[BAR*Math.cos(q),BAR*Math.sin(q)]};
+
+let rise=0,x=1600,run=null,dirty=true;const FAR=1600,GAP=15;
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=!calm;ctl.enablePan=false;ctl.enableZoom=false;ctl.maxPolarAngle=1.54;ctl.addEventListener('change',()=>dirty=true);
+r.domElement.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();cam.position.sub(ctl.target).multiplyScalar(1+e.deltaY*.004).add(ctl.target);dirty=true}},{passive:false});
+function place(){if(film){pose();return}G.robot.position.set(x,0,0);G.robot.rotation.z=G.pallet.rotation.z=0;G.Steer.position.set(0,0,0);G.Steer.rotation.z=0;linkage();const on=Math.abs(x)<5||run?.held;G.pallet.position.set(run?.held?x:0,0,on?Math.max(0,rise-GAP):0)}
+function linkage(){G.Lift.position.z=rise;const a=Math.asin((PZ+rise-40)/ARM),dx=ARM*(Math.cos(a)-Math.cos(A0)),t=a-A0,b0=barAt(A0),b=barAt(a);
+ for(const k in PIV){const px=PIV[k],c=Math.cos(t),s=Math.sin(t);G[k].rotation.y=t;G[k].position.set(px-(c*px+s*PZ),0,PZ+rise-(-s*px+c*PZ))}
+ G.Rod.position.set(b[0]-b0[0],0,rise+b[1]-b0[1]);G.Pair.position.x=G.Slot.position.x=dx;$('up').value=rise;$('upv').textContent=Math.round(rise)+' mm'}
+const WORDS={bul:'Paleti arıyor','yanaş':'Paletin önüne geliyor',gir:'Paletin altına giriyor',geri:'Geri çıkıp yeniden hizalanıyor','kaldır':'Kaldırıyor','taşı':'Paleti götürüyor','bırakmaya git':'Bırakacağı yere yanaşıyor','düzelt':'Yerini düzeltiyor',indir:'İndiriyor','çık':'Paletin altından çıkıyor',bitti:'Bitti'};
+let film=null,near=[],mark=null;const sun0=sun.position.clone();scene.add(sun.target);
+function pose(){const n=film.rows.length-1,at=Math.min(n,film.t/film.step),i=Math.min(n-1,Math.floor(at)),f=at-i,A=film.rows[i],B=film.rows[i+1],m=k=>{let d=B[k]-A[k];if(k==2||k==7)d=Math.atan2(Math.sin(d),Math.cos(d));return A[k]+d*f}; // metres and radians from the simulation
+ G.robot.position.set(m(0)*1000,m(1)*1000,0);G.robot.rotation.z=m(2);rise=Math.max(0,m(3)*1000);linkage();const a=m(4),c=900*Math.cos(a),s=900*Math.sin(a);G.Steer.position.set(900-c,-s,0);G.Steer.rotation.z=a;
+ G.pallet.position.set(m(5)*1000,m(6)*1000,Math.max(0,m(8)*1000));G.pallet.rotation.z=m(7);film.cx=G.robot.position.x+300*Math.cos(m(2));film.cy=G.robot.position.y+300*Math.sin(m(2));ground(film.cx,film.cy,.09);
+ const w=WORDS[(f<.5?A:B)[9]]||'';if(w!=film.word){film.word=w;$('say').innerHTML=`${w}<small>Simülasyon kaydı, ${film.kg} kg yük${film.speed?', 3 kat hızlı':''}</small>`}}
+function ground(a,b,line){floor.position.set(a,b,0);floorAt.value.set(a,b,line);sun.target.position.set(a,0,-b);sun.position.copy(sun0).add(sun.target.position)}
+async function play(){$('film').disabled=true;try{film0??=await(await fetch('data/kosu.json')).json()}catch(e){console.error(e);$('say').hidden=false;$('say').textContent='Koşu kaydı açılamadı.';return}finally{$('film').disabled=false}
+ stop();run=null;$('load').setAttribute('aria-pressed',true);G.pallet.visible=true;film={rows:film0['satır'],step:film0['adım'],t:0,end:(film0['satır'].length-1)*film0['adım'],speed:3,kg:film0['sonuç']['yük kg'].toLocaleString('tr-TR'),done:false,cx:0,cy:0};$('say').hidden=false;
+ for(const[a,b,c]of film0['komşu']){const g=G.pallet.clone();g.position.set(a*1000,b*1000,0);g.rotation.z=c;world.add(g);near.push(g)}
+ const[a,b,c]=film0.hedef,pts=[[-630,-430],[630,-430],[630,430],[-630,430]].map(v=>new T.Vector2(...v)),hole=new T.Path([[-600,-400],[600,-400],[600,400],[-600,400]].map(v=>new T.Vector2(...v))),sh=new T.Shape(pts);sh.holes.push(hole);mark=new T.Mesh(new T.ShapeGeometry(sh),mats.yellow);mark.position.set(a*1000,b*1000,2);mark.rotation.z=c;world.add(mark);
+ pose();home();const d=cam.position.distanceTo(ctl.target);cam.position.set(.62,.42,.66).setLength(d).add(ctl.target);ctl.update();dirty=true}
+let film0=null;
+function stop(){if(!film)return;film=null;for(const g of near)world.remove(g);near=[];if(mark){world.remove(mark);mark=null}$('say').hidden=true;ground(0,0,0);x=FAR;rise=0;run=null;place();home();dirty=true}
+function view(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
+const aim=()=>{if(film)return{x:film.cx,y:300,z:-film.cy,f:1.02};const p=$('load').getAttribute('aria-pressed')=='true';return{x:p?x*.5+300:x+430,y:p?330:120,f:(p?.84:.6)+(p?Math.min(1,Math.abs(x)/1600)*.16:0)}};let seen=null;
+function follow(){const a=aim(),q=new T.Vector3().subVectors(cam.position,ctl.target);if(seen)q.multiplyScalar(a.f/seen.f);ctl.target.set(a.x,a.y,a.z||0);cam.position.copy(ctl.target).add(q);seen=a}
+function home(){const k=Math.max(1,1.5/cam.aspect);seen=aim();ctl.target.set(seen.x,seen.y,seen.z||0);cam.position.set(-3300,1700,4300).multiplyScalar(k*seen.f*.84).add(ctl.target);ctl.update()}
+const ease=t=>t*t*(3-2*t),part=(t,a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
+function act(t){ // slide under, lift, carry the pallet out the same way
+ const m=115;x=FAR*(1-part(t,.4,3.8))+FAR*part(t,5.6,8.8);rise=part(t,4,5.2)*m;run.held=t>5.4;if(t>9)run.done=true}
+let last=0;function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);last=now;ctl.update();
+ if(film&&!film.done){film.t+=dt*film.speed;if(film.t>=film.end){film.t=film.end;film.done=true}dirty=true}
+ if(run&&!run.done){run.t+=calm?9:dt;act(run.t);dirty=true}
+ if(dirty){place();follow();r.render(scene,cam);names();dirty=false}}
+const flip=b=>{const v=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',v);return v};
+const tags=[['Akü',1259,0,285],['Tahrik ve yön motoru',900,0,292],['Hidrolik ünite',1250,307,222],['Kaldırma silindiri',668,0,225],['Bilgisayar',935,-323,242],['Yürüme sürücüsü',970,363,282],['Güvenlik tarayıcısı',778,-327,180],['Yan teker',965,-288,100],['Yük tekerleri',-335,-186,82]].map(([n,...p])=>{const e=document.createElement('span');e.textContent=n;$('tags').append(e);return[e,new T.Vector3(...p)]});
+const names=()=>{const on=!G.Skin.visible;$('tags').hidden=!on;if(!on)return;const w=stage.clientWidth,h=stage.clientHeight,at=[];for(const[e,p]of tags){const v=G.robot.localToWorld(p.clone()).project(cam);const X=(v.x+1)*w/2,Y=(1-v.y)*h/2;at.push({e,X,Y,w:e.offsetWidth})}at.sort((a,b)=>a.Y-b.Y);const set=[];for(const a of at){let H=24;while(set.some(b=>Math.abs(b.X-a.X)<(a.w+b.w)/2+8&&Math.abs(b.y-(a.Y-H))<30))H+=8;a.y=a.Y-H;set.push(a);a.e.style.setProperty('--h',H-4+'px');a.e.style.transform=`translate(${a.X}px,${a.y}px) translate(-50%,-100%)`}};
+const strip=v=>{G.Skin.visible=!v;$('open').setAttribute('aria-pressed',v);$('open').textContent=v?'Kapakları tak':'Kapakları aç';dirty=true};
+$('open').onclick=()=>strip(G.Skin.visible);$('up').oninput=e=>{stop();const v=+e.target.value;run=x>5&&run?.held?{held:true,done:true}:null;rise=v;dirty=true};
+$('film').onclick=play;$('go').onclick=()=>{stop();run={t:0,held:false};$('load').setAttribute('aria-pressed',true);G.pallet.visible=true};
+$('load').onclick=e=>{G.pallet.visible=flip(e.target);dirty=true};
+
+let shown=null;const parts=await(await fetch('model.json')).json();
+for(const p of parts){
+ let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p.v,3));geo.setIndex(p.i);geo=geo.toNonIndexed();geo.computeVertexNormals();
+ const P=geo.attributes.position,Q=geo.attributes.normal,map=new Map(),key=i=>`${P.getX(i).toFixed(1)},${P.getY(i).toFixed(1)},${P.getZ(i).toFixed(1)}`,out=[];
+ for(let i=0;i<P.count;i++){const k=key(i);(map.get(k)||map.set(k,[]).get(k)).push([Q.getX(i),Q.getY(i),Q.getZ(i)])}
+ for(let i=0;i<P.count;i++){const n=[Q.getX(i),Q.getY(i),Q.getZ(i)];let a=0,b=0,c=0;for(const m of map.get(key(i)))if(m[0]*n[0]+m[1]*n[1]+m[2]*n[2]>.82){a+=m[0];b+=m[1];c+=m[2]}const l=Math.hypot(a,b,c)||1;out.push(a/l,b/l,c/l)}
+ geo.setAttribute('normal',new T.Float32BufferAttribute(out,3));
+ const o=new T.Mesh(geo,mats[p.m]);o.castShadow=o.receiveShadow=true;G[p.g].add(o);
+}
+$('wait').remove();const ro=new ResizeObserver(()=>{view();home()});ro.observe(stage);view();
+const h=location.hash;home();
+const foto=h.match(/^#foto(-?\d+),(-?\d+),([\d.]+),(ac|kapali),(-?\d+),(\d+),(\w*)/); // picture mode for our own screenshots: angle, height angle, zoom, covers, robot x, rise, palet
+if(foto){document.body.style.cssText='overflow:hidden';stage.style.cssText='position:fixed;inset:0;height:100vh;z-index:9';strip(foto[4]=='ac');x=+foto[5];rise=+foto[6];G.pallet.visible=foto[7]=='palet';$('load').setAttribute('aria-pressed',G.pallet.visible);if(x>5&&rise>0)run={held:true,done:true};view();home();
+ const a=foto[1]*Math.PI/180,b=foto[2]*Math.PI/180,d=cam.position.distanceTo(ctl.target)/foto[3];cam.position.set(Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b)).multiplyScalar(d).add(ctl.target);ctl.update();ro.disconnect();dirty=true}
+const still=()=>h2().match(/^#kosu([\d.]+)(,tam)?/),h2=()=>location.hash;if(still()){if(still()[2]){sun.shadow.mapSize.set(1024,1024);r.setPixelRatio(1);document.body.style.cssText='overflow:hidden';stage.style.cssText='position:fixed;inset:0;height:100vh;z-index:9';view()}await play();ro.disconnect();film.speed=0;film.word='';const to=()=>{const k=still();if(k&&film){film.t=+k[1];dirty=true}};to();addEventListener('hashchange',to)} // moments of the recorded run, for our own pictures
+requestAnimationFrame(loop);
+}catch(e){console.error(e);if($('wait'))$('wait').textContent='3B model açılamadı. Tarayıcının WebGL desteği kapalı olabilir.'}
+</script></body></html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 590" font-family="Manrope,system-ui,sans-serif" role="img" aria-label="SSLift elektrik şeması"><rect width="1180" height="590" fill="#14171c"/>
+<polyline points="180,81 230,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="390,81 440,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="415,81 415,181 440,181" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="415,181 415,281 440,281" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="620,81 690,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="655,81 655,161 690,161" fill="none" stroke="#ff6a5e" stroke-width="3" />
+<polyline points="880,81 950,81" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<polyline points="880,161 915,161 915,111 950,111" fill="none" stroke="#ff6a5e" stroke-width="3" />
+<polyline points="620,181 640,181 640,241 950,241" fill="none" stroke="#ff6a5e" stroke-width="4" />
+<polyline points="620,281 640,281 640,331 690,331" fill="none" stroke="#f2b705" stroke-width="3" />
+<polyline points="620,281 640,281 640,421 690,421" fill="none" stroke="#f2b705" stroke-width="3" />
+<polyline points="880,331 950,331" fill="none" stroke="#f2b705" stroke-width="3" />
+<polyline points="230,441 200,441 200,121 505,121 505,112" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="390,441 415,441 415,341 600,341 600,212" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="180,361 205,361 205,430 230,430" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="180,441 230,441" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="180,521 205,521 205,452 230,452" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="690,441 390,461" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="950,421 880,421" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="785,390 785,372 668,372 668,95 690,95" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<g><rect x="20" y="50" width="160" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="100.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Akü</text><text x="100.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">51,2 V, 105 Ah</text></g>
+<g><rect x="230" y="50" width="160" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="310.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Ana sigorta</text><text x="310.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">63 A, 16 mm²</text></g>
+<g><rect x="440" y="50" width="180" height="62" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="530.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">K1 ve K2</text><text x="530.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">hareketi keser</text></g>
+<g><rect x="440" y="150" width="180" height="62" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="530.0" y="177" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">K3</text><text x="530.0" y="197" text-anchor="middle" fill="#c3c9d2" font-size="13">kaldırmayı keser</text></g>
+<g><rect x="440" y="250" width="180" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="530.0" y="277" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">48/24 V çevirici</text><text x="530.0" y="297" text-anchor="middle" fill="#c3c9d2" font-size="13">240 W, 10 A sigorta</text></g>
+<g><rect x="690" y="50" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Yürüme sürücüsü</text><text x="785.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">50 A sigorta</text></g>
+<g><rect x="690" y="130" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="157" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Yön sürücüsü</text><text x="785.0" y="177" text-anchor="middle" fill="#c3c9d2" font-size="13">10 A sigorta</text></g>
+<g><rect x="950" y="50" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="77" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">HW210 tahrik</text><text x="1055.0" y="97" text-anchor="middle" fill="#c3c9d2" font-size="13">1 kW, fren, yön motoru</text></g>
+<g><rect x="950" y="210" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="237" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Hidrolik ünite</text><text x="1055.0" y="257" text-anchor="middle" fill="#c3c9d2" font-size="13">0,8 kW, 30 A sigorta</text></g>
+<g><rect x="690" y="300" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="327" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Fren, ışık, ses</text><text x="785.0" y="347" text-anchor="middle" fill="#c3c9d2" font-size="13">24 V</text></g>
+<g><rect x="950" y="300" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="327" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Sensörler</text><text x="1055.0" y="347" text-anchor="middle" fill="#c3c9d2" font-size="13">basınç, yükseklik</text></g>
+<g><rect x="690" y="390" width="190" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="785.0" y="417" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Bilgisayar</text><text x="785.0" y="437" text-anchor="middle" fill="#c3c9d2" font-size="13">yolu ve paleti bulur</text></g>
+<g><rect x="950" y="390" width="210" height="62" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1055.0" y="417" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Palet kamerası</text><text x="1055.0" y="437" text-anchor="middle" fill="#c3c9d2" font-size="13">kızağın önünde</text></g>
+<g><rect x="20" y="330" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="100.0" y="357" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">3 tarayıcı</text><text x="100.0" y="377" text-anchor="middle" fill="#c3c9d2" font-size="13">çevreyi görür</text></g>
+<g><rect x="20" y="410" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="100.0" y="437" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">2 acil stop</text><text x="100.0" y="457" text-anchor="middle" fill="#c3c9d2" font-size="13">iki yanda</text></g>
+<g><rect x="20" y="490" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="100.0" y="517" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">2 çatal ucu</text><text x="100.0" y="537" text-anchor="middle" fill="#c3c9d2" font-size="13">yakını görür</text></g>
+<g><rect x="230" y="410" width="160" height="62" rx="7" fill="#4d3c06" stroke="#4a515c"/><text x="310.0" y="437" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">Güvenlik</text><text x="310.0" y="457" text-anchor="middle" fill="#c3c9d2" font-size="13">Flexi Soft</text></g>
+<polyline points="440,540 490,540" fill="none" stroke="#ff6a5e" stroke-width="5" />
+<text x="500" y="545" fill="#c3c9d2" font-size="13">48 V güç</text>
+<polyline points="590,540 640,540" fill="none" stroke="#f2b705" stroke-width="3" />
+<text x="650" y="545" fill="#c3c9d2" font-size="13">24 V</text>
+<polyline points="720,540 770,540" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="780" y="545" fill="#c3c9d2" font-size="13">sinyal ve veri</text>
+</svg>

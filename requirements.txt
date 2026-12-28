@@ -1,0 +1,7 @@
+cadquery==2.8.0
+mujoco==4.2.0
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+# only for robot/kati.py coz, and the program Gmsh in PATH:
+# pypardiso

@@ -1,0 +1,31 @@
+{
+ "koşu": 40,
+ "başarılı": 40,
+ "palete değen giriş": 0,
+ "komşuya değen": 0,
+ "girince yan pay mm": {
+  "en az": 13.7,
+  "ortalama": 25.3
+ },
+ "bırakma hatası mm": {
+  "ortalama": 16.9,
+  "en çok": 39.3
+ },
+ "çatalda kayma mm en çok": 1.8,
+ "eğim en çok": 0.45,
+ "süre s ortalama": 72,
+ "deneme": {
+  "1": 7,
+  "2": 28,
+  "3": 5,
+  "4": 0,
+  "5": 0,
+  "6": 0
+ },
+ "yük kg": [
+  112,
+  1371
+ ],
+ "yük ölçme hatası kg en çok": 18.0,
+ "başarısız": []
+}
