@@ -27,7 +27,7 @@ for k, (a, f, w) in LINES.items():
     assert a < f and a < AMP[w], (k, a, f, AMP[w])
     assert f <= AMP[w] or k == "şarj", (k, f, AMP[w])  # the charge line is watched by the charger itself, see the open points
 # what each device may be fed with, volt: (lowest, highest), fed from the battery or from 24 V
-FEED = [("Yürüme sürücüsü FD144S", 24, 70, 48), ("Yön sürücüsü FD124S", 24, 70, 48), ("24 V çevirici DDR-240C-24", 33.6, 67.2, 48), ("Akü şalteri ED125B", 0, 96, 48), ("K1, K2: C310S", 0, 60, 48), ("K3, K4: ALEV100", 12, 900, 48), ("Yarı iletken röle DRA1", 1, 100, 48),
+FEED = [("Yürüme sürücüsü FD144S", 24, 70, 48), ("Yön sürücüsü FD124S", 24, 70, 48), ("24 V çevirici DDR-240C-24", 33.6, 67.2, 48), ("Akü şalteri ED125, B seçenekli", 0, 96, 48), ("K1, K2: C310S", 0, 60, 48), ("K3, K4: ALEV100", 12, 900, 48), ("Yarı iletken röle DRA1", 1, 100, 48),
         ("Bilgisayar J4012", 19, 54, 24), ("Yönlendirici RUTX10", 9, 50, 24), ("Ağ anahtarı TSW100", 7, 57, 24), ("Tarayıcı nanoScan3", 16.8, 30, 24), ("Güvenlik Flexi Soft", 16.8, 30, 24), ("Modüller ioLogik", 12, 36, 24), ("5 V çevirici DDR-15G-5", 9, 36, 24), ("Yön açısı AHM36", 10, 30, 24), ("Hız tekeri DBV50", 7, 30, 24), ("Basınç A-10", 8, 30, 24)]
 fits = [(n, a, b, v, a <= (EMPTY if v == 48 else 24) and (FULL if v == 48 else 24) <= b, v == 24 and b < FULL) for n, a, b, v in FEED]
 assert all(f[4] for f in fits)
@@ -49,7 +49,7 @@ FOUND = [
     "Hız ölçüm tekerinin bir girişi yoktu, hız modülünün boş yarısına bağlandı.",
     "Fren direncinin ikinci teli unutulmuştu, yürüme sigortasının çıkışına bağlandı.",
     "Moxa modüllerinin uç numaraları el kitabına göre düzeltildi.",
-    "Bir uca ikiden çok tel düşen yerler vardı. X8 ve X9 dağıtım klemensleri eklendi, artık klemenslerde bir uçta en çok iki tel var. Üst kapak fişinin 1. ucu hâlâ üç telli, açık noktalarda yazıyor.",
+    "Bir uca ikiden çok tel düşen yerler vardı. X8 ve X9 dağıtım klemensleri eklendi, artık klemenslerde bir uçta en çok iki tel var.",
     "Tarayıcının ışık düzleminde hiçbir kablo geçmiyor, kablo yolları buna göre arandı.",
 ]
 STOPS = [
@@ -59,6 +59,7 @@ STOPS = [
     ("Acil stop", "iki yanda birer düğme", "K1 ve K2, elle yeniden başlatma"),
     ("K1 ya da K2 yapışırsa", "ayna kontağı", "öbürü keser, robot yeniden başlamaz"),
     ("Elektrik kesilmesi", "", "fren kendiliğinden kapanır, valf yükü tutar"),
+    ("Güvenlik durması sırasında çatal", "emniyet rölesinin dördüncü kontağı", "vananın ve pompa rölesinin elektriği kesilir, çatal olduğu yerde kalır"),
     ("Hortum kopması", "silindirin içindeki kopma vanası", "yük olduğu yerde kalır"),
     ("Fazla yük", "basınç sensörü ve emniyet valfi", "kaldırmaz, uyarır"),
 ]
@@ -70,11 +71,14 @@ for g in GROUPS:
     md += [f"## {g}", "", "| Ürün | Görevi | Adet | Açık nokta |", "|---|---|---|---|"]
     md += [f"| {f'[{p['ad']}]({p['url']})' if p['url'] else p['ad']} | {p['gorev']} | {p['adet']} | {p['acik'] or '-'} |" for p in ALL if p["grup"] == g] + [""]
 md += ["## Hatlar", "", "| Hat | En yüksek akım A | Sigorta A | Kablo mm² |", "|---|---|---|---|"] + [f"| {k} | {a:.0f} | {f} | {num(w, 1) if w % 1 else w} |" for k, (a, f, w) in LINES.items()]
-md += ["", "Yürürken kaldırma yapılmaz, bu yüzden ana hatta ikisi toplanmaz. Şarj hattını ana sigorta değil şarj cihazının kendi sınırı (25 A) korur; bu hatta ayrı 32 A sigorta konması açık nokta."]
+low = {k: a * 48 / EMPTY for k, (a, _, _) in LINES.items() if k != "şarj"}  # the same power from an empty battery
+assert all(a < LINES[k][1] and a < AMP[LINES[k][2]] for k, a in low.items()), low
+md += ["", f"Akımlar 48 V içindir. Akü en boş hâline, 40 V'a inerse yürüme {low['yürüme']:.0f} A, ana hat {low['ana hat']:.0f} A olur, yine sigortanın altında ama pay azdır. Robot o noktaya gelmeden şarja gider.", "", "Yürürken kaldırma yapılmaz, bu yüzden ana hatta ikisi toplanmaz. Şarj hattında akımı şarj cihazı sınırlar (25 A), kısa devrede ana sigorta keser. Bu hatta ayrı 32 A sigorta konması açık nokta."]
 md += ["", "## 24 V bütçesi", "", "| Tüketen | W |", "|---|---|"] + [f"| {k} | {num(v, 0 if v == int(v) else 1)} |" for k, v in LOAD.items()] + [f"| Toplam | {num(aux24)}, çevirici 240 veriyor |", "", "Değerlerin çoğu tahmin, prototipte ölçülecek."]
 md += ["", "## Gerilim uyumu", "", f"Akü boşken {num(EMPTY)} V, doluyken {num(FULL, 1)} V alındı (16 hücreden hesap, belgede yazmıyor).", "", "| Cihaz | Dayandığı V | Bağlandığı hat |", "|---|---|---|"] + [f"| {n} | {num(a, 1 if a % 1 else 0)}-{num(b, 1 if b % 1 else 0)} | {'akü' if v == 48 else '24 V'}{', aküye bağlansa yanardı' if burn and b >= 48 else ''} |" for n, a, b, v, _, burn in fits]
 md += ["", "## Çizerken bulunan uyumsuzluklar ve çözümü", ""] + [f"- {t}" for t in FOUND]
-md += ["", "## Kağıtta çözülmeyen elektrik noktaları", "", "Bağlantı listesi ikinci bir gözle, belgelerle karşılaştırılarak incelendi. Bunlar prototipten önce çözülecek.", ""] + [f"- {t}" for t in b.OPEN]
+md += ["", "## İncelemede bulunan noktalar ve çözümü", "", "Bağlantı listesi ikinci bir gözle, belgelerle karşılaştırılarak incelendi. Bulunan noktalar tasarımda böyle çözüldü. Hiçbiri daha gerçek parçayla denenmedi.", "", "| Nokta | Çözüm |", "|---|---|"] + [f"| {p} | {c} |" for p, c in b.SOLVED]
+md += ["", "## Prototipten önce kalanlar", ""] + [f"- {t}" for t in b.OPEN]
 md += ["", "## Durma yolları", "", "| Olay | Gören | Sonuç |", "|---|---|---|"] + [f"| {a} | {b or '-'} | {c} |" for a, b, c in STOPS]
 md += ["", "Standart metinleri (ISO 3691-4, ISO 13849-1) okunmadı. Güvenlik düzeyi hesaplanmadı.", "", "## Kablolar", "", f"{len(cables)} kablo ve boru, toplam {num(sum(q['boy mm'] for q in cables) / 1000)} m. Boylar çizimden, sipariş verirken %10 pay eklenmeli."]
 if tight:
@@ -90,7 +94,7 @@ mm = lambda v: f"{v:g}".replace(".", ",")
 asked = [q for q in T if q.get("soru")]
 g = ["# SSLift kablo rehberi", "", f"{len(T)} kablo, {sum(len(q['damar']) for q in T)} damar ve {len(b.BRIDGE)} kısa köprü teli. Her damarın iki ucu, rengi ve kalınlığı yazıyor.", "",
      "Kağıt üstünde denetlendi, hiçbir şey bağlanıp denenmedi. Denetim şuna bakıyor: her uç istediği gerilimi alıyor mu, iki ayrı kaynak aynı hatta birleşiyor mu, tel klemense sığıyor mu, sigorta teli koruyor mu, bir uçta ikiden çok tel var mı.", "",
-     f"Bir uca iki tel giren {len(twice)} yerde ikili yüksük kullanılır. Tabloda bu damarların yanında * var. Bu sayıya cıvataya basılan pabuçlar, çevirici sigortasının iki telli çıkışı ve üst kapak fişinin ortak uçları girmiyor, onlar tabloda \"ikinci tel\" ya da \"üçüncü tel\" diye yazıyor.", ""]
+     f"Bir uca iki tel giren {len(twice)} yerde ikili yüksük kullanılır. Tabloda bu damarların yanında * var. Bu sayıya cıvataya basılan pabuçlar ve çevirici sigortasının iki telli çıkışı girmiyor, onlar tabloda \"ikinci pabuç\" ya da \"ikinci tel\" diye yazıyor.", ""]
 g += ["## Üreticiye sorulacaklar", ""] + [f"- {q['ad']}: {q['not']}" for q in asked] + [""]
 for group in dict.fromkeys(q["grup"] for q in T):
     g += [f"## {group}", ""]
@@ -100,7 +104,7 @@ for group in dict.fromkeys(q["grup"] for q in T):
         g += [f"| {d['renk']}{' *' if d.get('iki') else ''} | {d['aUç']} | {d['bUç']} | {mm(d['mm2'])} |" for d in q["damar"]] + ["", q["uyum"] + (f" {q['not']}" if q.get("not") else ""), ""]
 g += ["## Köprü telleri", "", "| Nereden | Nereye | mm² |", "|---|---|---|"] + [f"| {b.text(x)} | {b.text(y)} | {mm(m)} |" for x, y, m in b.BRIDGE]
 g += ["", "## Uçlara takılan küçük parçalar", "", "| Parça | Bir ucu | Öbür ucu | Neden |", "|---|---|---|---|"] + [f"| {p} | {b.text(x)} | {b.text(y)} | {w} |" for x, y, p, w in b.EXTRA]
-g += ["", "## Kağıtta çözülmeyen noktalar", ""] + [f"- {t}" for t in b.OPEN]
+g += ["", "## Prototipten önce kalanlar", ""] + [f"- {t}" for t in b.OPEN]
 g += ["", "## Kaynak belgeler", ""] + [f"- [{k}]({v})" for k, v in b.KAYNAK.items()]
 (HERE / "data/kablo-rehberi.md").write_text("\n".join(g) + "\n")
 
@@ -130,10 +134,10 @@ wire("335,425 335,390 470,390 470,95 600,95 600,88", blue, 2.5, True); wire("430
 wire("730,430 712,430 712,100 760,100 760,88", green, 2.5, True); wire("712,168 760,168", green, 2.5, True)
 wire("430,440 730,440", blue, 2.5, True); wire("815,458 815,520", blue, 2.5, True); wire("730,550 690,550", blue, 2.5, True); wire("730,632 710,632 710,550", blue, 2.5, True)
 box(20, 30, 130, "Akü", "51,2 V, 105 Ah"); box(180, 30, 130, "Akü şalteri", "kırmızı düğme", CUT); box(340, 30, 130, "Ana sigorta", "63 A, 16 mm²")
-box(520, 30, 170, "K1 ve K2", "yürümeyi keser", CUT); box(520, 110, 170, "Sigorta 30 A, K3", "kaldırmayı keser", CUT); box(520, 195, 170, "K4", "şarj ucunu açar", CUT); box(520, 280, 170, "Sigorta 10 A", "24 V hattı")
+box(520, 30, 170, "K1 ve K2", "yürümeyi keser", CUT); box(520, 110, 170, "Sigorta 30 A, K3", "kaldırmayı keser", CUT); box(520, 195, 170, "K4", "akü şalteri de keser", CUT); box(520, 280, 170, "Sigorta 10 A", "24 V hattı")
 box(180, 195, 170, "Şarj kontakları", "arkada, 25 A"); box(730, 30, 170, "Sigorta, FD144S", "yürüme sürücüsü"); box(730, 110, 170, "Sigorta, FD124S", "yön sürücüsü")
 box(990, 30, 230, "HW210 tahrik", "yürüme 1 kW, yön 200 W, fren", h=76); box(990, 161, 230, "Hidrolik ünite", "0,8 kW pompa, 48 V iniş vanası"); box(730, 280, 170, "48/24 V çevirici", "240 W, 8 sigortalı yol")
-box(990, 251, 230, "Fren, ışık, ses", "freni emniyet rölesi de keser"); box(990, 333, 230, "Tarayıcılar ve Flexi Soft", "24 V", SAFE); box(990, 415, 230, "Wi-Fi ve ağ", "RUTX10, TSW100"); box(990, 497, 230, "Giriş çıkış modülleri", "ioLogik E1242, E1214"); box(990, 579, 230, "5 V çevirici", "çatal ucu, dönüş ölçer")
+box(990, 251, 230, "Fren, ışık, ses", "freni emniyet rölesi keser"); box(990, 333, 230, "Tarayıcılar ve Flexi Soft", "24 V", SAFE); box(990, 415, 230, "Wi-Fi ve ağ", "RUTX10, TSW100"); box(990, 497, 230, "Giriş çıkış modülleri", "ioLogik E1242, E1214"); box(990, 579, 230, "5 V çevirici", "çatal ucu, dönüş ölçer")
 box(20, 401, 130, "3 tarayıcı", "çevreyi görür", SAFE); box(20, 483, 130, "2 acil stop", "ve başlatma", SAFE); box(20, 565, 130, "2 hız ölçümü", "motor ve ayrı teker", SAFE)
 box(240, 425, 190, "Flexi Soft", "güvenlik kontrolcüsü", SAFE); box(730, 400, 170, "Bilgisayar", "J4012, 24 V"); box(730, 521, 170, "Kameralar", "palet ve arka"); box(730, 603, 170, "CAN sensörleri", "uçlar, dönüş, yön açısı"); box(520, 521, 170, "Moxa modülleri", "basınç, yükseklik")
 wire("40,722 85,722", red, 5); label(95, 727, "akü gücü"); wire("230,722 275,722", yellow, 4); label(285, 727, "24 V ve 5 V"); wire("430,722 475,722", blue, 2.5, True); label(485, 727, "sinyal, ağ, USB"); wire("660,722 705,722", green, 2.5, True); label(715, 727, "CAN, motor komutu")

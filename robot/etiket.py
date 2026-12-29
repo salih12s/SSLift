@@ -166,11 +166,13 @@ def draw():
                 p.box(2.6 + 4.6 * i, 28, 3, 2, (GREEN, GREEN, GREY, GREEN)[i]).text(4.1 + 4.6 * i, 32, f"I{i + 1}", 1.8)
                 p.box(2.6 + 4.6 * i, 37, 3, 2, (GREEN, GREY, GREEN, GREEN)[i]).text(4.1 + 4.6 * i, 41, f"I{i + 5}", 1.8)
                 p.box(2.6 + 4.6 * i, 46, 3, 2, (GREEN, GREEN, GREY, GREEN)[i]).text(4.1 + 4.6 * i, 50, f"Q{i + 1}", 1.8)
-    p = P("rly3", 17.6, 122, YEL)
-    p.text(8.8, 14, "RLY3", 3.6).text(8.8, 19, "OSSD1", 2.4)
+    p = P("rly3", 27.4, 122, YEL)
+    p.text(13.7, 14, "RLY3", 4.6).text(13.7, 20, "OSSD4", 3)
     for i, t in enumerate(("PWR", "IN", "OUT")):
         p.box(4, 26 + 5 * i, 3, 2, GREEN).text(11.5, 27 + 5 * i, t, 2)
-    p.box(1.5, 54, 14.6, 62, BLK).terminals(5.2, 60, 8, 7.2, True, False).terminals(12.4, 60, 8, 7.2, True, False)
+    p.box(13.6, 46, 13.2, 75, BLK)
+    for y in (50.5, 59.8, 69.1, 78.4, 94, 101.7, 109.4, 117.1):
+        p.dot(17.1, y, 1.7, METAL, GREY).dot(23.9, y, 1.7, METAL, GREY)
     for key, name, a, b in (("e1242", "E1242", "AI DI DIO", 16), ("e1214", "E1214", "DI RELAY", 18)):
         p = P(key, 27, 122, (62, 66, 70))
         p.box(0, 0, 14, 20, (190, 194, 197)).text(7, 7, name, 3.6).text(7, 14, a, 1.9)
@@ -192,12 +194,12 @@ def draw():
     p.terminals(5, 5, 2, 7, screw=True, body=(40, 140, 75)).terminals(5, 83, 2, 7, body=(40, 140, 75)).text(8.5, 24, "DDR-15", 2.8).text(8.5, 30, "24 / 5 V", 2.5).text(8.5, 35, "3 A", 2.6).box(6, 60, 4, 2.4, GREEN)
     p = P("dra1", 9.6, 87, (52, 56, 60))
     p.terminals(4.8, 5, 2, 7, True).terminals(4.8, 75, 2, 7, True).text(4.8, 40, "DRA1  100 V 6 A", 2.6, WHITE, turn=90).box(3.6, 60, 2.4, 2.4, GREEN)
-    for key, rows in (("x8", "24 24 0 0 0 BR+ BR- FR+"), ("x9", "H L 5V 5V 0 0 0 0 24 24")):
+    for key, rows in (("x8", "PE 24 24 0 0 0 BR+ BR- FR+"), ("x9", "H L 5V 5V 0 0 0 0 24 24")):
         rows = rows.split()
         p = P(key, 5.2 * len(rows), 69, (62, 66, 71))
         for i, t in enumerate(rows):
-            c, x = {"24": (150, 60, 40), "0": (50, 80, 160), "5V": (190, 110, 40)}.get(t, (150, 154, 158)), 5.2 * (i + 0.5)
-            p.box(x - 2.5, 0, 5, 69, c).text(x, 32, str(i + 1), 2.8, WHITE).text(x, 37, t, 1.8, WHITE)
+            c, x = {"24": (150, 60, 40), "0": (50, 80, 160), "5V": (190, 110, 40), "PE": (90, 150, 50)}.get(t, (150, 154, 158)), 5.2 * (i + 0.5)
+            p.box(x - 2.5, 0, 5, 69, c).text(x, 32, "PE" if t == "PE" else str(i + (key == "x9")), 2.8, WHITE).text(x, 37, t, 1.8, WHITE)
             for y in (4.5, 13.5, 55.5, 64.5):
                 p.dot(x, y, 1.5, BLK, METAL)
     p = P("ebx3", 60, 90, (196, 200, 203))
@@ -235,7 +237,7 @@ def draw():
     p = P("tahrik", 60, 30, WHITE)
     rating(p, 0, 0, 60, 30, "HW210-SM1000", ["48 V DC  1 kW", "27,43:1   6 Nm"], 5)
     p = P("ed125", 40, 20, WHITE)
-    p.text(20, 6, "ED125B-1", 4.6).text(20, 13.5, "125 A  96 V DC", 3.2)
+    p.text(20, 6, "ED125AB", 4.6).text(20, 13.5, "125 A  96 V DC", 3.2)
     p = P("jiro", 40, 32, METAL)
     p.text(20, 9, "LPMS-CANAL3", 3.6).text(20, 16, "5-18 V  CAN", 3).d.line([(8 * p.k, 26 * p.k), (18 * p.k, 26 * p.k)], fill=INK, width=8)
     p.text(23, 26, "X", 3)

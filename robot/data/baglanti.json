@@ -528,7 +528,7 @@
 {
 "ad": "Fren direnci artı",
 "tür": "48",
-"çap": 3.2,
+"çap": 3.6,
 "a": "f2",
 "aAd": "Yürüme sigortası 50 A",
 "b": "fren direnci",
@@ -540,7 +540,7 @@
 "aUç": "üst uç, ikinci pabuç",
 "b": "fren direnci.uç2",
 "bUç": "2. tel",
-"mm2": 1.5,
+"mm2": 2.5,
 "aralık": [
 "",
 "1-4"
@@ -1555,6 +1555,32 @@
 "uyum": "Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: 24 V sigortaları, 48/24 V çevirici."
 },
 {
+"ad": "Çevirici gövde hattı",
+"tür": "toprak",
+"çap": 2.8,
+"a": "ddr240",
+"aAd": "48/24 V çevirici",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "sarı/yeşil",
+"a": "ddr240.pe",
+"aUç": "TB1-1 (FG, gövde)",
+"b": "x8.PEA",
+"bUç": "PE A (toprak, raya basar)",
+"mm2": 1.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Topraklama",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gövdeye gidiyor. Klemensin tel aralığı belgede yok: 48/24 V çevirici.",
+"not": "Toprak klemensi taşıma rayına, ray da şasiye basar."
+},
+{
 "ad": "Güvenlik 24 V",
 "tür": "24",
 "çap": 2.8,
@@ -2076,7 +2102,7 @@
 "bUç": "X1 (test çıkışı)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,2-1,5"
 ]
 },
@@ -2088,7 +2114,7 @@
 "bUç": "X2 (test çıkışı)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,2-1,5"
 ]
 },
@@ -2100,7 +2126,7 @@
 "bUç": "I3 (giriş)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,2-1,5"
 ]
 },
@@ -2112,7 +2138,7 @@
 "bUç": "I4 (giriş)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,2-1,5"
 ]
 },
@@ -2124,7 +2150,7 @@
 "bUç": "I5 (giriş)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,2-1,5"
 ]
 },
@@ -2136,7 +2162,7 @@
 "bUç": "I6 (giriş)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,2-1,5"
 ]
 },
@@ -2148,7 +2174,7 @@
 "bUç": "I7 (giriş)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,2-1,5"
 ]
 }
@@ -2171,9 +2197,9 @@
 "aUç": "uç 9",
 "b": "e1214.9",
 "bUç": "9 (R0_NO)",
-"mm2": 0.75,
+"mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,13-1,31"
 ]
 },
@@ -2185,7 +2211,7 @@
 "bUç": "11 (R1_NO)",
 "mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,13-1,31"
 ]
 }
@@ -2208,9 +2234,9 @@
 "aUç": "uç 11",
 "b": "x9.7D",
 "bUç": "7D (0 V)",
-"mm2": 0.75,
+"mm2": 0.5,
 "aralık": [
-"",
+"0,2-0,5",
 "0,25-4"
 ]
 }
@@ -2308,24 +2334,38 @@
 {
 "ad": "K2 bobini",
 "tür": "güvenlik",
-"çap": 4,
-"a": "k1",
-"aAd": "K1 kontaktörü",
+"çap": 2.4,
+"a": "rly3",
+"aAd": "Emniyet rölesi",
 "b": "k2",
 "bAd": "K2 kontaktörü",
 "damar": [
 {
 "renk": "kahverengi",
-"a": "k1.bobin2/+",
-"aUç": "bobin +, ikinci fiş",
+"a": "rly3.24",
+"aUç": "24",
 "b": "k2.bobin/+",
 "bUç": "bobin +",
 "mm2": 1,
 "aralık": [
-"0,5-2,5",
+"0,14-1,5",
 "0,5-2,5"
 ]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "K1'den ayrı bir röle kontağından gelir. Tellerden biri 24 V'a değse bile öbür kontaktör açılır."
 },
+{
+"ad": "K2 bobini eksisi",
+"tür": "0",
+"çap": 2.4,
+"a": "k1",
+"aAd": "K1 kontaktörü",
+"b": "k2",
+"bAd": "K2 kontaktörü",
+"damar": [
 {
 "renk": "mavi",
 "a": "k1.bobin2/-",
@@ -2339,9 +2379,8 @@
 ]
 }
 ],
-"grup": "Güvenlik",
-"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
-"not": "K1 ve K2 aynı röle ucundan, birlikte çeker."
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor."
 },
 {
 "ad": "K1 geri bildirimi",
@@ -2428,8 +2467,8 @@
 "damar": [
 {
 "renk": "gri",
-"a": "rly3.32",
-"aUç": "32",
+"a": "rly3.62",
+"aUç": "62",
 "b": "xtio3.I5",
 "bUç": "I5 (giriş)",
 "mm2": 0.5,
@@ -2468,29 +2507,80 @@
 "uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
 },
 {
-"ad": "K4 bobini",
+"ad": "K4 izni, akü şalterine",
 "tür": "sinyal",
-"çap": 4,
-"a": "k4",
-"aAd": "K4 kontaktörü",
-"b": "e1214",
-"bAd": "Röle modülü",
+"çap": 2.4,
+"a": "e1214",
+"aAd": "Röle modülü",
+"b": "ed125",
+"bAd": "Akü şalteri",
 "damar": [
 {
 "renk": "beyaz",
-"a": "k4.bobin/+",
-"aUç": "beyaz bobin teli (yönsüz)",
-"b": "e1214.13",
-"bUç": "13 (R2_NO)",
+"a": "e1214.13",
+"aUç": "13 (R2_NO)",
+"b": "ed125.yardımcı/1",
+"bUç": "yardımcı kontak NO, 1. uç",
 "mm2": 0.5,
 "aralık": [
-"0,3-1,5",
-"0,13-1,31"
+"0,13-1,31",
+"0,5-1,5"
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "Akü şalterine basılınca K4 de bırakır, şarj cihazı robotu beslemeye devam edemez."
+},
+{
+"ad": "K4 bobini",
+"tür": "sinyal",
+"çap": 2.4,
+"a": "ed125",
+"aAd": "Akü şalteri",
+"b": "k4",
+"bAd": "K4 kontaktörü",
+"damar": [
+{
+"renk": "beyaz",
+"a": "ed125.yardımcı/2",
+"aUç": "yardımcı kontak NO, 2. uç",
+"b": "k4.bobin/+",
+"bUç": "beyaz bobin teli (yönsüz)",
+"mm2": 0.5,
+"aralık": [
+"0,5-1,5",
+"0,3-1,5"
 ]
 }
 ],
 "grup": "Sensör, ışık ve vana",
 "uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "K4 bobini eksisi",
+"tür": "0",
+"çap": 2.4,
+"a": "k4",
+"aAd": "K4 kontaktörü",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "mavi",
+"a": "k4.bobin/-",
+"aUç": "öbür beyaz bobin teli (yönsüz)",
+"b": "x9.8A",
+"bUç": "8A (0 V)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1,5",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor."
 },
 {
 "ad": "Yürüme sürücüsü kumandası",
@@ -2567,8 +2657,8 @@
 "renk": "kahverengi",
 "a": "x8.6B",
 "aUç": "6B (fren BR+)",
-"b": "rly3.23",
-"bUç": "23",
+"b": "rly3.33",
+"bUç": "33",
 "mm2": 0.75,
 "aralık": [
 "0,25-4",
@@ -2579,8 +2669,8 @@
 "renk": "beyaz",
 "a": "x8.8B",
 "aUç": "8B (fren +)",
-"b": "rly3.24",
-"bUç": "24",
+"b": "rly3.34",
+"bUç": "34",
 "mm2": 0.75,
 "aralık": [
 "0,25-4",
@@ -2692,8 +2782,8 @@
 "renk": "kırmızı",
 "a": "robopad.hal/kırmızı",
 "aUç": "hall beslemesi",
-"b": "e1214.10",
-"bUç": "10 (R0_C)",
+"b": "e1214.1",
+"bUç": "1 (COM0)",
 "mm2": 0.25,
 "iki": 1,
 "aralık": [
@@ -2745,30 +2835,56 @@
 "not": "Modülün içindeki köprü 1. kanalda akım (4-20 mA) konumuna alınır."
 },
 {
-"ad": "Röle 48 V beslemesi",
+"ad": "Vana ve pompa rölesi 48 V",
 "tür": "48",
 "çap": 2.8,
 "a": "f3",
 "aAd": "48 V sigortaları",
-"b": "dra1a",
-"bAd": "Vana rölesi",
+"b": "rly3",
+"bAd": "Emniyet rölesi",
 "damar": [
 {
 "renk": "kırmızı",
 "a": "f3.ç3b",
 "aUç": "3. yuva çıkış, ikinci tel",
+"b": "rly3.43",
+"bUç": "43",
+"mm2": 1.5,
+"aralık": [
+"",
+"0,14-1,5"
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları.",
+"not": "Emniyet rölesinin dördüncü kontağından geçer. Röle bırakınca iniş vanası kapanır, pompanın rölesi de açılır."
+},
+{
+"ad": "48 V, yarı iletken rölelere",
+"tür": "48",
+"çap": 2.8,
+"a": "rly3",
+"aAd": "Emniyet rölesi",
+"b": "dra1a",
+"bAd": "Vana rölesi",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "rly3.44",
+"aUç": "44",
 "b": "dra1a.1",
 "bUç": "1 (yük +)",
 "mm2": 1.5,
 "iki": 1,
 "aralık": [
-"",
+"0,14-1,5",
 ""
 ]
 }
 ],
 "grup": "48 V güç",
-"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları, Vana rölesi."
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: Vana rölesi."
 },
 {
 "ad": "Vana rölesi komutu",
@@ -3152,32 +3268,6 @@
 "grup": "Eksi hatlar",
 "uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.",
 "not": "\"K3 bobini\" kablosunun damarı, kılıfın ucunda ayrılır."
-},
-{
-"ad": "K4 bobini, beyaz damar",
-"tür": "0",
-"çap": 1.7,
-"a": "k4",
-"aAd": "K4 kontaktörü",
-"b": "x9",
-"bAd": "X9 klemensi",
-"damar": [
-{
-"renk": "beyaz",
-"a": "k4.bobin/-",
-"aUç": "öbür beyaz bobin teli (yönsüz)",
-"b": "x9.8A",
-"bUç": "8A (0 V)",
-"mm2": 0.5,
-"aralık": [
-"0,3-1,5",
-"0,25-4"
-]
-}
-],
-"grup": "Eksi hatlar",
-"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.",
-"not": "\"K4 bobini\" kablosunun damarı, kılıfın ucunda ayrılır."
 },
 {
 "ad": "Kızak ışığı, mavi damar",
@@ -4135,11 +4225,11 @@
 "a": "stop sağ.uç/21",
 "aUç": "kontak 21",
 "b": "kapak fişi.üst1/1",
-"bUç": "uç 1",
+"bUç": "uç 1 (ek klemens A)",
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-4"
 ]
 },
 {
@@ -4147,11 +4237,11 @@
 "a": "stop sağ.uç/11",
 "aUç": "kontak 11",
 "b": "kapak fişi.üst1/2",
-"bUç": "uç 2",
+"bUç": "uç 2 (ek klemens B)",
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-4"
 ]
 },
 {
@@ -4163,7 +4253,7 @@
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-0,5"
 ]
 },
 {
@@ -4175,7 +4265,7 @@
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-0,5"
 ]
 }
 ],
@@ -4196,11 +4286,11 @@
 "a": "stop sol.uç/21",
 "aUç": "kontak 21",
 "b": "kapak fişi.üst5/13",
-"bUç": "uç 1, ikinci tel",
+"bUç": "uç 1 (ek klemens A)",
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-4"
 ]
 },
 {
@@ -4208,11 +4298,11 @@
 "a": "stop sol.uç/11",
 "aUç": "kontak 11",
 "b": "kapak fişi.üst5/8",
-"bUç": "uç 2, ikinci tel",
+"bUç": "uç 2 (ek klemens B)",
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-4"
 ]
 },
 {
@@ -4224,7 +4314,7 @@
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-0,5"
 ]
 },
 {
@@ -4236,7 +4326,7 @@
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-0,5"
 ]
 }
 ],
@@ -4257,11 +4347,11 @@
 "a": "reset.uç/13",
 "aUç": "kontak 13",
 "b": "kapak fişi.üst2/14",
-"bUç": "uç 1, üçüncü tel",
+"bUç": "uç 1 (ek klemens A)",
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-4"
 ]
 },
 {
@@ -4273,7 +4363,7 @@
 "mm2": 0.5,
 "aralık": [
 "0,22-1,5",
-""
+"0,2-0,5"
 ]
 }
 ],
@@ -4295,10 +4385,10 @@
 "aUç": "şerit +",
 "b": "kapak fişi.üst3/9",
 "bUç": "uç 9",
-"mm2": 0.75,
+"mm2": 0.5,
 "aralık": [
 "",
-""
+"0,2-0,5"
 ]
 },
 {
@@ -4306,16 +4396,16 @@
 "a": "ışık.uç/-",
 "aUç": "şerit -",
 "b": "kapak fişi.üst3/11",
-"bUç": "uç 11",
-"mm2": 0.75,
+"bUç": "uç 11 (ek klemens C)",
+"mm2": 0.5,
 "aralık": [
 "",
-""
+"0,2-4"
 ]
 }
 ],
 "grup": "Sensör, ışık ve vana",
-"uyum": "Denetlendi: çıkış ile giriş aynı türden."
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
 },
 {
 "ad": "Sesli uyarı",
@@ -4335,7 +4425,7 @@
 "mm2": 0.5,
 "aralık": [
 "",
-""
+"0,2-0,5"
 ]
 },
 {
@@ -4343,16 +4433,16 @@
 "a": "buzzer.uç/-",
 "aUç": "-",
 "b": "kapak fişi.üst4/12",
-"bUç": "uç 11, ikinci tel",
+"bUç": "uç 11 (ek klemens C)",
 "mm2": 0.5,
 "aralık": [
 "",
-""
+"0,2-4"
 ]
 }
 ],
 "grup": "Sensör, ışık ve vana",
-"uyum": "Denetlendi: çıkış ile giriş aynı türden."
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
 }
 ],
 "köprüler": [
@@ -4423,8 +4513,23 @@
 },
 {
 "a": "Emniyet rölesi, 13",
-"b": "Emniyet rölesi, 31",
+"b": "Emniyet rölesi, 23",
 "mm2": 0.5
+},
+{
+"a": "Emniyet rölesi, 23",
+"b": "Emniyet rölesi, 61",
+"mm2": 0.5
+},
+{
+"a": "Röle modülü, 1 (COM0)",
+"b": "Röle modülü, 10 (R0_C)",
+"mm2": 0.5
+},
+{
+"a": "X8 klemensi, 5D (0 V)",
+"b": "X8 klemensi, PE B (toprak, raya basar)",
+"mm2": 1.5
 },
 {
 "a": "Yürüme sürücüsü, X3-2 (0 V)",
@@ -4443,6 +4548,30 @@
 }
 ],
 "parçalar": [
+{
+"a": "Üst kapak fişi, uç 1 (ek klemens A)",
+"b": "Üst kapak fişi, uç 1 (ek klemens A)",
+"ad": "ek klemens A, WAGO 221-415",
+"neden": "Üç telin birleştiği yer, kapağın içinde. Fişe tek tel girer."
+},
+{
+"a": "Üst kapak fişi, uç 2 (ek klemens B)",
+"b": "Üst kapak fişi, uç 2 (ek klemens B)",
+"ad": "ek klemens B, WAGO 221-413",
+"neden": "İki acil stopun ortak teli."
+},
+{
+"a": "Üst kapak fişi, uç 11 (ek klemens C)",
+"b": "Üst kapak fişi, uç 11 (ek klemens C)",
+"ad": "ek klemens C, WAGO 221-413",
+"neden": "Işık ve sesin ortak eksisi."
+},
+{
+"a": "X9 klemensi, 10B (24 V)",
+"b": "Röle modülü, 2 (DI0)",
+"ad": "direnç 10 kΩ, 0,25 W",
+"neden": "Şarj algılayıcının belgesi istiyor. Moxa girişi NPN bağlantıda, ortak ucu 24 V. Direncin 24 V bacağı yandaki X9'a girer, çünkü modülün ortak ucunda zaten iki tel var."
+},
 {
 "a": "K1 kontaktörü, ayna kontağı NC",
 "b": "K1 kontaktörü, bobin -",

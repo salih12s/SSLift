@@ -19,7 +19,7 @@ from cizim import Rope, bx, cyl, moved, parts, ports, put, tube
 
 HERE = Path(__file__).resolve().parent
 STUB = {"rj45": 26, "rj45k": 13, "usb": 24, "usbc": 15, "usbd": 14, "dsubd": 20, "xt30": 22, "dsub": 30, "m12": 30, "m8": 22, "ince": 12, "klemens": 9, "kelepçe": 10, "pabuç": 14, "dirsek": 24, "çatal": 12, "çıkış": 10, "akü": 34}
-COLOR = {"48": "k_red", "0": "k_black", "motor": "k_orange", "güvenlik": "k_yellow", "ağ": "k_blue", "can": "k_green", "ölçü": "k_purple", "24": "k_brown", "sinyal": "k_grey"}
+COLOR = {"48": "k_red", "0": "k_black", "motor": "k_orange", "güvenlik": "k_yellow", "ağ": "k_blue", "can": "k_green", "ölçü": "k_purple", "24": "k_brown", "sinyal": "k_grey", "toprak": "k_green"}
 FIXED = {"Kaldırma yüksekliği", "Yürüme motoru", "Yürüme kodlayıcısı", "Yön açısı", "Yön motoru", "Yön kodlayıcısı", "Tahrik freni", "Hız ölçüm tekeri"}  # their last hand laid straight piece may still settle
 TRY = os.environ.get("KABLO_TRY")  # file for experiments with the settling alone
 # which way the cable leaves the screw it is fixed on; seen along the screw there is steel on the other sides
@@ -56,7 +56,7 @@ def sockets():
             mid = np.array(ports[main]["p"]) if main else np.mean(at, axis=0)
             far = max(math.dist(a, mid) for a in at)
             name = f"{holes[0].split('.')[0]}.demet {c['ad']} {side}"
-            ports[name] = {"p": tuple(mid), "d": way, "kind": "demet", "g": ports[holes[0]]["g"], "uzak": float(np.clip(19 + 0.55 * far, 22, 44)), "uç": [(q[0], port(q[k + 1])) for q in c["damar"]]}
+            ports[name] = {"p": tuple(mid), "d": way, "kind": "demet", "g": ports[holes[0]]["g"], "uzak": float(np.clip(19 + 0.55 * far, 22, 24 if way[2] > 0.9 and at[0][2] > 240 else 44)), "uç": [(q[0], port(q[k + 1])) for q in c["damar"]]}
             ends.append(name)
         wires[c["ad"]] = (c["tür"], c["çap"], *ends)
     for c in CABLES:  # single cores that leave another cable where its jacket ends
@@ -102,7 +102,7 @@ def cores():
     for a, b, _ in BRIDGE:
         p, q, way = np.array(ports[a]["p"], float), np.array(ports[b]["p"], float), np.array(ports[a]["d"], float)
         side = np.cross(way, (q - p) / np.linalg.norm(q - p)) * 1.2  # beside the wire that is already in the hole
-        put("damar", "k_blue" if a.split(".")[1] in ("A2", "V-", "2", "x3-2", "4") else "k_brown", "Base", Rope(yol.even(curve([p + side + way, p + side + way * 7.5, q + side + way * 7.5, q + side + way], 5), 1.5), 1.7), 0.001, u=a.split(".")[0], e=1)
+        put("damar", "k_blue" if a.split(".")[1] in ("A2", "V-", "2", "x3-2", "4", "5D") else "k_brown", "Base", Rope(yol.even(curve([p + side + way, p + side + way * 7.5, q + side + way * 7.5, q + side + way], 5), 1.5), 1.7), 0.001, u=a.split(".")[0], e=1)
 
 
 def plug(uid, kind, p, d, dia, way=None, name="", long=0):
@@ -358,7 +358,8 @@ def build():
             if q["kind"] == "demet":
                 for _, _, line_ in fan(name, e):
                     space.laid_line(line_[4:-3], 0.85)
-            space.plug_line(yol.dense([enter[name, e], leave[name, e]]), max(d / 2, {"rj45": 6, "usb": 6, "dsub": 13, "dsubk": 11, "dsubd": 9, "m12": 7, "akü": 19, "xt30": 6}.get(q["kind"], d / 2)))
+            low = np.subtract(enter[name, e], np.multiply(way[name, e], 14 if q["kind"] == "dsubd" else 0))  # the hood of an angled plug also stands on the other side
+            space.plug_line(yol.dense([low, leave[name, e]]), max(d / 2, {"rj45": 6, "usb": 6, "dsub": 13, "dsubk": 11, "dsubd": 9, "m12": 7, "akü": 19, "xt30": 6}.get(q["kind"], d / 2)))
     space.reserve([(leave[k], way[k]) for k in leave])
     lines = {}
     for name, kind, d, a, b, f in jobs:
@@ -381,8 +382,8 @@ def build():
         lines[name] = [head, yol.even(mid)[1:-1], inside(b)[::-1]]
     # SETTLE: from here on nothing changes the ways found above
     steel, width = yumusat.Steel(space.field()), {j[0]: j[2] for j in jobs}
-    still = [np.array(line)] + [yol.even([enter[n, e], leave[n, e]]) for n, e in leave]
-    thick = {"demet": 5.0, "dal": 1.2, "dsubk": 11, "dsub": 14, "dsubd": 9, "rj45": 7, "rj45k": 7.5, "usb": 8, "usbc": 6, "usbd": 6, "xt30": 6.5, "akü": 17, "m12": 7.5, "pabuç": 4.5, "dirsek": 5, "kelepçe": 5, "çıkış": 4, "çatal": 3.5, "ince": 3.5, "klemens": 3.0}
+    still = [np.array(line)] + [yol.even([np.subtract(enter[n, e], np.multiply(way[n, e], 13 if ports[e]["kind"] == "dsubd" else 0)), leave[n, e]]) for n, e in leave]
+    thick = {"demet": 5.0, "dal": 1.2, "dsubk": 11, "dsub": 14, "dsubd": 9, "rj45": 8.5, "rj45k": 8.5, "usb": 8, "usbc": 6, "usbd": 6, "xt30": 6.5, "akü": 17, "m12": 7.5, "pabuç": 4.5, "dirsek": 5, "kelepçe": 5, "çıkış": 4, "çatal": 3.5, "ince": 3.5, "klemens": 3.0}
     fans = []
     size = [np.array([11.5 if 862 < q[0] < 898 else 7.0 for q in line])] + [np.full(len(q), float(thick[ports[e]["kind"]])) for (n, e), q in zip(leave, still[1:])]
     for (n, e), key_ in [(k, k[1]) for k in leave if ports[k[1]]["kind"] == "demet"]:  # the cores in front of the terminals
@@ -413,7 +414,7 @@ def build():
     if TRY:
         pickle.dump((lines, width, still, size, owner, space.field()), open(TRY, "wb"))
     most = {n: len(q[1]) + 40 for n, q in lines.items()}
-    for turn_ in range(12):
+    for turn_ in range(18):
         for name, _, d, a, b, f in jobs:
             soft = turn_ > 8  # at the end only the last touches between cables are pushed apart
             if 3 < turn_ < 9:  # only those that are still bent too much
@@ -427,7 +428,11 @@ def build():
             head, mid, tail = lines[name]
             whole = np.vstack((head, mid, tail))
             m = ((P > whole.min(0) - 30) & (P < whole.max(0) + 30)).all(1)
-            lines[name][1] = yumusat.settle(head, mid, tail, d, steel, yumusat.cKDTree(P[m]) if m.any() else None, R[m], most=most[name], rounds=30 if soft else 70, soft=soft)
+            tree = yumusat.cKDTree(P[m]) if m.any() else None
+            if turn_ > 11:
+                lines[name][1] = yumusat.ease(head, mid, tail, d, steel, tree, R[m], ((0, 3, -3), (2, 7, -6))[turn_ % 2])
+                continue
+            lines[name][1] = yumusat.settle(head, mid, tail, d, steel, tree, R[m], most=most[name], rounds=30 if soft else 70, soft=soft)
     lines = {n: np.vstack(q) for n, q in lines.items()}
     squeezed(lines, width, steel, still, size, owner)
     for name, kind, d, a, b, f in jobs:

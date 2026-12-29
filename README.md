@@ -38,11 +38,11 @@ Robotun içinde 51 farklı ürün var. Ölçüleri ve soketleri üretici belgele
 
 | İş | Sonuç |
 |---|---|
-| Kablo ve hortum | 110 kablo (238 tel) ve yağ hattı, toplam 66 m, hepsinin yolu modelde |
+| Kablo ve hortum | 114 kablo (241 tel) ve yağ hattı, toplam 68 m, hepsinin yolu modelde |
 | Tellerin iki ucu | her telin girdiği uç, rengi ve kalınlığı belli; gerilim, tel kalınlığı ve sigorta kağıt üstünde denetlendi. 8 kabloda üreticiye sorulacak nokta var |
 | Montaj | 26 adım, 190 cıvatanın hepsine anahtar yetişiyor |
 | Yük taşıyan cıvatalı bağlantı | 9 bağlantı, hepsi istenen payı geçti |
-| Bir prototipin parçaları | yaklaşık 31.000 ile 44.000 € arası, KDV ve işçilik hariç, yarısı benzer ürün fiyatı ya da tahmin |
+| Bir prototipin parçaları | yaklaşık 32.000 ile 44.000 € arası, KDV ve işçilik hariç, yarısı benzer ürün fiyatı ya da tahmin |
 
 | ![Her kablonun iki ucu](robot/SSLift-kablo.jpg) | ![Montaj adımları](robot/SSLift-montaj.jpg) |
 |---|---|
@@ -60,9 +60,9 @@ Listeler: [ürünler ve elektrik](robot/data/elektrik.md), [kablo rehberi](robot
 
 - Palet yüklüyken çatal tarafını güvenlik tarayıcısı görmez. Çatal ucundaki mesafe sensörü güvenlik sensörü değildir. O yöne en çok 0,3 m/s ile gider.
 - ISO 3691-4 ve ISO 13849-1 metinleri henüz okunmadı. Güvenlik düzeyi hesaplanmadı, belgelendirme yok.
-- Elektrikte kağıt üstünde çözülemeyen noktalar var, örneğin iki kontaktörü atlatan bir kablo değmesi. Liste [elektrik raporunda](robot/data/elektrik.md).
+- Elektrik bağlantısı yalnız kağıt üstünde denetlendi. İncelemede bulunan 10 nokta çizimde çözüldü, 7 nokta üreticiye, masada denemeye ve güvenlik uzmanına kaldı, akü ile ana sigorta arası da bunların içinde. Liste [elektrik raporunda](robot/data/elektrik.md).
 - Tahrik motorunun kısa süreli kuvveti ve sürücüyle uyumu üreticilerle doğrulanacak.
-- Bazı kabloların dönüşü dar, güvenlik kontrolcüsünün üstünde 50 mm yerine yaklaşık 30 mm boşluk var.
+- Birkaç kablonun dönüşü hâlâ dar, güvenlik kontrolcüsünün üstünde 50 mm yerine yaklaşık 30 mm boşluk var.
 - Uzun kenardan ve alt tahtası çatalın önünü kesen paletlere giremez.
 
 Tam liste [son raporun](robot/faz6.md) sonunda.

@@ -131,3 +131,79 @@ def settle(head, mid, tail, d, steel, tree, radii, rounds=70, most=10**6, soft=F
         p = solve_banded((2, 2), M, p + move)
         mid = p[len(head):len(head) + len(mid)]
     return mid
+
+
+def stiff_by(n, b, pull, free):
+    """Like stiff(), with its own bending stiffness at every point."""
+    M = np.zeros((5, n))
+    M[2] = 1 + 2 * pull
+    M[1, 1:] = M[3, :-1] = -pull
+    c = np.arange(1, n - 1)
+    for i, a in ((-1, 1), (0, -2), (1, 1)):
+        for j, e in ((-1, 1), (0, -2), (1, 1)):
+            np.add.at(M, (2 + i - j, c + j), b[c] * a * e)
+    for k, off in enumerate((2, 1, 0, -1, -2)):
+        for i in np.where(~free)[0]:
+            if 0 <= i + off < n:
+                M[k, i + off] = 1.0 if off == 0 else 0.0
+    return M
+
+
+def relax(head, mid, tail, d, steel, tree, radii, gain, rounds=50):
+    """Like settle(), but the cable is stiffer just where its bend is too tight."""
+    r = d / 2
+    for it in range(rounds):
+        p = np.vstack((head, mid, tail))
+        n, i = len(p), np.arange(len(p))
+        if it % 10 == 0:
+            free = np.zeros(n, bool)
+            free[len(head):len(head) + len(mid)] = True
+            b = 12 + 48 * np.clip((3.6 * d / np.pad(radius(p), 2, mode="edge") - 1) * gain, 0, 12)
+            M = stiff_by(n, np.convolve(np.pad(b, 6, mode="edge"), np.ones(13) / 13, "valid"), HOLD, free)
+        v, g = steel(p)
+        want = np.minimum(r + 1.8, np.minimum(v[len(head) - 1] + 0.12 * GAP * np.maximum(i - len(head) + 1, 0), v[-len(tail)] + 0.12 * GAP * np.maximum(n - len(tail) - i, 0)))
+        move = 1.8 * g * (np.clip(np.maximum(want, r) - v, 0, 4) * np.minimum(1, np.minimum(i - len(head) + 1, n - len(tail) - i).clip(0) / 5))[:, None]
+        if tree is not None:
+            s, near = tree.query(p, k=min(10, tree.n), distance_upper_bound=r + max(7.5, radii.max() + 1))
+            s, near = s.reshape(n, -1), near.reshape(n, -1)
+            lack = np.where(np.isfinite(s), r + np.append(radii, 0)[near] + 0.9 - s, 0)
+            k = lack.argmax(1)
+            deep = lack[i, k]
+            hit = deep > 0
+            move[hit] += (p[hit] - tree.data[near[i, k][hit]]) / np.maximum(s[i, k][hit], 0.1)[:, None] * np.minimum(deep[hit], 3)[:, None] * 0.8
+        t = np.diff(p, axis=0)
+        t *= GAP / np.maximum(np.linalg.norm(t, axis=1), 1e-6)[:, None]
+        move[1:-1] -= HOLD * np.diff(t, axis=0)
+        move[~free] = 0
+        mid = solve_banded((2, 2), M, p + move)[len(head):len(head) + len(mid)]
+    return mid
+
+
+def slack(mid, k):
+    """k points (3 mm each) more or less cable."""
+    q = np.linspace(0, len(mid) - 1, max(4, len(mid) + k))
+    return np.column_stack([np.interp(q, np.arange(len(mid)), mid[:, a]) for a in range(3)])
+
+
+def ease(head, mid, tail, d, steel, tree, radii, tries):
+    """Tries a few small changes on a cable that is bent too tightly and keeps the best one that touches nothing more than before."""
+    def state(mid):
+        p = np.vstack((head, mid, tail))
+        q = p[3:-3]
+        press = 0.0
+        if tree is not None:
+            s, k = tree.query(q, k=min(10, tree.n))
+            press = (radii[k] - s).max() + r
+        return radius(p).min() / d, max((r - steel(q)[0]).max(), 0.4), max(press, 0.8)
+    r = d / 2
+    now = state(mid)
+    if now[0] > 3.2 or len(mid) < 12:
+        return mid
+    best, out = now[0] + 0.03, mid
+    for k in tries:
+        for gain in (1.0, 4.0):
+            new = relax(head, slack(mid, k), tail, d, steel, tree, radii, gain)
+            a = state(new)
+            if a[0] > best and a[1] <= now[1] and a[2] <= now[2]:
+                best, out = a[0], new
+    return out

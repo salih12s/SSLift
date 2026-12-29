@@ -36,11 +36,12 @@ def din(uid, name, kg, origin, x, n, w, h, d, mat, r=1.0):
     return u
 
 
-def clamps(u, rows, d):
+def clamps(u, rows, d, names=None):
     """Terminals with four clamps, 5.2 mm wide, side by side along X. A is the upper end, D the lower."""
     for i in range(rows):
+        no = names[i] if names else i + 1
         for n, y in (("A", 30), ("B", 21), ("C", -21), ("D", -30)):
-            u.port(f"{i + 1}{n}", ((i + 0.5 - rows / 2) * 5.2, y, d), (0, 0, 1), "klemens")
+            u.port(f"{no}{n}", ((i + 0.5 - rows / 2) * 5.2, y, d), (0, 0, 1), "klemens")
 
 
 def lens(u, x, y, z, r, d=1.2):
@@ -190,11 +191,11 @@ def front():
     steel("ağ kelepçesi", bx((776, 792), (238, 357), (SHELF, 254)).cut(bx((770, 800), (239.5, 355.5), (SHELF - 1, 252.2))).union(bx((776, 792), (222, 239), (SHELF, SHELF + 2))).union(bx((776, 792), (355.6, 361.5), (SHELF, SHELF + 2))).union(bx((776, 792), (239, 356), (SHELF + 33.3, SHELF + 34.4))))
     civata.bolt("ağ kelepçesi", ("ağ kelepçesi", "ağ rafı"), 4, [(784, 230, SHELF + 2)], (0, 0, -1), 4, 0, head="button")
     # left wheel shelf: one rail with the small devices, their faces up
-    rail("ray", (982, 322, 173), 172, (1, 0, 0), UP)
+    rail("ray", (986.5, 322, 173), 181, (1, 0, 0), UP)
     civata.bolt("sol ray", ("taşıma rayı", "teker rafı"), 5, [(904, 322, 174)], (0, 0, -1), 1, 10, head="button", washer=False)
     civata.bolt("sol ray", ("taşıma rayı", "teker rafı"), 5, [(1018.5, 322, 174)], (0, 0, -1), 1, 10, head="button", washer=False)
     x = 897  # 58 mm in front of the switch: its network plugs need room to turn
-    for uid, name, kg, w, h, d, mat, key in (("e1242", "giriş çıkış modülü", 0.2, 27.8, 124, 84, "graphite", "e1242"), ("e1214", "röle modülü", 0.2, 27.8, 124, 84, "graphite", "e1214"), ("rly3", "emniyet rölesi", 0.13, 18, 124.6, 85.5, "yellow", "rly3"),
+    for uid, name, kg, w, h, d, mat, key in (("e1242", "giriş çıkış modülü", 0.2, 27.8, 124, 84, "graphite", "e1242"), ("e1214", "röle modülü", 0.2, 27.8, 124, 84, "graphite", "e1214"), ("rly3", "emniyet rölesi", 0.2, 28, 124.6, 85.5, "yellow", "rly3"),
                                                ("ddr15", "5 V çevirici", 0.068, 17.5, 90, 54.5, "white", "ddr15"), ("dra1a", "vana rölesi", 0.06, 10, 89.6, 61, "graphite", "dra1"), ("dra1b", "pompa rölesi", 0.06, 10, 89.6, 61, "graphite", "dra1"), ("x9", "X9 klemensi", 0.12, 52.6, 69.9, 39.5, "graphite", "x9")):
         u = din(uid, name, kg, (x + w / 2, 322, 174), (1, 0, 0), UP, w, h, d, mat)
         u.face(key, (0, 0, d), w - 0.6, h - 2)
@@ -207,10 +208,10 @@ def front():
         elif uid == "x9":
             clamps(u, 10, d)
         elif uid == "rly3":
-            for i, two in enumerate((("13", "14"), ("23", "24"), (), ("31", "32"), (), (), ("I1", "I2"), ("", "A2"))):
-                for n, side in zip(two, (-3.6, 3.6)):
+            for y, *two in ((10.5, "13", "14"), (1.2, "23", "24"), (-8.1, "33", "34"), (-17.4, "43", "44"), (-33, "51", "52"), (-40.7, "61", "62"), (-48.4, "I1", "I2"), (-56.1, "", "A2")):
+                for n, side in zip(two, (3.4, 10.2)):
                     if n:
-                        u.port(n, (side, 1 - 7.2 * i, d), (0, 0, 1), "klemens")
+                        u.port(n, (side, y, d), (0, 0, 1), "klemens")
         else:
             c = 3.5
             for plus, minus, y in (("4" if w > 12 else "3", "3" if w > 12 else "4", h / 2 - (6 if w > 12 else 9)), ("1", "2", -h / 2 + 6)):
@@ -252,10 +253,10 @@ def rear():
         u.port(f"g{i + 1}", (-20.2 + 5.75 * i, 23, 50), (0, 0, 1), "klemens").port(f"ç{i + 1}", (-20.2 + 5.75 * i, -23, 50), (0, 0, 1), "klemens")
     u.done()
     # terminals for the safety side, under the fuses: their rail stands upright
-    rail("ray", (1090, -348, 67), 46, UP, REAR)
+    rail("ray", (1090, -348, 66.4), 48, UP, REAR)
     civata.bolt("ray", ("taşıma rayı", "orta duvar"), 5, [(1091, -348, 50), (1091, -348, 84)], (-1, 0, 0), 1, 9, head="button", washer=False)
-    u = din("x8", "X8 klemensi", 0.1, (1091, -348, 67), UP, REAR, 42, 69.9, 39.5, "graphite").face("x8", (0, 0, 39.5), 41.6, 69)
-    clamps(u, 8, 39.5)
+    u = din("x8", "X8 klemensi", 0.11, (1091, -348, 66), UP, REAR, 47.2, 69.9, 39.5, "graphite").face("x8", (0, 0, 39.5), 46.8, 69)
+    clamps(u, 9, 39.5, ("PE", *range(1, 9)))  # the lowest one is green and yellow, its foot joins the rail
     u.done()
     # 48 V side: fuses on the battery plate, bars on the floor
     rail("ray", (1256, -258, 151), 56, (1, 0, 0), RIGHT)
@@ -299,6 +300,11 @@ def rear():
     for q, n in ((-1, "ç"), (1, "g")):
         u.add("saplama " + n, "brass", cyl(6.5, (q * 29, 0, -38), 1.2, "X"))
         u.port(n, (q * 30.2, 0, -38), (q, 0, 0), "pabuç")
+    u.add("yardımcı kontak", "white", bx((-15, 15), (-8, 8), (-71, -52), "|Y", 1.5))
+    for q in (1, 2):
+        w = 2 * q - 3
+        u.add("yardımcı uç", "brass", bx(span(w, 15, 23), (-3.1, 3.1), (-64.4, -63.6)))
+        u.port(f"yardımcı/{q}", (w * 23, 0, -64), (w, 0, 0), "çatal")
     u.done()
     # contactors for travel over the pump, for pump and charging behind the battery
     steel("kontaktör rafı", join(bx((1090, 1408), (266, 380), (K_SHELF - 2, K_SHELF), "|Z", 4), bx((1090, 1092), (270, 376), (K_SHELF - 1, 250)), *[bx((1404, 1406), (y, y + 26), (42, K_SHELF - 1)) for y in (268, 314)], *[bx((1384, 1406), (y, y + 26), (42, 44)) for y in (268, 314)]).cut(cyl(17, (1124, 307, K_SHELF), 9, "Z")))
@@ -326,7 +332,11 @@ def rear():
         u.add("ara duvar", "black", bx((-1.2, 1.2), (-20, 20), (45, 58)))
         u.add("uçlar", "brass", *[cyl(5, (q * 10, 0, 47), 2, "Z") for q in (1, -1)])
         u.face(key, (0, -20.5, 22), 34, 22, "y-")
-        u.port("g", (-10, 0, 49), (0, 0, 1), "pabuç").port("ç", (10, 0, 49), (0, 0, 1), "pabuç").port("bobin", (0, 14.5, 45), (0, 0, 1), "çıkış").done()
+        u.port("g", (-10, 0, 49), (0, 0, 1), "pabuç").port("ç", (10, 0, 49), (0, 0, 1), "pabuç")
+        if uid == "k3":
+            u.port("bobin", (0, 14.5, 45), (0, 0, 1), "çıkış").done()
+        else:  # its two wires go different ways
+            u.port("bobin/+", (-5, 14.5, 45), (0, 0, 1), "çıkış").port("bobin/-", (5, 14.5, 45), (0, 0, 1), "çıkış").done()
         civata.bolt(name, (f"{name}, gövde", "arka kontaktör rafı"), 4, [(1464, y + q * 23.1, 192) for q in (1, -1)], (0, 0, -1), 6, 0)
     # hydraulic unit
     u = Unit("pompa", "hidrolik ünite", 9, (1094, 264, 46), electric=1)

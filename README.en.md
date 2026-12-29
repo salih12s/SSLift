@@ -38,11 +38,11 @@ The robot contains 51 different products. Their sizes and connectors were drawn 
 
 | Work | Result |
 |---|---|
-| Cables and hoses | 110 cables (238 wires) and the oil line, 66 m in total, every route is in the model |
+| Cables and hoses | 114 cables (241 wires) and the oil line, 68 m in total, every route is in the model |
 | Both ends of every wire | terminal, colour and size are defined; voltage, wire size and fuse were checked on paper. 8 cables still have a question for the manufacturer |
 | Assembly | 26 steps, a tool reaches all 190 bolts |
 | Load-carrying bolted joints | 9 joints, all pass the required margin |
-| Parts for one prototype | about €31,000 to €44,000 without VAT and labour, half of it based on similar products or estimates |
+| Parts for one prototype | about €32,000 to €44,000 without VAT and labour, half of it based on similar products or estimates |
 
 | ![Both ends of every cable](robot/SSLift-kablo.jpg) | ![Assembly steps](robot/SSLift-montaj.jpg) |
 |---|---|
@@ -60,9 +60,9 @@ Forks, lift frame, levers and pull bars were solved as solid models. The highest
 
 - With a pallet on the forks, the safety scanners cannot see the fork side. The distance sensors in the fork tips are not safety sensors. Speed in that direction is limited to 0.3 m/s.
 - The texts of ISO 3691-4 and ISO 13849-1 have not been read yet. No safety level was calculated and nothing is certified.
-- Some electrical points cannot be settled on paper, for example a short between two cables that would bypass both contactors. The list is in the [electrical report](robot/data/elektrik.md) (Turkish).
+- The wiring was checked on paper only. 10 points found in the review were solved in the drawing, 7 are left for the manufacturers, a bench test and a safety expert. The list is in the [electrical report](robot/data/elektrik.md) (Turkish).
 - The short-time force of the drive motor and its match with the motor controller have to be confirmed by the manufacturers.
-- Some cable bends are tight, and the safety controller has about 30 mm of free space above it instead of 50 mm.
+- A few cable bends are still tight, and the safety controller has about 30 mm of free space above it instead of 50 mm.
 - The robot cannot enter from the long side, or pallets whose bottom board blocks the forks.
 
 The full list is at the end of the [latest report](robot/faz6.md).

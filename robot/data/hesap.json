@@ -7,7 +7,7 @@
   },
   "yüklü": {
    "yük tekerleri kg": 1075,
-   "yan tekerler kg": 333,
+   "yan tekerler kg": 334,
    "tahrik kg": 454
   },
   "yüklü, palet 60 mm önde": {
@@ -23,7 +23,7 @@
    "not": "en az 300 N"
   },
   "yan tekerler yere basıyor, yüklü": {
-   "pay": 10.9,
+   "pay": 10.91,
    "istenen": 1,
    "not": "en az 300 N"
   },
@@ -63,7 +63,7 @@
    "not": ""
   },
   "devrilme boş, fren (çatal önde)": {
-   "pay": 7.46,
+   "pay": 7.48,
    "istenen": 1.5,
    "not": ""
   },
@@ -98,7 +98,7 @@
    "not": ""
   },
   "koruma alanı sığıyor, boş, gövde önde": {
-   "pay": 3.99,
+   "pay": 3.98,
    "istenen": 1.0,
    "not": ""
   },
@@ -263,17 +263,17 @@
    "not": "11 MPa"
   },
   "şasi yan sacı, teker oyuğu": {
-   "pay": 41.64,
+   "pay": 41.62,
    "istenen": 1.5,
    "not": "9 MPa"
   },
   "şasi yan sacı, teker oyuğu ve pencere": {
-   "pay": 15.69,
+   "pay": 15.68,
    "istenen": 1.5,
    "not": "23 MPa"
   },
   "teker rafı": {
-   "pay": 6.07,
+   "pay": 6.06,
    "istenen": 1.5,
    "not": "59 MPa, kablo deliğiyle"
   },
@@ -492,7 +492,7 @@
   "yay ve silindir": 1471,
   "tahrik teker": 5567,
   "çekiş": 1870,
-  "yan teker": 2658,
+  "yan teker": 2659,
   "yük tekeri aksı ucu": 2654,
   "ray kolu": 8359,
   "kaldırma": 19308

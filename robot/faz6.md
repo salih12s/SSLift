@@ -7,12 +7,12 @@
 | İş | Sonuç | Dosya |
 |---|---|---|
 | Elektronik ve hidrolik | 51 ürün, 67 adet. Ölçü ve soketleri belgelerinden çizildi | `urunler.py`, `cihaz.py`, `data/elektrik.md` |
-| Kablolar | 119 kablo parçası ve boru, toplam 66 m. Yolları bilgisayar buldu, kalınlık ve bükülme hesaba katıldı | `kablo.py`, `yol.py`, `yumusat.py` |
-| Bağlantılar | 110 kablo, 238 damar, 17 köprü teli. Her telin iki ucu, rengi ve kalınlığı yazılı, uyumluluğu denetleniyor | `baglanti.py`, `data/kablo-rehberi.md` |
+| Kablolar | 123 kablo parçası ve boru, toplam 68 m. Yolları bilgisayar buldu, kalınlık ve bükülme hesaba katıldı | `kablo.py`, `yol.py`, `yumusat.py` |
+| Bağlantılar | 114 kablo, 241 damar, 20 köprü teli. Her telin iki ucu, rengi ve kalınlığı yazılı, uyumluluğu denetleniyor | `baglanti.py`, `data/kablo-rehberi.md` |
 | Çakışma | Dört kaldırma yüksekliği, sekiz direksiyon açısı ve tahrik tekerinin ±5 mm hareketinde yok | `cakisma.py` |
 | Cıvata | Yük taşıyan 9 bağlantının hepsi istenen payı geçti | `civata.py`, `data/civata.json` |
 | Montaj | 26 adım. Her parça yerine düz bir yoldan giriyor, 190 cıvatanın hepsine anahtar yetişiyor | `montaj.py`, `data/montaj.json` |
-| Maliyet | Bir prototipin parçaları yaklaşık 31.000 ile 44.000 € arası, KDV ve işçilik hariç | `maliyet.py`, `data/maliyet.md` |
+| Maliyet | Bir prototipin parçaları yaklaşık 32.000 ile 44.000 € arası, KDV ve işçilik hariç | `maliyet.py`, `data/maliyet.md` |
 
 Kablolar esnek olduğu için birbirine 2 mm'ye, bir parçaya 1,5 mm'ye kadar yaslanmaları çakışma sayılmadı. Elle tutulan hafif parçalarda (1,5 kg'dan az) yolun son 40 mm'sine bakıldı.
 
@@ -28,7 +28,13 @@ Kablolar esnek olduğu için birbirine 2 mm'ye, bir parçaya 1,5 mm'ye kadar yas
 - **Freni yalnız yürüme sürücüsü yönetiyordu.** Fren akımı artık emniyet rölesinden de geçiyor.
 - **Fren direncinin ve hız ölçüm tekerinin bağlantısı eksikti.** Tamamlandı, X8 ve X9 dağıtım klemensleri eklendi.
 - **Tahrik kodlayıcısının bir hattı hız modülünde yanlış uçlara gidiyordu.** Bağlantı listesi ikinci bir gözle belgelere bakılarak incelenince bulundu, düzeltildi.
-- Elektrikteki uyumsuzluklar `data/elektrik.md` içinde ayrıca yazıyor.
+- **İki kontaktörün bobini aynı telden besleniyordu.** 4 kontaklı emniyet rölesine geçildi, her bobin kendi kontağından besleniyor.
+- **Kaldırma ve indirme güvenlikten ayrı kesilmiyordu.** Vananın ve pompa rölesinin 48 V'u artık emniyet rölesinin dördüncü kontağından geçiyor.
+- **Akü şalteri basılıyken şarj cihazı robotu beslemeye devam ederdi.** Şalterin yardımcı kontağı şarj kontaktörünü de açıyor.
+- **Fren direncinin teli inceydi.** 1,5 yerine 2,5 mm² oldu. Öbür kısa kabloların kısa devreye dayanımı hesaplandı.
+- **Topraklama çizilmemişti.** Raya basan bir toprak klemensi ve çevirici gövde hattı eklendi.
+- **Birçok kablonun dönüşü çok dardı.** Yerleşim programı artık dar yeri ayrıca yumuşatıyor. Dönüşü çapının iki katından dar kalan kablo sayısı 15'ten 9'a indi.
+- Elektrikteki uyumsuzluklar ve incelemede çözülen 10 nokta `data/elektrik.md` içinde ayrıca yazıyor.
 
 ## Dayanım, yeni parçalarla
 
@@ -60,12 +66,12 @@ Simülasyon robotun ağırlığını, tekerlerini ve kaldırma düzenini yeni ç
 2. Durmadan robota yürüyen insana robot yavaşlamış da olsa değiyor.
 3. Boşken çatalların arasında, gövdenin dibinde 21 cm'lik kör yer var.
 4. Güvenlik kontrolcüsünün üstünde yaklaşık 30 mm boşluk var, üretici 50 mm istiyor.
-5. Bazı kabloların dönüşü dar. Listesi `data/elektrik.md` içinde. Prototipte yumuşak kabloyla denenecek ya da yeri açılacak.
+5. 8 kablonun ve yağ borusunun dönüşü çapının iki katından dar. Listesi `data/elektrik.md` içinde. Prototipte yumuşak kabloyla denenecek ya da yeri açılacak.
 6. Şarj hattına ayrı 32 A sigorta konacak.
 7. Üst kapak kaldırılırken kabloların 15 cm kadar boşluğu olmalı, çizimde bu pay yok.
 8. Yan tekerin 4,3 km/h'deki taşıması üreticiye sorulacak, belgesi 4 km/h için.
 9. Tahrik motorunun kodlayıcısı ve kısa süreli kuvveti, sürücüyle uyumu, akünün voltaj aralığı ve şarj cihazı onayı üreticilere sorulacak.
-10. Motorun ve pompa rölesinin uç bilgileri, bilgisayarın CAN fişinin uç sırası ve bazı klemenslerin tel aralığı belgelerde yok. Listesi kablo rehberinin başında. Topraklama ve kablo ekranları çizilmedi.
+10. Motorun ve pompa rölesinin uç bilgileri, bilgisayarın CAN fişinin uç sırası ve bazı klemenslerin tel aralığı belgelerde yok. Listesi kablo rehberinin başında. Kablo ekranlarının bağlantısı yazılı, çizimde yok.
 11. Maliyetin yarısı benzer ürün fiyatına ya da tahmine dayanıyor. Teklif alınmadı.
-12. Elektrikte kağıt üstünde çözülemeyen noktalar var: K1 ve K2'yi atlatan bir kablo değmesi, iniş vanasının ayrı kesilmemesi, bazı kısa kabloların sigortaya göre inceliği. Tam liste `data/elektrik.md` içinde.
+12. Elektrikte prototipten önce 7 nokta kaldı: akü ile ana sigorta arasının sigortasız olması, şarj hattının kendi sigortası, Kinco sürücülerinin 24 V eksisi, sigortaların doğru akımdaki kesme değeri, 8 kablonun uç bilgisi, kesme düzeninin masada denenmesi ve güvenlik uzmanının incelemesi. K1 ile K2'nin kabloları kılıfla ayrılıyor, ama değerlerse iki kontaktör atlanır; buna karşı açılışta denetim ve ayrı kesilen fren var.
 13. ISO 3691-4 ve ISO 13849-1 metinleri okunmadı. Güvenlik düzeyi hesaplanmadı, belgelendirme yok.

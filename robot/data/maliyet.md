@@ -2,20 +2,20 @@
 
 Teklif değil, bütçe hesabı. KDV hariç. 1 € = 55.1446 TL, ECB 28.12.2026.
 
-**31.402 - 43.671 €** (1.732.000 - 2.408.000 TL), %15 yedek pay içinde.
+**31.522 - 43.871 €** (1.738.000 - 2.419.000 TL), %15 yedek pay içinde.
 
 | Grup | En az € | En çok € |
 |---|---|---|
 | Hareket | 3.142 | 4.282 |
 | Kaldırma | 1.783 | 2.811 |
-| Güç | 2.820 | 4.289 |
-| Güvenlik | 12.168 | 13.134 |
+| Güç | 2.830 | 4.309 |
+| Güvenlik | 12.262 | 13.288 |
 | Beyin ve ağ | 2.567 | 2.747 |
 | Algılama | 1.130 | 1.136 |
 | Küçük parçalar | 532 | 1.040 |
 | Bizim parçalar | 3.164 | 8.536 |
-| Yedek pay %15 | 4.096 | 5.696 |
-| **Toplam** | **31.402** | **43.671** |
+| Yedek pay %15 | 4.112 | 5.722 |
+| **Toplam** | **31.522** | **43.871** |
 
 Fiyatların dayanağı: %50 bu ürün için görülen fiyat, %19 benzer ürün için görülen fiyat, %31 bizim tahminimiz.
 
@@ -42,7 +42,7 @@ Fiyatların dayanağı: %50 bu ürün için görülen fiyat, %19 benzer ürün i
 | Kızak makarası: INA NATR15-PP | 2 | 106 | 120 | B |
 | Burçlar: GGB DP4 ve SKF PCM | 1 | 40 | 55 | S |
 | Akü: ROYPOW S51105L-B | 1 | 2.034 | 2.810 | B |
-| Akü şalteri: Albright ED125B-1 | 1 | 60 | 120 | T |
+| Akü şalteri: Albright ED125, A ve B seçenekli | 1 | 70 | 140 | T |
 | Ana sigorta: Eaton NH000 63 A | 1 | 30 | 60 | T |
 | Yürüme sigortası: Eaton NH000 50 A | 1 | 30 | 60 | T |
 | 48 V sigortaları: 10x38, 30 A ve 2 x 10 A | 1 | 40 | 80 | T |
@@ -55,8 +55,8 @@ Fiyatların dayanağı: %50 bu ürün için görülen fiyat, %19 benzer ürün i
 | Şarj kontakları: Roboteq RoboPads RPC90100 | 1 | 100 | 200 | B |
 | Güvenlik tarayıcısı: SICK nanoScan3 Pro I/O | 3 | 9.000 | 9.000 | S |
 | Tarayıcı fişi: SICK NANSX-AAACAEZZ1 | 3 | 300 | 600 | T |
-| Güvenlik kontrolcüsü: SICK Flexi Soft, 5 modül | 1 | 2.636 | 3.139 | S |
-| Emniyet rölesi: SICK RLY3-OSSD100 | 1 | 100 | 180 | T |
+| Güvenlik kontrolcüsü: SICK Flexi Soft, 5 modül | 1 | 2.680 | 3.193 | S |
+| Emniyet rölesi: SICK RLY3-OSSD400 | 1 | 150 | 280 | T |
 | Acil stop: Schneider XB4BS8444 | 2 | 62 | 100 | B |
 | Yeniden başlatma düğmesi: Schneider XB4, mavi | 1 | 20 | 35 | T |
 | Sesli uyarı: WERMA 450.100.55 | 1 | 50 | 80 | B |
@@ -69,8 +69,8 @@ Fiyatların dayanağı: %50 bu ürün için görülen fiyat, %19 benzer ürün i
 | Derinlik kamerası: Orbbec Gemini 335L | 2 | 672 | 672 | S |
 | Çatal ucu sensörü: Pololu 3417 ve Adafruit 5724 | 2 | 84 | 90 | S |
 | Dönüş ölçer: LP-Research LPMS-CANAL3 | 1 | 374 | 374 | S |
-| X8 ve X9 klemensi: WAGO 2002-1401, 18 adet | 1 | 50 | 90 | T |
-| Üst kapak fişi, 16 uçlu | 1 | 30 | 70 | T |
+| X8 ve X9 klemensi: WAGO 2002-1401 (18) ve 2002-1407 (1) | 1 | 50 | 90 | T |
+| Üst kapak fişi: D-Sub 25, sıkma uçlu | 1 | 30 | 70 | T |
 | LED şerit 24 V | 1 | 42 | 60 | B |
 | Kablolar, fişler, pabuçlar | 1 | 350 | 700 | T |
 | Cıvata, somun, pul | 1 | 60 | 120 | T |

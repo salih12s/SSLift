@@ -4,7 +4,7 @@ kablo.py draws the cables of this list, elektrik.py and the page print it.
 baglanti.py    checks everything and writes data/baglanti.json"""
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -13,7 +13,7 @@ AD = {"akü": "Akü", "ed125": "Akü şalteri", "f1": "Ana sigorta 63 A", "f2": 
       "xtio1": "Güvenlik modülü 1", "xtio2": "Güvenlik modülü 2", "xtio3": "Güvenlik modülü 3", "rly3": "Emniyet rölesi", "tarayıcı1": "Ön sol tarayıcı", "tarayıcı2": "Ön sağ tarayıcı", "tarayıcı3": "Arka tarayıcı", "tsw100": "Ağ anahtarı", "rutx10": "Kablosuz yönlendirici", "e1242": "Giriş çıkış modülü", "e1214": "Röle modülü",
       "bilgisayar": "Bilgisayar", "ebx3": "Kodlayıcı ayırıcı", "jiro": "Dönüş ölçer", "arka kamera": "Arka kamera", "palet kamerası": "Palet kamerası", "ddr15": "5 V çevirici", "dra1a": "Vana rölesi", "dra1b": "Pompa rölesi", "basınç": "Basınç sensörü", "çizgi": "Yükseklik sensörü", "kapak fişi": "Üst kapak fişi",
       "uç sol": "Sol çatal ucu", "uç sağ": "Sağ çatal ucu", "tahrik": "Tahrik ünitesi", "ahm36": "Yön açısı kodlayıcısı", "dbv50": "Hız ölçüm tekeri", "stop sol": "Sol acil stop", "stop sağ": "Sağ acil stop", "reset": "Başlatma düğmesi", "buzzer": "Sesli uyarı", "ışık": "Işık çizgisi", "kızak ışığı": "Kızak ışığı"}
-KAYNAK = {"Emniyet rölesi uçları": "https://cdn.sick.com/media/docs/2/32/132/mounting_instructions_rely_ossd1_de_en_fr_im0087132.pdf", "Kodlayıcı ayırıcı uçları": "https://cdn.sick.com/media/docs/9/59/559/mounting_instructions_fx3_ebx3_und_fx3_ebx4_de_en_fr_im0067559.pdf",
+KAYNAK = {"Emniyet rölesi uçları": "https://cdn.sick.com/media/docs/0/20/020/operating_instructions_rely_ossd4_en_im0087020.pdf", "Kodlayıcı ayırıcı uçları": "https://cdn.sick.com/media/docs/9/59/559/mounting_instructions_fx3_ebx3_und_fx3_ebx4_de_en_fr_im0067559.pdf",
           "Moxa klemens sırası": "https://pct.wiki.uib.no/images/2/29/Moxa-iologik-e1200-series-manual-v15.10.pdf", "Yükseklik sensörü uçları": "https://www.micro-epsilon.com/download/manuals/man--wireSENSOR-WPS--en.pdf", "Dönüş ölçer uçları": "https://lp-research.atlassian.net/wiki/spaces/LKB/pages/1952546817"}
 
 PIN = {}  # "device.socket" or "device.socket/pin": name on the device, what it gives, what it accepts, mm² (lowest, highest) or None
@@ -41,6 +41,7 @@ def devices():
     pin("akü.artı", "+ kutbu", "48+", mm=STUD), pin("akü.eksi", "- kutbu", "48-", mm=STUD)
     for k in ("ed125", "f1", "f2", "k3", "k4"):
         pin(k + ".g", {"ed125": "saplama 1", "f1": "üst uç", "f2": "alt uç", "k3": "ana uç +A1", "k4": "ana uç A1 (yönsüz tip)"}[k], mm=STUD), pin(k + ".ç", {"ed125": "saplama 2", "f1": "alt uç", "f2": "üst uç", "k3": "ana uç -A2", "k4": "ana uç A2 (yönsüz tip)"}[k], mm=STUD), link(k + ".g", k + ".ç")
+    pin("ed125.yardımcı/1", "yardımcı kontak NO, 1. uç", mm=(0.5, 1.5)), pin("ed125.yardımcı/2", "yardımcı kontak NO, 2. uç", mm=(0.5, 1.5)), link("ed125.yardımcı/1", "ed125.yardımcı/2")
     pin("f2.ç2", "üst uç, ikinci pabuç", mm=STUD), link("f2.ç", "f2.ç2")
     pin("k1.g", "ana uç 1, M8", mm=STUD), pin("k1.ç", "ana uç 2, M8", mm=STUD), pin("k2.g", "ana uç 1, M8", mm=STUD), pin("k2.ç", "ana uç 2, M8", mm=STUD), pin("k2.ç2", "ana uç 2, ikinci pabuç", mm=STUD)
     link("k1.g", "k1.ç", "k2.g", "k2.ç", "k2.ç2")  # a copper strip joins K1 and K2
@@ -59,7 +60,7 @@ def devices():
         pin(f"f3.g{i}", f"{i}. yuva giriş"), pin(f"f3.ç{i}", f"{i}. yuva çıkış"), link(f"f3.g{i}", f"f3.ç{i}")
     pin("f3.ç3b", "3. yuva çıkış, ikinci tel"), link("f3.ç3", "f3.ç3b")
     pin("ddr240.48+", "TB1-3 (+Vin)", takes="48+"), pin("ddr240.48-", "TB1-2 (-Vin)", takes="48-")
-    pin("ddr240.24+", "TB2-1 (+Vo)", "24+"), pin("ddr240.24-", "TB2-3 (-Vo)", "0")
+    pin("ddr240.pe", "TB1-1 (FG, gövde)"), pin("ddr240.24+", "TB2-1 (+Vo)", "24+"), pin("ddr240.24-", "TB2-3 (-Vo)", "0")
     for i in range(1, 9):
         pin(f"f24.g{i}", f"{i} üst"), pin(f"f24.ç{i}", f"{i} alt")
     link(*[f"f24.{q}{i}" for q in "gç" for i in range(1, 7)]), link("f24.g7", "f24.ç7", "f24.g8", "f24.ç8")
@@ -117,9 +118,8 @@ def devices():
             pin(f"{x}.I{i}", f"I{i} (giriş)", takes=f"OSSDA|24+|{x}X1" if i % 2 else f"OSSDB|24+|{x}X2", mm=FLEXI)
         for i in range(1, 5):
             pin(f"{x}.Q{i}", f"Q{i} (çıkış)", f"Q{i}" if k == 1 else f"alan{k}{i}", mm=FLEXI)
-    for r, n in (("13", "13"), ("14", "14"), ("23", "23"), ("24", "24"), ("31", "31"), ("32", "32")):
-        pin("rly3." + r, n, mm=RELY)
-    link("rly3.13", "rly3.14"), link("rly3.23", "rly3.24"), link("rly3.31", "rly3.32")
+    for r in ("13", "23", "33", "43", "61"):  # four safe contacts and the feedback contact
+        pin("rly3." + r, r, mm=RELY), pin(f"rly3.{r[0]}{int(r[1]) + 1}", f"{r[0]}{int(r[1]) + 1}", mm=RELY), link("rly3." + r, f"rly3.{r[0]}{int(r[1]) + 1}")
     pin("rly3.I1", "I1 (giriş)", takes="Q1", mm=RELY), pin("rly3.I2", "I2 (giriş)", takes="Q2", mm=RELY), pin("rly3.A2", "A2 (0 V)", takes="0", mm=RELY)
     for k in (1, 2, 3):
         t, f = f"tarayıcı{k}.güç/", 3 if k == 3 else 2
@@ -134,7 +134,7 @@ def devices():
     for i in range(1, 17):
         low = "alt1" if i <= 8 else "alt2"
         up = {1: "üst1", 2: "üst1", 3: "üst1", 4: "üst1", 5: "üst5", 6: "üst5", 7: "üst2", 8: "üst5", 9: "üst3", 10: "üst4", 11: "üst3", 12: "üst4", 13: "üst5", 14: "üst2"}.get(i, "üst1")
-        pin(f"kapak fişi.{low}/{i}", f"uç {i}"), pin(f"kapak fişi.{up}/{i}", {13: "uç 1, ikinci tel", 14: "uç 1, üçüncü tel", 8: "uç 2, ikinci tel", 12: "uç 11, ikinci tel"}.get(i, f"uç {i}")), link(f"kapak fişi.{low}/{i}", f"kapak fişi.{up}/{i}")
+        pin(f"kapak fişi.{low}/{i}", f"uç {i}", mm=(0.2, 0.5)), pin(f"kapak fişi.{up}/{i}", {1: "uç 1 (ek klemens A)", 13: "uç 1 (ek klemens A)", 14: "uç 1 (ek klemens A)", 2: "uç 2 (ek klemens B)", 8: "uç 2 (ek klemens B)", 11: "uç 11 (ek klemens C)", 12: "uç 11 (ek klemens C)"}.get(i, f"uç {i}"), mm=(0.2, 0.5) if i in (3, 4, 5, 6, 7, 9, 10) else (0.2, 4)), link(f"kapak fişi.{low}/{i}", f"kapak fişi.{up}/{i}")
     link("kapak fişi.alt1/1", "kapak fişi.üst5/13", "kapak fişi.üst2/14"), link("kapak fişi.alt1/2", "kapak fişi.üst5/8"), link("kapak fişi.alt2/11", "kapak fişi.üst4/12")  # bridges in the upper half of the plug
     # network
     for k in (1, 2, 3):
@@ -159,7 +159,7 @@ def devices():
         name = ("AI0+", "AI0-", "AI1+", "AI1-", "AI2+", "AI2-", "AI3+", "AI3-", "COM0", "DI0", "DI1", "DI2", "DI3", "GND", "COM1", "DIO0", "DIO1", "DIO2", "DIO3", "GND")[i - 1]
         pin(f"e1242.{i}", f"{i} ({name})", takes={1: "4-20 mA", 2: "0", 3: "0-5 V", 4: "0"}.get(i), mm=M_IO)
         name = ("COM0", *[f"DI{k}" for k in range(6)], "GND", *[f"R{k // 2}_{'C' if k % 2 else 'NO'}" for k in range(12)])[i - 1]
-        pin(f"e1214.{i}", f"{i} ({name})", takes={2: "NPN", 8: "0"}.get(i), mm=M_IO)
+        pin(f"e1214.{i}", f"{i} ({name})", takes={1: "24+", 2: "NPN", 8: "0"}.get(i), mm=M_IO)
     for k in range(6):
         link(f"e1214.{9 + 2 * k}", f"e1214.{10 + 2 * k}")
     for k in ("e1242", "e1214"):
@@ -180,6 +180,9 @@ def devices():
                 same[t].append(f"{k}.{i}{c}")
         for keys in same.values():
             link(*keys)
+    for c in "ABCD":
+        pin("x8.PE" + c, f"PE {c} (toprak, raya basar)", mm=WAGO)
+    link(*["x8.PE" + c for c in "ABCD"])
 
 
 CABLES = []
@@ -208,7 +211,7 @@ def cables():
     one("Yürüme sürücüsü artı", "48", 6.5, "f2.ç", "fd144.dc+", 8.37), one("Yürüme sürücüsü eksi", "0", 6.5, "bara-.2", "fd144.dc-", 8.37)
     one("Pompa eksi", "0", 5.5, "bara-.4", "pompa.-", 6), one("Pompa artı", "48", 5.5, "k3.ç", "pompa.+", 6), one("Pompa sigortasından K3'e", "48", 5.5, "f3.ç1", "k3.g", 6), one("Pompa sigortasına", "48", 5.5, "bara+.1", "f3.g1", 6)
     one("Yön hattı sigortası", "48", 3.6, "k2.ç2", "f3.g2", 2.5), one("Yön sürücüsü artı", "48", 3.6, "f3.ç2", "fd124.dc+", 2.5), one("Yön sürücüsü eksi", "0", 3.6, "bara-.5", "fd124.dc-", 2.5)
-    one("Fren direnci", "motor", 3.2, "fren direnci.uç1", "fd144.rb-", 1.5), one("Fren direnci artı", "48", 3.2, "f2.ç2", "fren direnci.uç2", 1.5, note="Sürücünün DC+ ucuna ikinci tel sığmıyor. Aynı hattaki sigorta çıkışına bağlandı.")
+    one("Fren direnci", "motor", 3.2, "fren direnci.uç1", "fd144.rb-", 1.5), one("Fren direnci artı", "48", 3.6, "f2.ç2", "fren direnci.uç2", 2.5, note="Sürücünün DC+ ucuna ikinci tel sığmıyor. Aynı hattaki sigorta çıkışına bağlandı.")
     # scanners: the core pair for the supply leaves the jacket at the safety module and goes on to X8
     for k, (name, x) in enumerate((("Ön sol tarayıcı", 1), ("Ön sağ tarayıcı", 2), ("Arka tarayıcı", 3)), 1):
         t, q = f"tarayıcı{k}.güç/", 3 if k == 3 else 2
@@ -227,7 +230,7 @@ def cables():
     C("Dönüş ölçer", "can", 5.5, ("kırmızı", "jiro.fiş/8", "x9.1B", 0.25), ("gri", "jiro.fiş/5", "x9.2B", 0.25), ("beyaz", "jiro.fiş/1", "x9.3B", 0.25), ("kahverengi", "jiro.fiş/2", "x9.5B", 0.25), note="Belge fişe 5 uçlu diyor ama 8 uç sayıyor. Üreticiye sorulacak.", main=(None, "x9.3B"))
     C("Arka kamera", "ölçü", 5.5, ("USB 3.0", "arka kamera.usb/C", "bilgisayar.usb1/A", 0.1))
     # 24 V
-    one("24 V giriş", "24", 3.6, "ddr240.24+", "f24.ç1", 2.5), one("24 V eksi", "0", 3.6, "ddr240.24-", "f24.ç8", 2.5)
+    one("24 V giriş", "24", 3.6, "ddr240.24+", "f24.ç1", 2.5), one("24 V eksi", "0", 3.6, "ddr240.24-", "f24.ç8", 2.5), one("Çevirici gövde hattı", "toprak", 2.8, "ddr240.pe", "x8.PEA", 1.5, "sarı/yeşil", note="Toprak klemensi taşıma rayına, ray da şasiye basar.")
     one("Güvenlik 24 V", "24", 2.8, "f24.g1", "x8.1A", 1.5), one("Güvenlik 0 V", "0", 2.8, "f24.ç7", "x8.3A", 1.5)
     C("Güvenlik ana modülü beslemesi", "24", 3.6, ("kahverengi", "x8.1B", "cpu.A1", 0.5), ("mavi", "x8.3B", "cpu.A2", 0.5))
     one("Emniyet rölesi 24 V", "24", 2.4, "f24.g2", "rly3.13", 0.5)
@@ -242,30 +245,31 @@ def cables():
     one("Röle ortak ucu 24 V", "24", 2.4, "x9.10A", "e1214.20", 0.75), one("Analog eksi", "0", 2.4, "x9.6A", "e1242.2", 0.5), one("Emniyet rölesi 0 V", "0", 2.4, "x9.8B", "rly3.A2", 0.5), one("Yarı iletken röle 0 V", "0", 2.4, "x9.7C", "dra1b.4", 0.5)
     # cover, stop buttons
     C("Acil stop ve başlatma", "güvenlik", 7, *[(c, f"kapak fişi.alt1/{i}", f"xtio2.{t}", 0.5) for i, (c, t) in enumerate(zip(P, ("X1", "X2", "I3", "I4", "I5", "I6", "I7")), 1)])
-    C("Uyarı ve ışık", "sinyal", 5.5, ("kahverengi", "kapak fişi.alt2/9", "e1214.9", 0.75), ("beyaz", "kapak fişi.alt2/10", "e1214.11", 0.5))
-    one("Uyarı ve ışık eksisi", "0", 2.4, "kapak fişi.alt2/11", "x9.7D", 0.75)
+    C("Uyarı ve ışık", "sinyal", 5.5, ("kahverengi", "kapak fişi.alt2/9", "e1214.9", 0.5), ("beyaz", "kapak fişi.alt2/10", "e1214.11", 0.5))
+    one("Uyarı ve ışık eksisi", "0", 2.4, "kapak fişi.alt2/11", "x9.7D", 0.5)
     # contactors
     C("Emniyet rölesine", "güvenlik", 5, ("kahverengi", "xtio1.Q1", "rly3.I1", 0.5), ("beyaz", "xtio1.Q2", "rly3.I2", 0.5))
     one("K1 bobini", "güvenlik", 2.4, "rly3.14", "k1.bobin/+", 1, "kahverengi"), one("K1 bobini eksisi", "0", 2.4, "x9.8C", "k1.bobin/-", 1, "mavi")
-    C("K2 bobini", "güvenlik", 4, ("kahverengi", "k1.bobin2/+", "k2.bobin/+", 1), ("mavi", "k1.bobin2/-", "k2.bobin/-", 1), note="K1 ve K2 aynı röle ucundan, birlikte çeker.")
+    one("K2 bobini", "güvenlik", 2.4, "rly3.24", "k2.bobin/+", 1, "kahverengi", note="K1'den ayrı bir röle kontağından gelir. Tellerden biri 24 V'a değse bile öbür kontaktör açılır."), one("K2 bobini eksisi", "0", 2.4, "k1.bobin2/-", "k2.bobin/-", 1, "mavi")
     C("K1 geri bildirimi", "güvenlik", 4, ("kahverengi", "k1.yardımcı/COM", "xtio3.X1", 0.5), ("beyaz", "k1.yardımcı/NC", "xtio3.I3", 0.5)), C("K2 geri bildirimi", "güvenlik", 4, ("kahverengi", "k2.yardımcı/COM", "xtio3.X2", 0.5), ("beyaz", "k2.yardımcı/NC", "xtio3.I4", 0.5))
-    one("Röle geri bildirimi", "güvenlik", 2.4, "rly3.32", "xtio3.I5", 0.5)
-    C("K3 bobini", "güvenlik", 4, ("beyaz", "k3.bobin/+", "xtio1.Q3", 0.5)), C("K4 bobini", "sinyal", 4, ("beyaz", "k4.bobin/+", "e1214.13", 0.5))
+    one("Röle geri bildirimi", "güvenlik", 2.4, "rly3.62", "xtio3.I5", 0.5)
+    C("K3 bobini", "güvenlik", 4, ("beyaz", "k3.bobin/+", "xtio1.Q3", 0.5))
+    one("K4 izni, akü şalterine", "sinyal", 2.4, "e1214.13", "ed125.yardımcı/1", 0.5, "beyaz", note="Akü şalterine basılınca K4 de bırakır, şarj cihazı robotu beslemeye devam edemez."), one("K4 bobini", "sinyal", 2.4, "ed125.yardımcı/2", "k4.bobin/+", 0.5, "beyaz"), one("K4 bobini eksisi", "0", 2.4, "k4.bobin/-", "x9.8A", 0.5, "mavi")
     # brake: its current passes the safety relay, so it closes even if the drive fails
     C("Yürüme sürücüsü kumandası", "güvenlik", 5, ("beyaz", "x8.6A", "fd144.x3-6", 0.75), ("siyah", "x8.7A", "fd144.x3-11", 0.75), ("kahverengi", "x8.2B", "fd144.x3-1", 0.75), ("mavi", "x8.4B", "fd144.x3-2", 0.75))
-    C("Fren, emniyet rölesinden", "güvenlik", 4.5, ("kahverengi", "x8.6B", "rly3.23", 0.75), ("beyaz", "x8.8B", "rly3.24", 0.75), main=("x8.8B", None), note="Röle bırakınca fren akımı kesilir, yay freni kapatır. Sürücü bozulsa da çalışır.")
+    C("Fren, emniyet rölesinden", "güvenlik", 4.5, ("kahverengi", "x8.6B", "rly3.33", 0.75), ("beyaz", "x8.8B", "rly3.34", 0.75), main=("x8.8B", None), note="Röle bırakınca fren akımı kesilir, yay freni kapatır. Sürücü bozulsa da çalışır.")
     one("Sürücü izni", "güvenlik", 2.4, "xtio1.Q4", "fd144.x3-8", 0.5), C("Yön sürücüsü kumandası", "24", 3.6, ("kahverengi", "x8.2C", "fd124.x3-1", 0.5), ("mavi", "x8.4C", "fd124.x3-2", 0.5))
     # sensors and valve
-    C("Şarj algılama", "sinyal", 3.6, ("siyah", "robopad.hal/siyah", "e1214.8", 0.25), ("beyaz", "robopad.hal/beyaz", "e1214.2", 0.25), ("kırmızı", "robopad.hal/kırmızı", "e1214.10", 0.25), main=(None, "e1214.2"))
+    C("Şarj algılama", "sinyal", 3.6, ("siyah", "robopad.hal/siyah", "e1214.8", 0.25), ("beyaz", "robopad.hal/beyaz", "e1214.2", 0.25), ("kırmızı", "robopad.hal/kırmızı", "e1214.1", 0.25), main=(None, "e1214.2"))
     C("Basınç sensörü", "sinyal", 5, ("mavi", "basınç.fiş/3", "e1242.1", 0.34), ("kahverengi", "basınç.fiş/1", "e1242.V+", 0.34), note="Modülün içindeki köprü 1. kanalda akım (4-20 mA) konumuna alınır.", main=(None, "e1242.1"))
-    one("Röle 48 V beslemesi", "48", 2.8, "f3.ç3b", "dra1a.1", 1.5), one("Vana rölesi komutu", "24", 2.4, "e1214.15", "dra1a.3", 0.5), one("Pompa rölesi komutu", "24", 2.4, "e1214.17", "dra1b.3", 0.5)
+    one("Vana ve pompa rölesi 48 V", "48", 2.8, "f3.ç3b", "rly3.43", 1.5, note="Emniyet rölesinin dördüncü kontağından geçer. Röle bırakınca iniş vanası kapanır, pompanın rölesi de açılır."), one("48 V, yarı iletken rölelere", "48", 2.8, "rly3.44", "dra1a.1", 1.5), one("Vana rölesi komutu", "24", 2.4, "e1214.15", "dra1a.3", 0.5), one("Pompa rölesi komutu", "24", 2.4, "e1214.17", "dra1b.3", 0.5)
     one("İniş vanası", "48", 2.4, "pompa.vana", "dra1a.2", 1, note="Vana iki ucundaki ters diyotla korunur."), one("Pompa rölesi", "48", 2.4, "pompa.röle bobini", "dra1b.2", 1, note="Bobin voltajı belgede yok, Bucher'e sorulacak. Bobinin iki ucunda ters diyot var.")
     one("Vana eksisi", "0", 2.4, "pompa.vana2", "pompa.-2", 1), one("Pompa rölesi eksisi", "0", 2.4, "pompa.röle bobini 2", "pompa.-3", 1)
     # branches: single cores that leave the jacket of another cable at its end and go on to a terminal block
     for of, end, dia, *q in (("Ön sol tarayıcı", "b", 2.8, ("kahverengi", "tarayıcı1.güç/kahverengi", "x8.1C", 0.5), ("mavi", "tarayıcı1.güç/mavi", "x8.3C", 0.5)), ("Ön sağ tarayıcı", "b", 2.8, ("kahverengi", "tarayıcı2.güç/kahverengi", "x8.1D", 0.5), ("mavi", "tarayıcı2.güç/mavi", "x8.3D", 0.5)),
                              ("Arka tarayıcı", "b", 2.8, ("kahverengi", "tarayıcı3.güç/kahverengi", "x8.2A", 0.5), ("mavi", "tarayıcı3.güç/mavi", "x8.4A", 0.5)), ("Yön açısı", "b", 2.4, ("kırmızı", "ahm36.fiş/2", "x8.2D", 0.25), ("mavi", "ahm36.fiş/3", "x8.5C", 0.25)),
                              ("Ağ anahtarı beslemesi", "a", 1.7, ("siyah", "tsw100.güç/siyah", "x8.5A", 0.5)), ("Yönlendirici beslemesi", "a", 1.7, ("siyah", "rutx10.güç/siyah", "x8.5B", 0.5)), ("K3 bobini", "b", 1.7, ("beyaz", "k3.bobin/-", "x8.4D", 0.5)),
-                             ("K4 bobini", "b", 1.7, ("beyaz", "k4.bobin/-", "x9.8A", 0.5)), ("Kızak ışığı", "b", 1.7, ("mavi", "kızak ışığı.uç/-", "x9.8D", 0.5)), ("Kaldırma yüksekliği", "b", 1.7, ("beyaz", "çizgi.uç/beyaz", "x9.4A", 0.25))):
+                              ("Kızak ışığı", "b", 1.7, ("mavi", "kızak ışığı.uç/-", "x9.8D", 0.5)), ("Kaldırma yüksekliği", "b", 1.7, ("beyaz", "çizgi.uç/beyaz", "x9.4A", 0.25))):
         C(of + ", besleme damarı" if len(q) > 1 else of + ", " + q[0][0].strip(" -") + " damar", "24" if len(q) > 1 or "yük" in of else "0", dia, *q, note=f"\"{of}\" kablosunun damarı, kılıfın ucunda ayrılır.", main=(f"dal:{of}:{end}", None))
     # laid by hand in kablo.py: fork frame, steering, top cover
     for q, c in (("sol", "C"), ("sağ", "D")):
@@ -283,29 +287,38 @@ def cables():
     C("Sağ acil stop", "güvenlik", 5, ("kahverengi", "stop sağ.uç/21", "kapak fişi.üst1/1", 0.5), ("beyaz", "stop sağ.uç/11", "kapak fişi.üst1/2", 0.5), ("mavi", "stop sağ.uç/22", "kapak fişi.üst1/3", 0.5), ("siyah", "stop sağ.uç/12", "kapak fişi.üst1/4", 0.5))
     C("Sol acil stop", "güvenlik", 5, ("kahverengi", "stop sol.uç/21", "kapak fişi.üst5/13", 0.5), ("beyaz", "stop sol.uç/11", "kapak fişi.üst5/8", 0.5), ("mavi", "stop sol.uç/22", "kapak fişi.üst5/5", 0.5), ("siyah", "stop sol.uç/12", "kapak fişi.üst5/6", 0.5))
     C("Başlatma düğmesi", "güvenlik", 4, ("kahverengi", "reset.uç/13", "kapak fişi.üst2/14", 0.5), ("beyaz", "reset.uç/14", "kapak fişi.üst2/7", 0.5))
-    C("Işık çizgisi", "sinyal", 4, ("kırmızı", "ışık.uç/+", "kapak fişi.üst3/9", 0.75), ("siyah", "ışık.uç/-", "kapak fişi.üst3/11", 0.75)), C("Sesli uyarı", "sinyal", 4, ("kahverengi", "buzzer.uç/+", "kapak fişi.üst4/10", 0.5), ("mavi", "buzzer.uç/-", "kapak fişi.üst4/12", 0.5))
+    C("Işık çizgisi", "sinyal", 4, ("kırmızı", "ışık.uç/+", "kapak fişi.üst3/9", 0.5), ("siyah", "ışık.uç/-", "kapak fişi.üst3/11", 0.5)), C("Sesli uyarı", "sinyal", 4, ("kahverengi", "buzzer.uç/+", "kapak fişi.üst4/10", 0.5), ("mavi", "buzzer.uç/-", "kapak fişi.üst4/12", 0.5))
 
 
 BRIDGE = [("cpu.A1", "xtio1.A1", 0.5), ("xtio1.A1", "xtio2.A1", 0.5), ("xtio2.A1", "xtio3.A1", 0.5), ("cpu.A2", "xtio1.A2", 0.5), ("xtio1.A2", "xtio2.A2", 0.5), ("xtio2.A2", "xtio3.A2", 0.5), *[(f"e1214.{i}", f"e1214.{i + 2}", 0.5) for i in range(10, 20, 2)],
-          ("e1214.V-", "e1214.8", 0.5), ("e1242.2", "e1242.4", 0.5), ("rly3.13", "rly3.31", 0.5), ("fd144.x3-2", "fd144.x3-7", 0.5), ("dra1a.1", "dra1b.1", 1.5), ("dra1a.4", "dra1b.4", 0.5)]  # short pieces of wire between terminals of neighbours
+          ("e1214.V-", "e1214.8", 0.5), ("e1242.2", "e1242.4", 0.5), ("rly3.13", "rly3.23", 0.5), ("rly3.23", "rly3.61", 0.5), ("e1214.1", "e1214.10", 0.5), ("x8.5D", "x8.PEB", 1.5), ("fd144.x3-2", "fd144.x3-7", 0.5), ("dra1a.1", "dra1b.1", 1.5), ("dra1a.4", "dra1b.4", 0.5)]  # short pieces of wire between terminals of neighbours
 # small parts clamped together with the wires: they join two nets on purpose, so they are not wires for check()
-EXTRA = [("k1.yardımcı/NC", "k1.bobin/-", "direnç 6,8 kΩ, 0,5 W", "Ayna kontağı en az 5 mA ister, güvenlik girişi yaklaşık 3 mA çeker. Dirençle birlikte yaklaşık 6,5 mA geçer."),
+EXTRA = [("kapak fişi.üst1/1", "kapak fişi.üst2/14", "ek klemens A, WAGO 221-415", "Üç telin birleştiği yer, kapağın içinde. Fişe tek tel girer."), ("kapak fişi.üst1/2", "kapak fişi.üst5/8", "ek klemens B, WAGO 221-413", "İki acil stopun ortak teli."), ("kapak fişi.üst3/11", "kapak fişi.üst4/12", "ek klemens C, WAGO 221-413", "Işık ve sesin ortak eksisi."),
+         ("x9.10B", "e1214.2", "direnç 10 kΩ, 0,25 W", "Şarj algılayıcının belgesi istiyor. Moxa girişi NPN bağlantıda, ortak ucu 24 V. Direncin 24 V bacağı yandaki X9'a girer, çünkü modülün ortak ucunda zaten iki tel var."),
+         ("k1.yardımcı/NC", "k1.bobin/-", "direnç 6,8 kΩ, 0,5 W", "Ayna kontağı en az 5 mA ister, güvenlik girişi yaklaşık 3 mA çeker. Dirençle birlikte yaklaşık 6,5 mA geçer."),
          ("k2.yardımcı/NC", "k2.bobin/-", "direnç 6,8 kΩ, 0,5 W", "K1'deki ile aynı."),
          ("x8.8C", "x8.7C", "varistör, 24 V", "Röle frenin akımını kesince çıkan gerilimi yutar. Frenin kapanma süresi ölçülecek."),
          ("k3.bobin/+", "k3.bobin/-", "varistör, 24 V", "Kontaktörün belgesi diyot yerine varistör öneriyor."), ("k4.bobin/+", "k4.bobin/-", "varistör, 24 V", "K3'teki ile aynı."),
          ("pompa.vana2", "pompa.vana", "diyot, 100 V", "Vana kapanırken çıkan gerilimi yutar. Çizgili ucu artıya gelir."), ("pompa.röle bobini 2", "pompa.röle bobini", "diyot, 100 V", "Vanadaki ile aynı."),
          ("ahm36.fiş/4", "ahm36.fiş/5", "direnç 120 Ω", "CAN0 hattının sonu."), ("uç sağ.hat/H", "uç sağ.hat/L", "direnç 120 Ω", "CAN1 hattının sonu, sağ çatal ucundaki kartın üstünde.")]
-# what an independent look at this list found and paper cannot settle
-OPEN = ["K1'e giden ve K2'den çıkan artı kablolar birbirine değerse iki kontaktör de işe yaramaz ve geri bildirim bunu görmez. İki kablo ayrı yoldan gidecek, K2'nin çıkış gerilimi ayrıca izlenecek.",
-        "K1 ve K2'nin bobinleri aynı röle ucundan besleniyor. O tel 24 V'a değerse ikisi birden çekili kalır. Tel ayrı kılıfta gidecek ya da ikinci bir emniyet rölesi eklenecek.",
-        "Pompayı kesen K3'ün geri bildirimi yok. İniş vanası da güvenlik çıkışından ayrı: rölesi yapışırsa çatal yavaşça iner.",
-        "Yön sigortasına, çevirici sigortasına, pompa sigortasına ve fren direncine giden kısa kablolar, önlerindeki 50 ya da 63 A sigortaya göre ince. Ya sigorta baraya yaklaşacak ya kablo kalınlaşacak.",
-        "Robot şarjdayken akü şalterine basılırsa şarj cihazı hattı beslemeye devam eder. Bakımdan önce robot istasyondan ayrılacak, şarjı kesen bir bağlantı da eklenecek.",
-        "Tarayıcının belgesi 20 ms'lik elektrik kesintisini aşan bir besleme istiyor. 24 V çevirici bunu tek başına sağlamıyor, ek bir tampon modül gerekebilir. Üç tarayıcı açılırken birlikte 3,9 A çekebilir, sigortası gecikmeli tip olacak.",
-        "Şarj algılamanın belgesi 1-10 kΩ direnç istiyor, Moxa girişinin kuru kontak bağlantısı buna gerek bırakmıyor olabilir. Denenecek.",
-        "Topraklama ve kablo ekranları çizilmedi. Tarayıcılar, güvenlik rayı ve kodlayıcı ayırıcı bunu istiyor.",
-        "Güvenlik ana modülünün sistem fişi (FX3-MPL0) ayrı ısmarlanıyor, fiyatı listede yok.",
-        "Üst kapak fişinin 1. ucuna üç tel geliyor (iki acil stop ve başlatma düğmesi), 2. ve 11. ucuna ikişer tel. Fişin ürünü seçilmedi. Seçilirken boş kalan dört ucun köprü yapılabildiğine bakılacak."]
+# what an independent look at this list found: how each point was solved in the design, and what paper cannot settle
+SOLVED = [("İki kontaktörün artı kabloları birbirine değerse", "K2'nin çıkış kablosu yalıtkan örgü kılıfa girer. Çizimde K1'in kablosuna en çok 6 mm yaklaşıyor, iki kablo ayrı kelepçelerle tutulacak. Ayrıca bilgisayar her açılışta K1 ve K2 açıkken yürüme sürücüsünün okuduğu gerilimin düştüğüne bakar, düşmüyorsa robotu yürütmez. Fren ve sürücü izni de ayrıca kesiliyor."),
+          ("İki bobin aynı telden besleniyordu", "4 kontaklı emniyet rölesine geçildi (SICK RLY3-OSSD400). K1 ve K2'nin her biri kendi kontağından besleniyor. Bir tel 24 V'a değse bile öbür kontaktör açılır."),
+          ("Pompa kontaktörü ve iniş vanası", "Vananın ve pompa rölesinin 48 V'u emniyet rölesinin dördüncü kontağından geçiyor. K3 yapışsa bile pompa durur, vana rölesi yapışsa bile çatal inmez. K3'ün yapışıp yapışmadığına her açılışta basınç sensörüyle bakılır."),
+          ("Sigortasına göre ince kısa kablolar", "Hesaplandı. 63 A ana sigorta kısa devrede en çok 24.900 A²s geçiriyor, 2,5 mm² tel 82.000 A²s taşıyor. Aşırı akımı her hattın kendi sigortası keser. Yalnız fren direncinin artı teli sınırdaydı, 1,5 yerine 2,5 mm² oldu. Öbür telinde akımı direncin kendisi sınırlar. Bu kısa teller yalıtkan kılıfa girer. Sigorta değerleri üreticinin alternatif akım tablosundan, akü akımındaki değer Eaton'a sorulacak."),
+          ("Akü şalteri basılıyken şarj cihazı beslemeye devam ediyordu", "Şalterin yardımcı kontaklı türü seçildi, K4'ün bobin hattı o kontaktan geçiyor. Şaltere basınca şarj ucu da açılır."),
+          ("Tarayıcıların 20 ms elektrik kesintisi şartı", "Bu şart şebekeden beslenen makineler için yazılmış. Robot aküden besleniyor, kesinti beklenmiyor. SICK'e yine de sorulacak. Açılış akımı için 24 V sigortaları gecikmeli tip seçildi."),
+          ("Şarj algılamanın direnci", "Moxa'nın el kitabındaki NPN bağlantısı kullanıldı: ortak uca 24 V, sinyal ile 24 V arasına 10 kΩ direnç."),
+          ("Topraklama", "X8'e raya basan bir toprak klemensi eklendi. 24 V eksisi gövdeye yalnız burada bağlanır. Raylar, tarayıcı braketleri ve sürücüler birer cıvatasında dişli pulla, boyası kazınmış yerden gövdeye basar. Kablo ekranları raydaki ekran kelepçesine bağlanır. 48 V hattı gövdeye bağlanmaz."),
+          ("Sistem fişinin fiyatı", "FX3-MPL000001 yaklaşık 44-54 €, maliyete eklendi."),
+          ("Üst kapak fişi", "D-Sub 25 seçildi. Her uca tek tel girer, ortak teller kapağın içinde üç küçük ek klemensle birleşir.")]
+OPEN = ["Akü ile ana sigorta arasındaki yaklaşık 45 cm kabloyu hiçbir sigorta korumuyor. Yalıtkan kılıfa girecek. Akünün içindeki korumanın kısa devrede ne kadar hızlı kestiği ROYPOW'a sorulacak, yeterli değilse sigorta akü kutbuna taşınacak.",
+        "Şarj hattını şimdi şarj cihazının 25 A sınırı ve kısa devrede 63 A ana sigorta koruyor. Kablonun kendi 32 A sigortası için yer ve ürün seçilecek.",
+        "Kinco sürücülerinin 24 V eksisi ile 48 V eksisi içeride birleşiyor mu, belgede yazmıyor. Birleşiyorsa 48 V eksisi de gövdeye bağlanmış olur, topraklama ona göre değişir. Kinco'ya sorulacak.",
+        "Ana sigortanın ve yürüme sigortasının doğru akımdaki kesme değeri belgede yok, Eaton'a sorulacak.",
+        "8 kabloda uç sırası ya da voltaj belgede yok ya da çelişkili, üreticilere sorulacak.",
+        "Kontaktörlerin, frenin, vananın ve acil stopların gerçekten kestiği, açılış denetimleriyle birlikte masada denenecek.",
+        "Güvenlik devresine makine güvenliği uzmanı bakmadı, güvenlik düzeyi hesaplanmadı."]
 # inputs of a device that may stay open
 IDLE = ("x8.", "x9.", "xtio1.I", "xtio2.I", "xtio3.I", "fd124.x3-", "robopad.")
 FUSE = {"f24.g1": 4, "f24.g2": 4, "f24.g3": 2, "f24.g4": 2, "f24.g5": 4, "f24.g6": 4, "f3.ç1": 30, "f3.ç2": 10, "f3.ç3": 10, "f3.ç3b": 10, "f2.ç": 50, "f1.g": 63}  # A
@@ -379,7 +392,7 @@ def text(key):
     return f"{AD[device(key)]}, {PIN[key]['ad']}"
 
 
-GRUP = {"48": "48 V güç", "0": "Eksi hatlar", "motor": "Motorlar", "güvenlik": "Güvenlik", "ağ": "Ağ", "can": "CAN veri hattı", "ölçü": "Kodlayıcı ve kamera", "24": "24 V ve 5 V", "sinyal": "Sensör, ışık ve vana"}
+GRUP = {"48": "48 V güç", "0": "Eksi hatlar", "motor": "Motorlar", "güvenlik": "Güvenlik", "ağ": "Ağ", "can": "CAN veri hattı", "ölçü": "Kodlayıcı ve kamera", "24": "24 V ve 5 V", "toprak": "Topraklama", "sinyal": "Sensör, ışık ve vana"}
 
 
 def fits(c):
@@ -391,7 +404,7 @@ def fits(c):
         said.append("fiş ve uç sırası tutuyor")
     if ranged:
         said.append("tel kalınlığı klemense uyuyor")
-    said.append({"48": "hattın gerilimi iki cihaza uygun", "0": "doğru eksiye gidiyor", "24": "gerilim iki uçta uygun", "motor": "faz sırası aynı" if len(c["damar"]) > 1 else "hattın gerilimi iki cihaza uygun"}.get(c["tür"], "çıkış ile giriş aynı türden"))
+    said.append({"48": "hattın gerilimi iki cihaza uygun", "0": "doğru eksiye gidiyor", "24": "gerilim iki uçta uygun", "toprak": "gövdeye gidiyor", "motor": "faz sırası aynı" if len(c["damar"]) > 1 else "hattın gerilimi iki cihaza uygun"}.get(c["tür"], "çıkış ile giriş aynı türden"))
     lost = sorted({AD[device(k)] for k in keys if PIN[k]["mm"] is None and "/" not in k and "." in k and device(k) not in ("fren direnci", "pompa")})
     ask = "sorulacak" in c["not_"]
     return ("Üretici onayı bekliyor. Bilinen kadarıyla: " if ask else "Denetlendi: ") + ", ".join(said) + "." + (f" Klemensin tel aralığı belgede yok: {', '.join(lost)}." if lost else ""), ask
@@ -415,6 +428,8 @@ cables()
 if __name__ == "__main__":
     bad, twice = check()
     bad += [f"{p}: {k} diye bir uç yok" for a, b, p, _ in EXTRA for k in (a, b) if k not in PIN]
+    ends = Counter(k for x, y in [w[1:3] for c in CABLES for w in c["damar"]] + [q[:2] for q in BRIDGE + EXTRA] for k in (x, y))
+    bad += [f"{k}: küçük parçayla birlikte {n} tel" for k, n in ends.items() if n > 2]
     print(len(CABLES), "kablo,", sum(len(c["damar"]) for c in CABLES), "damar,", len(BRIDGE), "köprü teli,", len(twice), "uçta iki tel")
     print("\n".join(bad) or "hata yok")
     # the check has to notice the faults it was written for

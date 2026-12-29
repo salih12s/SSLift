@@ -1,10 +1,10 @@
 # SSLift kablo rehberi
 
-110 kablo, 238 damar ve 17 kısa köprü teli. Her damarın iki ucu, rengi ve kalınlığı yazıyor.
+114 kablo, 241 damar ve 20 kısa köprü teli. Her damarın iki ucu, rengi ve kalınlığı yazıyor.
 
 Kağıt üstünde denetlendi, hiçbir şey bağlanıp denenmedi. Denetim şuna bakıyor: her uç istediği gerilimi alıyor mu, iki ayrı kaynak aynı hatta birleşiyor mu, tel klemense sığıyor mu, sigorta teli koruyor mu, bir uçta ikiden çok tel var mı.
 
-Bir uca iki tel giren 27 yerde ikili yüksük kullanılır. Tabloda bu damarların yanında * var. Bu sayıya cıvataya basılan pabuçlar, çevirici sigortasının iki telli çıkışı ve üst kapak fişinin ortak uçları girmiyor, onlar tabloda "ikinci tel" ya da "üçüncü tel" diye yazıyor.
+Bir uca iki tel giren 29 yerde ikili yüksük kullanılır. Tabloda bu damarların yanında * var. Bu sayıya cıvataya basılan pabuçlar ve çevirici sigortasının iki telli çıkışı girmiyor, onlar tabloda "ikinci pabuç" ya da "ikinci tel" diye yazıyor.
 
 ## Üreticiye sorulacaklar
 
@@ -31,7 +31,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun.
 
 ### Şalter çıkışı
 
-Akü şalteri ile Ana sigorta 63 A arası. Dış çap 9 mm, boy 0,28 m.
+Akü şalteri ile Ana sigorta 63 A arası. Dış çap 9 mm, boy 0,26 m.
 
 | Damar | Akü şalteri | Ana sigorta 63 A | mm² |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun.
 
 ### Yürüme hattı K1'e
 
-Artı bara ile K1 kontaktörü arası. Dış çap 9 mm, boy 1,15 m.
+Artı bara ile K1 kontaktörü arası. Dış çap 9 mm, boy 1,16 m.
 
 | Damar | Artı bara | K1 kontaktörü | mm² |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun.
 
 ### Yürüme hattı K2'den
 
-K2 kontaktörü ile Yürüme sigortası 50 A arası. Dış çap 9 mm, boy 1,11 m.
+K2 kontaktörü ile Yürüme sigortası 50 A arası. Dış çap 9 mm, boy 1,10 m.
 
 | Damar | K2 kontaktörü | Yürüme sigortası 50 A | mm² |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede 
 
 ### Şarj artı
 
-Şarj kontakları ile K4 kontaktörü arası. Dış çap 8 mm, boy 0,34 m.
+Şarj kontakları ile K4 kontaktörü arası. Dış çap 8 mm, boy 0,35 m.
 
 | Damar | Şarj kontakları | K4 kontaktörü | mm² |
 |---|---|---|---|
@@ -91,7 +91,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun.
 
 ### Şarj, K4'ten baraya
 
-K4 kontaktörü ile Artı bara arası. Dış çap 8 mm, boy 1,06 m.
+K4 kontaktörü ile Artı bara arası. Dış çap 8 mm, boy 0,95 m.
 
 | Damar | K4 kontaktörü | Artı bara | mm² |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun.
 
 ### Yürüme sürücüsü artı
 
-Yürüme sigortası 50 A ile Yürüme sürücüsü arası. Dış çap 6,5 mm, boy 0,33 m.
+Yürüme sigortası 50 A ile Yürüme sürücüsü arası. Dış çap 6,5 mm, boy 0,42 m.
 
 | Damar | Yürüme sigortası 50 A | Yürüme sürücüsü | mm² |
 |---|---|---|---|
@@ -111,7 +111,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun
 
 ### Pompa artı
 
-K3 kontaktörü ile Hidrolik ünite arası. Dış çap 5,5 mm, boy 0,30 m.
+K3 kontaktörü ile Hidrolik ünite arası. Dış çap 5,5 mm, boy 0,31 m.
 
 | Damar | K3 kontaktörü | Hidrolik ünite | mm² |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun.
 
 ### Pompa sigortasından K3'e
 
-48 V sigortaları ile K3 kontaktörü arası. Dış çap 5,5 mm, boy 1,06 m.
+48 V sigortaları ile K3 kontaktörü arası. Dış çap 5,5 mm, boy 0,99 m.
 
 | Damar | 48 V sigortaları | K3 kontaktörü | mm² |
 |---|---|---|---|
@@ -131,7 +131,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede 
 
 ### Pompa sigortasına
 
-Artı bara ile 48 V sigortaları arası. Dış çap 5,5 mm, boy 0,15 m.
+Artı bara ile 48 V sigortaları arası. Dış çap 5,5 mm, boy 0,17 m.
 
 | Damar | Artı bara | 48 V sigortaları | mm² |
 |---|---|---|---|
@@ -141,7 +141,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede 
 
 ### Yön hattı sigortası
 
-K2 kontaktörü ile 48 V sigortaları arası. Dış çap 3,6 mm, boy 0,97 m.
+K2 kontaktörü ile 48 V sigortaları arası. Dış çap 3,6 mm, boy 0,95 m.
 
 | Damar | K2 kontaktörü | 48 V sigortaları | mm² |
 |---|---|---|---|
@@ -151,7 +151,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede 
 
 ### Yön sürücüsü artı
 
-48 V sigortaları ile Yön sürücüsü arası. Dış çap 3,6 mm, boy 0,55 m.
+48 V sigortaları ile Yön sürücüsü arası. Dış çap 3,6 mm, boy 0,51 m.
 
 | Damar | 48 V sigortaları | Yön sürücüsü | mm² |
 |---|---|---|---|
@@ -161,27 +161,37 @@ Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede 
 
 ### Fren direnci artı
 
-Yürüme sigortası 50 A ile Fren direnci arası. Dış çap 3,2 mm, boy 1,20 m.
+Yürüme sigortası 50 A ile Fren direnci arası. Dış çap 3,6 mm, boy 1,29 m.
 
 | Damar | Yürüme sigortası 50 A | Fren direnci | mm² |
 |---|---|---|---|
-| kırmızı | üst uç, ikinci pabuç | 2. tel | 1,5 |
+| kırmızı | üst uç, ikinci pabuç | 2. tel | 2,5 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun. Sürücünün DC+ ucuna ikinci tel sığmıyor. Aynı hattaki sigorta çıkışına bağlandı.
 
-### Röle 48 V beslemesi
+### Vana ve pompa rölesi 48 V
 
-48 V sigortaları ile Vana rölesi arası. Dış çap 2,8 mm, boy 0,96 m.
+48 V sigortaları ile Emniyet rölesi arası. Dış çap 2,8 mm, boy 1,26 m.
 
-| Damar | 48 V sigortaları | Vana rölesi | mm² |
+| Damar | 48 V sigortaları | Emniyet rölesi | mm² |
 |---|---|---|---|
-| kırmızı * | 3. yuva çıkış, ikinci tel | 1 (yük +) | 1,5 |
+| kırmızı | 3. yuva çıkış, ikinci tel | 43 | 1,5 |
 
-Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları, Vana rölesi.
+Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları. Emniyet rölesinin dördüncü kontağından geçer. Röle bırakınca iniş vanası kapanır, pompanın rölesi de açılır.
+
+### 48 V, yarı iletken rölelere
+
+Emniyet rölesi ile Vana rölesi arası. Dış çap 2,8 mm, boy 0,07 m.
+
+| Damar | Emniyet rölesi | Vana rölesi | mm² |
+|---|---|---|---|
+| kırmızı * | 44 | 1 (yük +) | 1,5 |
+
+Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: Vana rölesi.
 
 ### İniş vanası
 
-Hidrolik ünite ile Vana rölesi arası. Dış çap 2,4 mm, boy 0,46 m.
+Hidrolik ünite ile Vana rölesi arası. Dış çap 2,4 mm, boy 0,42 m.
 
 | Damar | Hidrolik ünite | Vana rölesi | mm² |
 |---|---|---|---|
@@ -191,7 +201,7 @@ Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede 
 
 ### Pompa rölesi
 
-Hidrolik ünite ile Pompa rölesi arası. Dış çap 2,4 mm, boy 0,45 m.
+Hidrolik ünite ile Pompa rölesi arası. Dış çap 2,4 mm, boy 0,43 m.
 
 | Damar | Hidrolik ünite | Pompa rölesi | mm² |
 |---|---|---|---|
@@ -203,7 +213,7 @@ Hidrolik ünite ile Pompa rölesi arası. Dış çap 2,4 mm, boy 0,45 m.
 
 ### Akü eksi
 
-Akü ile Eksi bara arası. Dış çap 9 mm, boy 0,51 m.
+Akü ile Eksi bara arası. Dış çap 9 mm, boy 0,56 m.
 
 | Damar | Akü | Eksi bara | mm² |
 |---|---|---|---|
@@ -213,7 +223,7 @@ Denetlendi: doğru eksiye gidiyor.
 
 ### Çevirici eksi
 
-Eksi bara ile 48/24 V çevirici arası. Dış çap 3,6 mm, boy 0,20 m.
+Eksi bara ile 48/24 V çevirici arası. Dış çap 3,6 mm, boy 0,21 m.
 
 | Damar | Eksi bara | 48/24 V çevirici | mm² |
 |---|---|---|---|
@@ -223,7 +233,7 @@ Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: 48/24 V
 
 ### Şarj eksi
 
-Şarj kontakları ile Eksi bara arası. Dış çap 8 mm, boy 1,20 m.
+Şarj kontakları ile Eksi bara arası. Dış çap 8 mm, boy 1,16 m.
 
 | Damar | Şarj kontakları | Eksi bara | mm² |
 |---|---|---|---|
@@ -233,7 +243,7 @@ Denetlendi: doğru eksiye gidiyor.
 
 ### Yürüme sürücüsü eksi
 
-Eksi bara ile Yürüme sürücüsü arası. Dış çap 6,5 mm, boy 0,60 m.
+Eksi bara ile Yürüme sürücüsü arası. Dış çap 6,5 mm, boy 0,62 m.
 
 | Damar | Eksi bara | Yürüme sürücüsü | mm² |
 |---|---|---|---|
@@ -243,7 +253,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.
 
 ### Pompa eksi
 
-Eksi bara ile Hidrolik ünite arası. Dış çap 5,5 mm, boy 1,29 m.
+Eksi bara ile Hidrolik ünite arası. Dış çap 5,5 mm, boy 1,25 m.
 
 | Damar | Eksi bara | Hidrolik ünite | mm² |
 |---|---|---|---|
@@ -253,7 +263,7 @@ Denetlendi: doğru eksiye gidiyor.
 
 ### Yön sürücüsü eksi
 
-Eksi bara ile Yön sürücüsü arası. Dış çap 3,6 mm, boy 0,57 m.
+Eksi bara ile Yön sürücüsü arası. Dış çap 3,6 mm, boy 0,66 m.
 
 | Damar | Eksi bara | Yön sürücüsü | mm² |
 |---|---|---|---|
@@ -263,7 +273,7 @@ Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: Yön s�
 
 ### 24 V eksi
 
-48/24 V çevirici ile 24 V sigortaları arası. Dış çap 3,6 mm, boy 0,12 m.
+48/24 V çevirici ile 24 V sigortaları arası. Dış çap 3,6 mm, boy 0,13 m.
 
 | Damar | 48/24 V çevirici | 24 V sigortaları | mm² |
 |---|---|---|---|
@@ -273,7 +283,7 @@ Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: 24 V si
 
 ### Güvenlik 0 V
 
-24 V sigortaları ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,11 m.
+24 V sigortaları ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,10 m.
 
 | Damar | 24 V sigortaları | X8 klemensi | mm² |
 |---|---|---|---|
@@ -293,7 +303,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. Klemensin 
 
 ### Analog eksi
 
-X9 klemensi ile Giriş çıkış modülü arası. Dış çap 2,4 mm, boy 0,17 m.
+X9 klemensi ile Giriş çıkış modülü arası. Dış çap 2,4 mm, boy 0,18 m.
 
 | Damar | X9 klemensi | Giriş çıkış modülü | mm² |
 |---|---|---|---|
@@ -303,7 +313,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.
 
 ### Emniyet rölesi 0 V
 
-X9 klemensi ile Emniyet rölesi arası. Dış çap 2,4 mm, boy 0,18 m.
+X9 klemensi ile Emniyet rölesi arası. Dış çap 2,4 mm, boy 0,16 m.
 
 | Damar | X9 klemensi | Emniyet rölesi | mm² |
 |---|---|---|---|
@@ -323,21 +333,41 @@ Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. Klemensin 
 
 ### Uyarı ve ışık eksisi
 
-Üst kapak fişi ile X9 klemensi arası. Dış çap 2,4 mm, boy 0,54 m.
+Üst kapak fişi ile X9 klemensi arası. Dış çap 2,4 mm, boy 0,53 m.
 
 | Damar | Üst kapak fişi | X9 klemensi | mm² |
 |---|---|---|---|
-| siyah | uç 11 | 7D (0 V) | 0,75 |
+| siyah | uç 11 | 7D (0 V) | 0,5 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.
 
 ### K1 bobini eksisi
 
-X9 klemensi ile K1 kontaktörü arası. Dış çap 2,4 mm, boy 0,26 m.
+X9 klemensi ile K1 kontaktörü arası. Dış çap 2,4 mm, boy 0,22 m.
 
 | Damar | X9 klemensi | K1 kontaktörü | mm² |
 |---|---|---|---|
 | mavi | 8C (0 V) | bobin - | 1 |
+
+Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.
+
+### K2 bobini eksisi
+
+K1 kontaktörü ile K2 kontaktörü arası. Dış çap 2,4 mm, boy 0,18 m.
+
+| Damar | K1 kontaktörü | K2 kontaktörü | mm² |
+|---|---|---|---|
+| mavi | bobin -, ikinci fiş | bobin - | 1 |
+
+Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.
+
+### K4 bobini eksisi
+
+K4 kontaktörü ile X9 klemensi arası. Dış çap 2,4 mm, boy 0,51 m.
+
+| Damar | K4 kontaktörü | X9 klemensi | mm² |
+|---|---|---|---|
+| mavi | öbür beyaz bobin teli (yönsüz) | 8A (0 V) | 0,5 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.
 
@@ -391,19 +421,9 @@ K3 kontaktörü ile X8 klemensi arası. Dış çap 1,7 mm, boy 0,17 m.
 
 Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. "K3 bobini" kablosunun damarı, kılıfın ucunda ayrılır.
 
-### K4 bobini, beyaz damar
-
-K4 kontaktörü ile X9 klemensi arası. Dış çap 1,7 mm, boy 0,14 m.
-
-| Damar | K4 kontaktörü | X9 klemensi | mm² |
-|---|---|---|---|
-| beyaz | öbür beyaz bobin teli (yönsüz) | 8A (0 V) | 0,5 |
-
-Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. "K4 bobini" kablosunun damarı, kılıfın ucunda ayrılır.
-
 ### Kızak ışığı, mavi damar
 
-Kızak ışığı ile X9 klemensi arası. Dış çap 1,7 mm, boy 0,14 m.
+Kızak ışığı ile X9 klemensi arası. Dış çap 1,7 mm, boy 0,15 m.
 
 | Damar | Kızak ışığı | X9 klemensi | mm² |
 |---|---|---|---|
@@ -415,7 +435,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. "Kızak ı
 
 ### Fren direnci
 
-Fren direnci ile Yürüme sürücüsü arası. Dış çap 3,2 mm, boy 1,19 m.
+Fren direnci ile Yürüme sürücüsü arası. Dış çap 3,2 mm, boy 1,28 m.
 
 | Damar | Fren direnci | Yürüme sürücüsü | mm² |
 |---|---|---|---|
@@ -425,7 +445,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun
 
 ### Yürüme motoru
 
-Tahrik ünitesi ile Yürüme sürücüsü arası. Dış çap 10 mm, boy 0,60 m.
+Tahrik ünitesi ile Yürüme sürücüsü arası. Dış çap 10 mm, boy 0,59 m.
 
 | Damar | Tahrik ünitesi | Yürüme sürücüsü | mm² |
 |---|---|---|---|
@@ -453,7 +473,7 @@ Tahrik ünitesi ile Yön sürücüsü arası. Dış çap 7 mm, boy 0,46 m.
 
 ### Ön sol tarayıcı
 
-Ön sol tarayıcı ile Güvenlik modülü 1 arası. Dış çap 7,5 mm, boy 1,31 m.
+Ön sol tarayıcı ile Güvenlik modülü 1 arası. Dış çap 7,5 mm, boy 1,28 m.
 
 | Damar | Ön sol tarayıcı | Güvenlik modülü 1 | mm² |
 |---|---|---|---|
@@ -468,7 +488,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Ön sağ tarayıcı
 
-Ön sağ tarayıcı ile Güvenlik modülü 2 arası. Dış çap 7,5 mm, boy 0,74 m.
+Ön sağ tarayıcı ile Güvenlik modülü 2 arası. Dış çap 7,5 mm, boy 0,72 m.
 
 | Damar | Ön sağ tarayıcı | Güvenlik modülü 2 | mm² |
 |---|---|---|---|
@@ -498,7 +518,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Acil stop ve başlatma
 
-Üst kapak fişi ile Güvenlik modülü 2 arası. Dış çap 7 mm, boy 0,66 m.
+Üst kapak fişi ile Güvenlik modülü 2 arası. Dış çap 7 mm, boy 0,68 m.
 
 | Damar | Üst kapak fişi | Güvenlik modülü 2 | mm² |
 |---|---|---|---|
@@ -514,7 +534,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Emniyet rölesine
 
-Güvenlik modülü 1 ile Emniyet rölesi arası. Dış çap 5 mm, boy 1,00 m.
+Güvenlik modülü 1 ile Emniyet rölesi arası. Dış çap 5 mm, boy 0,96 m.
 
 | Damar | Güvenlik modülü 1 | Emniyet rölesi | mm² |
 |---|---|---|---|
@@ -535,18 +555,17 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### K2 bobini
 
-K1 kontaktörü ile K2 kontaktörü arası. Dış çap 4 mm, boy 0,19 m.
+Emniyet rölesi ile K2 kontaktörü arası. Dış çap 2,4 mm, boy 0,39 m.
 
-| Damar | K1 kontaktörü | K2 kontaktörü | mm² |
+| Damar | Emniyet rölesi | K2 kontaktörü | mm² |
 |---|---|---|---|
-| kahverengi | bobin +, ikinci fiş | bobin + | 1 |
-| mavi | bobin -, ikinci fiş | bobin - | 1 |
+| kahverengi | 24 | bobin + | 1 |
 
-Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden. K1 ve K2 aynı röle ucundan, birlikte çeker.
+Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden. K1'den ayrı bir röle kontağından gelir. Tellerden biri 24 V'a değse bile öbür kontaktör açılır.
 
 ### K1 geri bildirimi
 
-K1 kontaktörü ile Güvenlik modülü 3 arası. Dış çap 4 mm, boy 0,82 m.
+K1 kontaktörü ile Güvenlik modülü 3 arası. Dış çap 4 mm, boy 0,78 m.
 
 | Damar | K1 kontaktörü | Güvenlik modülü 3 | mm² |
 |---|---|---|---|
@@ -557,7 +576,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### K2 geri bildirimi
 
-K2 kontaktörü ile Güvenlik modülü 3 arası. Dış çap 4 mm, boy 0,88 m.
+K2 kontaktörü ile Güvenlik modülü 3 arası. Dış çap 4 mm, boy 0,93 m.
 
 | Damar | K2 kontaktörü | Güvenlik modülü 3 | mm² |
 |---|---|---|---|
@@ -568,17 +587,17 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Röle geri bildirimi
 
-Emniyet rölesi ile Güvenlik modülü 3 arası. Dış çap 2,4 mm, boy 0,85 m.
+Emniyet rölesi ile Güvenlik modülü 3 arası. Dış çap 2,4 mm, boy 0,87 m.
 
 | Damar | Emniyet rölesi | Güvenlik modülü 3 | mm² |
 |---|---|---|---|
-| gri | 32 | I5 (giriş) | 0,5 |
+| gri | 62 | I5 (giriş) | 0,5 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.
 
 ### K3 bobini
 
-K3 kontaktörü ile Güvenlik modülü 1 arası. Dış çap 4 mm, boy 0,93 m.
+K3 kontaktörü ile Güvenlik modülü 1 arası. Dış çap 4 mm, boy 0,92 m.
 
 | Damar | K3 kontaktörü | Güvenlik modülü 1 | mm² |
 |---|---|---|---|
@@ -588,7 +607,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Yürüme sürücüsü kumandası
 
-X8 klemensi ile Yürüme sürücüsü arası. Dış çap 5 mm, boy 0,76 m.
+X8 klemensi ile Yürüme sürücüsü arası. Dış çap 5 mm, boy 0,91 m.
 
 | Damar | X8 klemensi | Yürüme sürücüsü | mm² |
 |---|---|---|---|
@@ -601,18 +620,18 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Fren, emniyet rölesinden
 
-X8 klemensi ile Emniyet rölesi arası. Dış çap 4,5 mm, boy 1,53 m.
+X8 klemensi ile Emniyet rölesi arası. Dış çap 4,5 mm, boy 1,24 m.
 
 | Damar | X8 klemensi | Emniyet rölesi | mm² |
 |---|---|---|---|
-| kahverengi | 6B (fren BR+) | 23 | 0,75 |
-| beyaz | 8B (fren +) | 24 | 0,75 |
+| kahverengi | 6B (fren BR+) | 33 | 0,75 |
+| beyaz | 8B (fren +) | 34 | 0,75 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden. Röle bırakınca fren akımı kesilir, yay freni kapatır. Sürücü bozulsa da çalışır.
 
 ### Sürücü izni
 
-Güvenlik modülü 1 ile Yürüme sürücüsü arası. Dış çap 2,4 mm, boy 0,57 m.
+Güvenlik modülü 1 ile Yürüme sürücüsü arası. Dış çap 2,4 mm, boy 0,54 m.
 
 | Damar | Güvenlik modülü 1 | Yürüme sürücüsü | mm² |
 |---|---|---|---|
@@ -637,8 +656,8 @@ Sağ acil stop ile Üst kapak fişi arası. Dış çap 5 mm, boy 0,58 m.
 
 | Damar | Sağ acil stop | Üst kapak fişi | mm² |
 |---|---|---|---|
-| kahverengi | kontak 21 | uç 1 | 0,5 |
-| beyaz | kontak 11 | uç 2 | 0,5 |
+| kahverengi | kontak 21 | uç 1 (ek klemens A) | 0,5 |
+| beyaz | kontak 11 | uç 2 (ek klemens B) | 0,5 |
 | mavi | kontak 22 | uç 3 | 0,5 |
 | siyah | kontak 12 | uç 4 | 0,5 |
 
@@ -646,12 +665,12 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Sol acil stop
 
-Sol acil stop ile Üst kapak fişi arası. Dış çap 5 mm, boy 0,23 m.
+Sol acil stop ile Üst kapak fişi arası. Dış çap 5 mm, boy 0,24 m.
 
 | Damar | Sol acil stop | Üst kapak fişi | mm² |
 |---|---|---|---|
-| kahverengi | kontak 21 | uç 1, ikinci tel | 0,5 |
-| beyaz | kontak 11 | uç 2, ikinci tel | 0,5 |
+| kahverengi | kontak 21 | uç 1 (ek klemens A) | 0,5 |
+| beyaz | kontak 11 | uç 2 (ek klemens B) | 0,5 |
 | mavi | kontak 22 | uç 5 | 0,5 |
 | siyah | kontak 12 | uç 6 | 0,5 |
 
@@ -659,11 +678,11 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Başlatma düğmesi
 
-Başlatma düğmesi ile Üst kapak fişi arası. Dış çap 4 mm, boy 0,20 m.
+Başlatma düğmesi ile Üst kapak fişi arası. Dış çap 4 mm, boy 0,21 m.
 
 | Damar | Başlatma düğmesi | Üst kapak fişi | mm² |
 |---|---|---|---|
-| kahverengi | kontak 13 | uç 1, üçüncü tel | 0,5 |
+| kahverengi | kontak 13 | uç 1 (ek klemens A) | 0,5 |
 | beyaz | kontak 14 | uç 7 | 0,5 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.
@@ -672,7 +691,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Ön sol tarayıcı ağı
 
-Ön sol tarayıcı ile Ağ anahtarı arası. Dış çap 6 mm, boy 0,29 m.
+Ön sol tarayıcı ile Ağ anahtarı arası. Dış çap 6 mm, boy 0,28 m.
 
 | Damar | Ön sol tarayıcı | Ağ anahtarı | mm² |
 |---|---|---|---|
@@ -692,7 +711,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden. Ha
 
 ### Arka tarayıcı ağı
 
-Arka tarayıcı ile Ağ anahtarı arası. Dış çap 6 mm, boy 1,34 m.
+Arka tarayıcı ile Ağ anahtarı arası. Dış çap 6 mm, boy 1,30 m.
 
 | Damar | Arka tarayıcı | Ağ anahtarı | mm² |
 |---|---|---|---|
@@ -712,7 +731,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.
 
 ### Modüller arası ağ
 
-Röle modülü ile Giriş çıkış modülü arası. Dış çap 5,5 mm, boy 0,09 m.
+Röle modülü ile Giriş çıkış modülü arası. Dış çap 5,5 mm, boy 0,07 m.
 
 | Damar | Röle modülü | Giriş çıkış modülü | mm² |
 |---|---|---|---|
@@ -732,7 +751,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.
 
 ### Bilgisayar ağı
 
-Bilgisayar ile Kablosuz yönlendirici arası. Dış çap 6 mm, boy 1,27 m.
+Bilgisayar ile Kablosuz yönlendirici arası. Dış çap 6 mm, boy 1,26 m.
 
 | Damar | Bilgisayar | Kablosuz yönlendirici | mm² |
 |---|---|---|---|
@@ -744,7 +763,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.
 
 ### Kodlayıcı, sürücüye
 
-Kodlayıcı ayırıcı ile Yürüme sürücüsü arası. Dış çap 6,5 mm, boy 0,22 m.
+Kodlayıcı ayırıcı ile Yürüme sürücüsü arası. Dış çap 6,5 mm, boy 0,20 m.
 
 | Damar | Kodlayıcı ayırıcı | Yürüme sürücüsü | mm² |
 |---|---|---|---|
@@ -766,7 +785,7 @@ Kodlayıcı ayırıcı ile Yürüme sürücüsü arası. Dış çap 6,5 mm, boy 
 
 ### Kodlayıcı, hız modülüne
 
-Kodlayıcı ayırıcı ile Güvenlik hız modülü arası. Dış çap 6,5 mm, boy 0,48 m.
+Kodlayıcı ayırıcı ile Güvenlik hız modülü arası. Dış çap 6,5 mm, boy 0,45 m.
 
 | Damar | Kodlayıcı ayırıcı | Güvenlik hız modülü | mm² |
 |---|---|---|---|
@@ -782,7 +801,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden. H�
 
 ### Arka kamera
 
-Arka kamera ile Bilgisayar arası. Dış çap 5,5 mm, boy 1,17 m.
+Arka kamera ile Bilgisayar arası. Dış çap 5,5 mm, boy 1,13 m.
 
 | Damar | Arka kamera | Bilgisayar | mm² |
 |---|---|---|---|
@@ -802,7 +821,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.
 
 ### Yürüme kodlayıcısı
 
-Tahrik ünitesi ile Kodlayıcı ayırıcı arası. Dış çap 7 mm, boy 0,52 m.
+Tahrik ünitesi ile Kodlayıcı ayırıcı arası. Dış çap 7 mm, boy 0,51 m.
 
 | Damar | Tahrik ünitesi | Kodlayıcı ayırıcı | mm² |
 |---|---|---|---|
@@ -825,7 +844,7 @@ Tahrik ünitesi ile Kodlayıcı ayırıcı arası. Dış çap 7 mm, boy 0,52 m.
 
 ### Yön kodlayıcısı
 
-Tahrik ünitesi ile Yön sürücüsü arası. Dış çap 6 mm, boy 0,42 m.
+Tahrik ünitesi ile Yön sürücüsü arası. Dış çap 6 mm, boy 0,43 m.
 
 | Damar | Tahrik ünitesi | Yön sürücüsü | mm² |
 |---|---|---|---|
@@ -848,7 +867,7 @@ Tahrik ünitesi ile Yön sürücüsü arası. Dış çap 6 mm, boy 0,42 m.
 
 ### Hız ölçüm tekeri
 
-Hız ölçüm tekeri ile Güvenlik hız modülü arası. Dış çap 5 mm, boy 0,76 m.
+Hız ölçüm tekeri ile Güvenlik hız modülü arası. Dış çap 5 mm, boy 0,75 m.
 
 | Damar | Hız ölçüm tekeri | Güvenlik hız modülü | mm² |
 |---|---|---|---|
@@ -867,7 +886,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden. H�
 
 ### CAN, bilgisayardan yön sürücüsüne
 
-Bilgisayar ile Yön sürücüsü arası. Dış çap 5,5 mm, boy 0,16 m.
+Bilgisayar ile Yön sürücüsü arası. Dış çap 5,5 mm, boy 0,17 m.
 
 | Damar | Bilgisayar | Yön sürücüsü | mm² |
 |---|---|---|---|
@@ -891,7 +910,7 @@ Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.
 
 ### CAN, bilgisayardan X9'a
 
-Bilgisayar ile X9 klemensi arası. Dış çap 5 mm, boy 1,11 m.
+Bilgisayar ile X9 klemensi arası. Dış çap 5 mm, boy 1,13 m.
 
 | Damar | Bilgisayar | X9 klemensi | mm² |
 |---|---|---|---|
@@ -903,7 +922,7 @@ Denetlendi: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, ç�
 
 ### Dönüş ölçer
 
-Dönüş ölçer ile X9 klemensi arası. Dış çap 5,5 mm, boy 0,93 m.
+Dönüş ölçer ile X9 klemensi arası. Dış çap 5,5 mm, boy 0,90 m.
 
 | Damar | Dönüş ölçer | X9 klemensi | mm² |
 |---|---|---|---|
@@ -916,7 +935,7 @@ Dönüş ölçer ile X9 klemensi arası. Dış çap 5,5 mm, boy 0,93 m.
 
 ### Sol çatal ucu sensörü
 
-Sol çatal ucu ile X9 klemensi arası. Dış çap 4,8 mm, boy 2,20 m.
+Sol çatal ucu ile X9 klemensi arası. Dış çap 4,8 mm, boy 2,14 m.
 
 | Damar | Sol çatal ucu | X9 klemensi | mm² |
 |---|---|---|---|
@@ -929,7 +948,7 @@ Denetlendi: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, ç�
 
 ### Sağ çatal ucu sensörü
 
-Sağ çatal ucu ile X9 klemensi arası. Dış çap 4,8 mm, boy 2,67 m.
+Sağ çatal ucu ile X9 klemensi arası. Dış çap 4,8 mm, boy 2,64 m.
 
 | Damar | Sağ çatal ucu | X9 klemensi | mm² |
 |---|---|---|---|
@@ -965,7 +984,7 @@ Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V 
 
 ### Güvenlik 24 V
 
-24 V sigortaları ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,14 m.
+24 V sigortaları ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,13 m.
 
 | Damar | 24 V sigortaları | X8 klemensi | mm² |
 |---|---|---|---|
@@ -975,7 +994,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensi
 
 ### Güvenlik ana modülü beslemesi
 
-X8 klemensi ile Güvenlik ana modülü arası. Dış çap 3,6 mm, boy 0,29 m.
+X8 klemensi ile Güvenlik ana modülü arası. Dış çap 3,6 mm, boy 0,30 m.
 
 | Damar | X8 klemensi | Güvenlik ana modülü | mm² |
 |---|---|---|---|
@@ -986,7 +1005,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.
 
 ### Emniyet rölesi 24 V
 
-24 V sigortaları ile Emniyet rölesi arası. Dış çap 2,4 mm, boy 1,09 m.
+24 V sigortaları ile Emniyet rölesi arası. Dış çap 2,4 mm, boy 1,03 m.
 
 | Damar | 24 V sigortaları | Emniyet rölesi | mm² |
 |---|---|---|---|
@@ -996,7 +1015,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensi
 
 ### Bilgisayar beslemesi
 
-24 V sigortaları ile Bilgisayar arası. Dış çap 5 mm, boy 0,80 m.
+24 V sigortaları ile Bilgisayar arası. Dış çap 5 mm, boy 0,79 m.
 
 | Damar | 24 V sigortaları | Bilgisayar | mm² |
 |---|---|---|---|
@@ -1007,7 +1026,7 @@ Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V 
 
 ### Ağ anahtarı beslemesi
 
-24 V sigortaları ile Ağ anahtarı arası. Dış çap 4,5 mm, boy 1,15 m.
+24 V sigortaları ile Ağ anahtarı arası. Dış çap 4,5 mm, boy 1,09 m.
 
 | Damar | 24 V sigortaları | Ağ anahtarı | mm² |
 |---|---|---|---|
@@ -1017,7 +1036,7 @@ Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V 
 
 ### Yönlendirici beslemesi
 
-24 V sigortaları ile Kablosuz yönlendirici arası. Dış çap 4,5 mm, boy 1,17 m.
+24 V sigortaları ile Kablosuz yönlendirici arası. Dış çap 4,5 mm, boy 1,24 m.
 
 | Damar | 24 V sigortaları | Kablosuz yönlendirici | mm² |
 |---|---|---|---|
@@ -1027,7 +1046,7 @@ Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V 
 
 ### X9 beslemesi
 
-24 V sigortaları ile X9 klemensi arası. Dış çap 4,5 mm, boy 1,22 m.
+24 V sigortaları ile X9 klemensi arası. Dış çap 4,5 mm, boy 1,04 m.
 
 | Damar | 24 V sigortaları | X9 klemensi | mm² |
 |---|---|---|---|
@@ -1049,7 +1068,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensi
 
 ### 5 V, X9'a
 
-5 V çevirici ile X9 klemensi arası. Dış çap 2,4 mm, boy 0,11 m.
+5 V çevirici ile X9 klemensi arası. Dış çap 2,4 mm, boy 0,14 m.
 
 | Damar | 5 V çevirici | X9 klemensi | mm² |
 |---|---|---|---|
@@ -1059,7 +1078,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensi
 
 ### Giriş çıkış modülü beslemesi
 
-X9 klemensi ile Giriş çıkış modülü arası. Dış çap 3,6 mm, boy 0,23 m.
+X9 klemensi ile Giriş çıkış modülü arası. Dış çap 3,6 mm, boy 0,24 m.
 
 | Damar | X9 klemensi | Giriş çıkış modülü | mm² |
 |---|---|---|---|
@@ -1070,7 +1089,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.
 
 ### Röle modülü beslemesi
 
-X9 klemensi ile Röle modülü arası. Dış çap 3,6 mm, boy 0,17 m.
+X9 klemensi ile Röle modülü arası. Dış çap 3,6 mm, boy 0,19 m.
 
 | Damar | X9 klemensi | Röle modülü | mm² |
 |---|---|---|---|
@@ -1081,7 +1100,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.
 
 ### Röle ortak ucu 24 V
 
-X9 klemensi ile Röle modülü arası. Dış çap 2,4 mm, boy 0,21 m.
+X9 klemensi ile Röle modülü arası. Dış çap 2,4 mm, boy 0,23 m.
 
 | Damar | X9 klemensi | Röle modülü | mm² |
 |---|---|---|---|
@@ -1102,7 +1121,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.
 
 ### Vana rölesi komutu
 
-Röle modülü ile Vana rölesi arası. Dış çap 2,4 mm, boy 0,10 m.
+Röle modülü ile Vana rölesi arası. Dış çap 2,4 mm, boy 0,11 m.
 
 | Damar | Röle modülü | Vana rölesi | mm² |
 |---|---|---|---|
@@ -1112,7 +1131,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensi
 
 ### Pompa rölesi komutu
 
-Röle modülü ile Pompa rölesi arası. Dış çap 2,4 mm, boy 0,12 m.
+Röle modülü ile Pompa rölesi arası. Dış çap 2,4 mm, boy 0,13 m.
 
 | Damar | Röle modülü | Pompa rölesi | mm² |
 |---|---|---|---|
@@ -1133,7 +1152,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. "Ön sol
 
 ### Ön sağ tarayıcı, besleme damarı
 
-Ön sağ tarayıcı ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,23 m.
+Ön sağ tarayıcı ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,25 m.
 
 | Damar | Ön sağ tarayıcı | X8 klemensi | mm² |
 |---|---|---|---|
@@ -1144,7 +1163,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. "Ön sa�
 
 ### Arka tarayıcı, besleme damarı
 
-Arka tarayıcı ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,36 m.
+Arka tarayıcı ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,26 m.
 
 | Damar | Arka tarayıcı | X8 klemensi | mm² |
 |---|---|---|---|
@@ -1155,7 +1174,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. "Arka ta
 
 ### Yön açısı, besleme damarı
 
-Yön açısı kodlayıcısı ile X8 klemensi arası. Dış çap 2,4 mm, boy 0,87 m.
+Yön açısı kodlayıcısı ile X8 klemensi arası. Dış çap 2,4 mm, boy 0,99 m.
 
 | Damar | Yön açısı kodlayıcısı | X8 klemensi | mm² |
 |---|---|---|---|
@@ -1166,7 +1185,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. "Yön a�
 
 ### Kaldırma yüksekliği, beyaz damar
 
-Yükseklik sensörü ile X9 klemensi arası. Dış çap 1,7 mm, boy 0,14 m.
+Yükseklik sensörü ile X9 klemensi arası. Dış çap 1,7 mm, boy 0,15 m.
 
 | Damar | Yükseklik sensörü | X9 klemensi | mm² |
 |---|---|---|---|
@@ -1174,44 +1193,66 @@ Yükseklik sensörü ile X9 klemensi arası. Dış çap 1,7 mm, boy 0,14 m.
 
 Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. "Kaldırma yüksekliği" kablosunun damarı, kılıfın ucunda ayrılır.
 
+## Topraklama
+
+### Çevirici gövde hattı
+
+48/24 V çevirici ile X8 klemensi arası. Dış çap 2,8 mm, boy 0,30 m.
+
+| Damar | 48/24 V çevirici | X8 klemensi | mm² |
+|---|---|---|---|
+| sarı/yeşil | TB1-1 (FG, gövde) | PE A (toprak, raya basar) | 1,5 |
+
+Denetlendi: tel kalınlığı klemense uyuyor, gövdeye gidiyor. Klemensin tel aralığı belgede yok: 48/24 V çevirici. Toprak klemensi taşıma rayına, ray da şasiye basar.
+
 ## Sensör, ışık ve vana
 
 ### Uyarı ve ışık
 
-Üst kapak fişi ile Röle modülü arası. Dış çap 5,5 mm, boy 0,78 m.
+Üst kapak fişi ile Röle modülü arası. Dış çap 5,5 mm, boy 0,74 m.
 
 | Damar | Üst kapak fişi | Röle modülü | mm² |
 |---|---|---|---|
-| kahverengi | uç 9 | 9 (R0_NO) | 0,75 |
+| kahverengi | uç 9 | 9 (R0_NO) | 0,5 |
 | beyaz | uç 10 | 11 (R1_NO) | 0,5 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.
 
+### K4 izni, akü şalterine
+
+Röle modülü ile Akü şalteri arası. Dış çap 2,4 mm, boy 1,15 m.
+
+| Damar | Röle modülü | Akü şalteri | mm² |
+|---|---|---|---|
+| beyaz | 13 (R2_NO) | yardımcı kontak NO, 1. uç | 0,5 |
+
+Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden. Akü şalterine basılınca K4 de bırakır, şarj cihazı robotu beslemeye devam edemez.
+
 ### K4 bobini
 
-K4 kontaktörü ile Röle modülü arası. Dış çap 4 mm, boy 0,57 m.
+Akü şalteri ile K4 kontaktörü arası. Dış çap 2,4 mm, boy 0,60 m.
 
-| Damar | K4 kontaktörü | Röle modülü | mm² |
+| Damar | Akü şalteri | K4 kontaktörü | mm² |
 |---|---|---|---|
-| beyaz | beyaz bobin teli (yönsüz) | 13 (R2_NO) | 0,5 |
+| beyaz | yardımcı kontak NO, 2. uç | beyaz bobin teli (yönsüz) | 0,5 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.
 
 ### Şarj algılama
 
-Şarj kontakları ile Röle modülü arası. Dış çap 3,6 mm, boy 0,75 m.
+Şarj kontakları ile Röle modülü arası. Dış çap 3,6 mm, boy 0,76 m.
 
 | Damar | Şarj kontakları | Röle modülü | mm² |
 |---|---|---|---|
 | siyah * | hall eksi | 8 (GND) | 0,25 |
 | beyaz | hall çıkışı (açık kolektör) | 2 (DI0) | 0,25 |
-| kırmızı * | hall beslemesi | 10 (R0_C) | 0,25 |
+| kırmızı * | hall beslemesi | 1 (COM0) | 0,25 |
 
 Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.
 
 ### Basınç sensörü
 
-Basınç sensörü ile Giriş çıkış modülü arası. Dış çap 5 mm, boy 0,65 m.
+Basınç sensörü ile Giriş çıkış modülü arası. Dış çap 5 mm, boy 0,73 m.
 
 | Damar | Basınç sensörü | Giriş çıkış modülü | mm² |
 |---|---|---|---|
@@ -1222,7 +1263,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Kızak ışığı
 
-Kızak ışığı ile Röle modülü arası. Dış çap 3,4 mm, boy 1,24 m.
+Kızak ışığı ile Röle modülü arası. Dış çap 3,4 mm, boy 1,25 m.
 
 | Damar | Kızak ışığı | Röle modülü | mm² |
 |---|---|---|---|
@@ -1232,7 +1273,7 @@ Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türde
 
 ### Kaldırma yüksekliği
 
-Yükseklik sensörü ile Giriş çıkış modülü arası. Dış çap 4 mm, boy 0,62 m.
+Yükseklik sensörü ile Giriş çıkış modülü arası. Dış çap 4 mm, boy 0,67 m.
 
 | Damar | Yükseklik sensörü | Giriş çıkış modülü | mm² |
 |---|---|---|---|
@@ -1247,10 +1288,10 @@ Işık çizgisi ile Üst kapak fişi arası. Dış çap 4 mm, boy 0,10 m.
 
 | Damar | Işık çizgisi | Üst kapak fişi | mm² |
 |---|---|---|---|
-| kırmızı | şerit + | uç 9 | 0,75 |
-| siyah | şerit - | uç 11 | 0,75 |
+| kırmızı | şerit + | uç 9 | 0,5 |
+| siyah | şerit - | uç 11 (ek klemens C) | 0,5 |
 
-Denetlendi: çıkış ile giriş aynı türden.
+Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.
 
 ### Sesli uyarı
 
@@ -1259,9 +1300,9 @@ Sesli uyarı ile Üst kapak fişi arası. Dış çap 4 mm, boy 0,16 m.
 | Damar | Sesli uyarı | Üst kapak fişi | mm² |
 |---|---|---|---|
 | kahverengi | + | uç 10 | 0,5 |
-| mavi | - | uç 11, ikinci tel | 0,5 |
+| mavi | - | uç 11 (ek klemens C) | 0,5 |
 
-Denetlendi: çıkış ile giriş aynı türden.
+Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.
 
 ## Köprü telleri
 
@@ -1280,7 +1321,10 @@ Denetlendi: çıkış ile giriş aynı türden.
 | Röle modülü, 18 (R4_C) | Röle modülü, 20 (R5_C) | 0,5 |
 | Röle modülü, güç fişi V- | Röle modülü, 8 (GND) | 0,5 |
 | Giriş çıkış modülü, 2 (AI0-) | Giriş çıkış modülü, 4 (AI1-) | 0,5 |
-| Emniyet rölesi, 13 | Emniyet rölesi, 31 | 0,5 |
+| Emniyet rölesi, 13 | Emniyet rölesi, 23 | 0,5 |
+| Emniyet rölesi, 23 | Emniyet rölesi, 61 | 0,5 |
+| Röle modülü, 1 (COM0) | Röle modülü, 10 (R0_C) | 0,5 |
+| X8 klemensi, 5D (0 V) | X8 klemensi, PE B (toprak, raya basar) | 1,5 |
 | Yürüme sürücüsü, X3-2 (0 V) | Yürüme sürücüsü, X3-7 (COMI) | 0,5 |
 | Vana rölesi, 1 (yük +) | Pompa rölesi, 1 (yük +) | 1,5 |
 | Vana rölesi, 4 (kontrol -) | Pompa rölesi, 4 (kontrol -) | 0,5 |
@@ -1289,6 +1333,10 @@ Denetlendi: çıkış ile giriş aynı türden.
 
 | Parça | Bir ucu | Öbür ucu | Neden |
 |---|---|---|---|
+| ek klemens A, WAGO 221-415 | Üst kapak fişi, uç 1 (ek klemens A) | Üst kapak fişi, uç 1 (ek klemens A) | Üç telin birleştiği yer, kapağın içinde. Fişe tek tel girer. |
+| ek klemens B, WAGO 221-413 | Üst kapak fişi, uç 2 (ek klemens B) | Üst kapak fişi, uç 2 (ek klemens B) | İki acil stopun ortak teli. |
+| ek klemens C, WAGO 221-413 | Üst kapak fişi, uç 11 (ek klemens C) | Üst kapak fişi, uç 11 (ek klemens C) | Işık ve sesin ortak eksisi. |
+| direnç 10 kΩ, 0,25 W | X9 klemensi, 10B (24 V) | Röle modülü, 2 (DI0) | Şarj algılayıcının belgesi istiyor. Moxa girişi NPN bağlantıda, ortak ucu 24 V. Direncin 24 V bacağı yandaki X9'a girer, çünkü modülün ortak ucunda zaten iki tel var. |
 | direnç 6,8 kΩ, 0,5 W | K1 kontaktörü, ayna kontağı NC | K1 kontaktörü, bobin - | Ayna kontağı en az 5 mA ister, güvenlik girişi yaklaşık 3 mA çeker. Dirençle birlikte yaklaşık 6,5 mA geçer. |
 | direnç 6,8 kΩ, 0,5 W | K2 kontaktörü, ayna kontağı NC | K2 kontaktörü, bobin - | K1'deki ile aynı. |
 | varistör, 24 V | X8 klemensi, 8C (fren +) | X8 klemensi, 7C (fren BR-) | Röle frenin akımını kesince çıkan gerilimi yutar. Frenin kapanma süresi ölçülecek. |
@@ -1299,22 +1347,19 @@ Denetlendi: çıkış ile giriş aynı türden.
 | direnç 120 Ω | Yön açısı kodlayıcısı, uç 4 (CAN H) | Yön açısı kodlayıcısı, uç 5 (CAN L) | CAN0 hattının sonu. |
 | direnç 120 Ω | Sağ çatal ucu, klemens CAN H | Sağ çatal ucu, klemens CAN L | CAN1 hattının sonu, sağ çatal ucundaki kartın üstünde. |
 
-## Kağıtta çözülmeyen noktalar
+## Prototipten önce kalanlar
 
-- K1'e giden ve K2'den çıkan artı kablolar birbirine değerse iki kontaktör de işe yaramaz ve geri bildirim bunu görmez. İki kablo ayrı yoldan gidecek, K2'nin çıkış gerilimi ayrıca izlenecek.
-- K1 ve K2'nin bobinleri aynı röle ucundan besleniyor. O tel 24 V'a değerse ikisi birden çekili kalır. Tel ayrı kılıfta gidecek ya da ikinci bir emniyet rölesi eklenecek.
-- Pompayı kesen K3'ün geri bildirimi yok. İniş vanası da güvenlik çıkışından ayrı: rölesi yapışırsa çatal yavaşça iner.
-- Yön sigortasına, çevirici sigortasına, pompa sigortasına ve fren direncine giden kısa kablolar, önlerindeki 50 ya da 63 A sigortaya göre ince. Ya sigorta baraya yaklaşacak ya kablo kalınlaşacak.
-- Robot şarjdayken akü şalterine basılırsa şarj cihazı hattı beslemeye devam eder. Bakımdan önce robot istasyondan ayrılacak, şarjı kesen bir bağlantı da eklenecek.
-- Tarayıcının belgesi 20 ms'lik elektrik kesintisini aşan bir besleme istiyor. 24 V çevirici bunu tek başına sağlamıyor, ek bir tampon modül gerekebilir. Üç tarayıcı açılırken birlikte 3,9 A çekebilir, sigortası gecikmeli tip olacak.
-- Şarj algılamanın belgesi 1-10 kΩ direnç istiyor, Moxa girişinin kuru kontak bağlantısı buna gerek bırakmıyor olabilir. Denenecek.
-- Topraklama ve kablo ekranları çizilmedi. Tarayıcılar, güvenlik rayı ve kodlayıcı ayırıcı bunu istiyor.
-- Güvenlik ana modülünün sistem fişi (FX3-MPL0) ayrı ısmarlanıyor, fiyatı listede yok.
-- Üst kapak fişinin 1. ucuna üç tel geliyor (iki acil stop ve başlatma düğmesi), 2. ve 11. ucuna ikişer tel. Fişin ürünü seçilmedi. Seçilirken boş kalan dört ucun köprü yapılabildiğine bakılacak.
+- Akü ile ana sigorta arasındaki yaklaşık 45 cm kabloyu hiçbir sigorta korumuyor. Yalıtkan kılıfa girecek. Akünün içindeki korumanın kısa devrede ne kadar hızlı kestiği ROYPOW'a sorulacak, yeterli değilse sigorta akü kutbuna taşınacak.
+- Şarj hattını şimdi şarj cihazının 25 A sınırı ve kısa devrede 63 A ana sigorta koruyor. Kablonun kendi 32 A sigortası için yer ve ürün seçilecek.
+- Kinco sürücülerinin 24 V eksisi ile 48 V eksisi içeride birleşiyor mu, belgede yazmıyor. Birleşiyorsa 48 V eksisi de gövdeye bağlanmış olur, topraklama ona göre değişir. Kinco'ya sorulacak.
+- Ana sigortanın ve yürüme sigortasının doğru akımdaki kesme değeri belgede yok, Eaton'a sorulacak.
+- 8 kabloda uç sırası ya da voltaj belgede yok ya da çelişkili, üreticilere sorulacak.
+- Kontaktörlerin, frenin, vananın ve acil stopların gerçekten kestiği, açılış denetimleriyle birlikte masada denenecek.
+- Güvenlik devresine makine güvenliği uzmanı bakmadı, güvenlik düzeyi hesaplanmadı.
 
 ## Kaynak belgeler
 
-- [Emniyet rölesi uçları](https://cdn.sick.com/media/docs/2/32/132/mounting_instructions_rely_ossd1_de_en_fr_im0087132.pdf)
+- [Emniyet rölesi uçları](https://cdn.sick.com/media/docs/0/20/020/operating_instructions_rely_ossd4_en_im0087020.pdf)
 - [Kodlayıcı ayırıcı uçları](https://cdn.sick.com/media/docs/9/59/559/mounting_instructions_fx3_ebx3_und_fx3_ebx4_de_en_fr_im0067559.pdf)
 - [Moxa klemens sırası](https://pct.wiki.uib.no/images/2/29/Moxa-iologik-e1200-series-manual-v15.10.pdf)
 - [Yükseklik sensörü uçları](https://www.micro-epsilon.com/download/manuals/man--wireSENSOR-WPS--en.pdf)

@@ -154,10 +154,10 @@
   },
   {
    "grup": "Güç",
-   "ad": "Akü şalteri: Albright ED125B-1",
+   "ad": "Akü şalteri: Albright ED125, A ve B seçenekli",
    "adet": 1,
-   "az": 60,
-   "çok": 120,
+   "az": 70,
+   "çok": 140,
    "işaret": "T"
   },
   {
@@ -260,16 +260,16 @@
    "grup": "Güvenlik",
    "ad": "Güvenlik kontrolcüsü: SICK Flexi Soft, 5 modül",
    "adet": 1,
-   "az": 2636,
-   "çok": 3139,
+   "az": 2680,
+   "çok": 3193,
    "işaret": "S"
   },
   {
    "grup": "Güvenlik",
-   "ad": "Emniyet rölesi: SICK RLY3-OSSD100",
+   "ad": "Emniyet rölesi: SICK RLY3-OSSD400",
    "adet": 1,
-   "az": 100,
-   "çok": 180,
+   "az": 150,
+   "çok": 280,
    "işaret": "T"
   },
   {
@@ -370,7 +370,7 @@
   },
   {
    "grup": "Küçük parçalar",
-   "ad": "X8 ve X9 klemensi: WAGO 2002-1401, 18 adet",
+   "ad": "X8 ve X9 klemensi: WAGO 2002-1401 (18) ve 2002-1407 (1)",
    "adet": 1,
    "az": 50,
    "çok": 90,
@@ -378,7 +378,7 @@
   },
   {
    "grup": "Küçük parçalar",
-   "ad": "Üst kapak fişi, 16 uçlu",
+   "ad": "Üst kapak fişi: D-Sub 25, sıkma uçlu",
    "adet": 1,
    "az": 30,
    "çok": 70,
@@ -480,12 +480,12 @@
    2811
   ],
   "Güç": [
-   2820,
-   4289
+   2830,
+   4309
   ],
   "Güvenlik": [
-   12168,
-   13134
+   12262,
+   13288
   ],
   "Beyin ve ağ": [
    2567,
@@ -505,16 +505,16 @@
   ]
  },
  "yedek": [
-  4096,
-  5696
+  4112,
+  5722
  ],
  "toplam": [
-  31402,
-  43671
+  31522,
+  43871
  ],
  "toplam TL": [
-  1732000.0,
-  2408000.0
+  1738000.0,
+  2419000.0
  ],
  "istasyon": [
   {
