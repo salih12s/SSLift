@@ -25,7 +25,7 @@ LOW, SKIN, RISE = 85, 82, 115  # top when down with the mat, steel top, stroke
 UNDER = 30
 # Lever and pull bar under each runner, the same lever again at the body end
 LEVER, ARM = 135, 30  # wheel arm, bar arm
-PIN, BOLT, EYE = 9, 7, 14  # radius of the lever pin, of the bar pin, of the bar eye
+PIN, HUB, BOLT, HOLE, EYE = 8, 9, 6, 7, 14  # radius: lever pin, its bore in the lever, bar pin, its bore in the bar, bar eye. 1 mm plain bushes sit between pin and bore
 BAR = (52, 65)  # pull bar, distance from the middle of the runner. The lever holds it from both sides
 PIV_X, PIV_Z, REAR_X = -470, 37, 500
 WHEEL_R, WHEEL_W, PAIR = 40, 70, 84  # load wheel, distance in the pair
@@ -35,18 +35,22 @@ X0, X1, W, TOP = 705, 1500, 800, 322
 FOOT, SLOT, RED = 34, 128, 182
 # Drive HW210-SM1000-48-B, S: drawing and table of hagvwheel.com
 DRIVE = {"x": 900, "h": 277, "r": 105, "w": 75, "swing": 175, "kg": 36, "cap": 700, "ratio": 27.43, "nm": 3.18, "rpm": 3000, "amp": 26.4, "force": 748, "brake": 6.0, "watt": 1000}
-CASTOR = {"x": 965, "y": 288, "r": 62.5, "off": 32}
+# Castor Blickle LK-ALTH 100K-1, S: 100 x 40 wheel, 350 kg at 4 km/h, 130 high, 45 offset, plate 100 x 85, holes 80 x 60. It sweeps a circle of 97 mm
+CASTOR = {"x": 965, "y": 281, "r": 50, "off": 45, "w": 40, "h": 130, "cap": 350}
 # Drive press: springs and two small oil rams that sit on the lift pressure, so more load gives more grip
 PRESS = {"pivot": 740, "ear": 1030, "spring": 520, "ram_d": 10}  # N per spring, mm
 RAM = {"x": 668, "d": 50}  # one lift ram
+ROLLER = 17.5  # yoke roller INA NATR15-PP: 35 mm, 19 wide on a 15 mm pin
 RAIL = {"y": (215, 255), "z": (70, 180)}  # guide rails and roller heights when down
 # Pump, S: Bucher YBZ5-E1.0W9T2: 48 V, 0.8 kW, 1.0 mL/r, 3500 rpm, 160 bar, 1 L, S3 10 %, 312 x 86 x 173
 PUMP = {"ml": 1.0, "rpm": 3500, "watt": 800, "bar": 160, "tank": 1.0, "eta": 0.88}
 # Battery ROYPOW S51105L-B, S
 BATTERY = {"box": (334, 490, 235), "kg": 50, "V": 51.2, "Ah": 105, "cont": 100}
 
-# Safety scanners: x, y, direction they face in degrees. nanoScan3: 275 degrees (S), plane 150 mm above the floor (D)
-EYES = ((778, 327, 135), (778, -327, 225), (1427, -327, 0))
+HOLD_X = (1198, 1320)  # two bars hold the battery down, clear of its handles and outlets
+
+# Safety scanners: x, y, direction they face in degrees. nanoScan3: 275 degrees (S), plane 150 mm above the floor (D). Its body is a square of 100.6, so it has to stand this far inside the round corners
+EYES = ((787, 318, 135), (787, -318, 225), (1412, -312, 0))
 EYE_Z, EYE_DEG = 150, 275
 
 SPEED, DOCK_V, BLIND_V = 1.2, 0.15, 0.3

@@ -26,6 +26,7 @@ SIDE = {1: 0.5 + 50 / (2 * s.MID), -1: 0.5 - 50 / (2 * s.MID)}
 
 def parts():
     import cadquery as cq
+    s.NO_BOLTS = True
     import model as m
     WORK.mkdir(exist_ok=True)
     pick = lambda *n: [v for p in m.parts if p["n"] in n for v in p["s"].Solids()]
@@ -209,7 +210,7 @@ def catal():
             row["makara mili kökü MPa"] = max(row.get("makara mili kökü MPa", 0), round(float(m[k][pin].max())))
             hole |= pin
         welds = peaks(p, np.where(hole, 0, m[k]), 14)
-        kind = lambda a: "kesim kenarı" if a[2] <= 31 or (a[0] > 600 and abs(a[1]) < 70) or (590 < a[0] < 625 and a[2] < 56) else "kaynak"  # edges cut from one plate, no weld there
+        kind = lambda a: "kesim kenarı" if a[2] <= 31 or (a[0] > 600 and abs(a[1]) < 70) or (a[0] < 623 and -90 < a[1] < -58 and 90 < a[2] < 124) or (590 < a[0] < 625 and a[2] < 56) else "kaynak"  # edges cut from one plate, no weld there: the third is the notch for the camera plug, the rib behind it starts at z 130
         row["kaynak"] = sorted(({"yer": w["yer"], "tür": kind(w["yer"]), "tepe MPa": w["MPa"], "dikiş MPa": round(float(toe(p, np.where(hole, 0, m[k]), np.array(w["yer"], float), 8 if w["yer"][0] < 600 else 12)))} for w in welds), key=lambda w: -w["dikiş MPa"])
         out["durumlar"].append(row)
     return out
@@ -236,12 +237,13 @@ def kol():
         turn = lambda fx, fz: (fx * math.cos(g) - fz * math.sin(g), 0, fx * math.sin(g) + fz * math.cos(g))
         f = np.zeros_like(p.x)
         for q in (1, -1):
-            y = s.MID + q * 40.5
-            p.bore(f, *wheel, 8, y - 4.4, y + 4.4, turn(0, n / 2), stub=True)
+            for lo, hi, part in ((44.5, 53.5, 1.47), (62.5, 71.5, -0.47)):  # the wheel hangs on the inner end of a loose pin, so the bore holds it at two places
+                lo, hi = sorted((s.MID + q * lo, s.MID + q * hi))
+                p.bore(f, *wheel, 8, lo, hi, turn(0, n / 2 * part))
             for lo, hi in ((44.5, 51.5), (65.5, 71.5)):  # both ears hold the pin
                 lo, hi = sorted((s.MID + q * lo, s.MID + q * hi))
                 p.bore(f, *bar, s.BOLT, lo, hi, turn(t / 4, 0))
-        p.bore(f, s.PIV_X, s.PIV_Z, s.PIN, s.MID - 72, s.MID + 72, turn(-t, -n))
+        p.bore(f, s.PIV_X, s.PIV_Z, s.HUB, s.MID - 72, s.MID + 72, turn(-t, -n))
         left = np.cross(p.x - [s.PIV_X, s.MID, s.PIV_Z], f).sum(axis=0)
         cases.append(f), names.append({"kalkış mm": rise, "çubuklar N": round(t), "teker N": round(n), "kalan moment %": round(100 * abs(left[1]) / (n * s.LEVER), 1)})
     fix, nodes = held(p)
@@ -255,8 +257,8 @@ def cubuk():
     x0, x1, z = p.x[:, 0].min() + s.EYE, p.x[:, 0].max() - s.EYE, p.x[:, 2].max() - s.EYE
     t = linkage(15, 1.1)[1] * SIDE[1] / 2
     f = np.zeros_like(p.x)
-    p.bore(f, x0, z, s.BOLT + 0.1, 0, 400, (-t, 0, 0))
-    p.bore(f, x1, z, s.BOLT + 0.1, 0, 400, (t, 0, 0))
+    p.bore(f, x0, z, s.HOLE, 0, 400, (-t, 0, 0))
+    p.bore(f, x1, z, s.HOLE, 0, 400, (t, 0, 0))
     fix, nodes = held(p)
     disp, stress, force = p.solve([f], fix)
     return {"düğüm": len(p.x), "eleman": len(p.tet), "durumlar": [{"çekme N": round(t), "uzama mm": round(float(np.ptp(disp[0][:, 0])), 2), "tutma N": round(float(np.abs(force[0][list(nodes)]).max())), "yerler": peaks(p, mises(stress)[0], 5, 10)}]}

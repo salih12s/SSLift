@@ -117,7 +117,7 @@ for rise in (15, 40, 80, s.RISE):
     worst[rise] = (n, pull)
 n, pull = worst[15][0], max(p for _, p in worst.values())
 out["kaldırma kolu"] = {"teker yükü bir yanda kN": round(n / 1e3, 1), "çekme çubukları kN": round(pull / 1e3, 1)}
-eye = 2 * (s.BAR[1] - s.BAR[0]) * (2 * s.EYE - 2 * s.BOLT - 0.2)
+eye = 2 * (s.BAR[1] - s.BAR[0]) * (2 * s.EYE - 2 * s.HOLE)
 WEAR = (DAILY + kg(up) / s.LOAD) * (0.5 + 25 / (2 * s.MID)) / share  # daily load against the worst static load, pallet 25 mm off (A)
 fat = lambda cat: 1 / WEAR * cat * (2e6 / CYCLES) ** (1 / 3) / 1.35  # EN 1993-1-9 way of counting, category chosen by us
 need("çekme çubuğu gözü", S355 / (pull / eye), 1.5, f"{pull / eye:.0f} MPa")
@@ -126,11 +126,16 @@ pin = math.pi / 4 * (2 * s.BOLT) ** 2
 need("çubuk pimi kesme", 0.58 * S700 / (pull / 4 / pin), 1.5, f"{pull / 4 / pin:.0f} MPa, iki yandan tutuluyor")
 m_pin = pull / 4 * (3.5 + 0.5 + (s.BAR[1] - s.BAR[0]) / 4)
 need("çubuk pimi eğilme", S700 / (m_pin / (math.pi / 32 * (2 * s.BOLT) ** 3)), 1.5, f"{m_pin / (math.pi / 32 * (2 * s.BOLT) ** 3):.0f} MPa")
+need("çubuk pimi yorulma", 2 * 0.45 * 1000 * 0.85 / (1 + 0.35) / 1.5 * (1e6 / CYCLES) ** 0.2 / (m_pin / (math.pi / 32 * (2 * s.BOLT) ** 3) / 1.1 * WEAR), 1.1, "42CrMo4, ıslah edilmiş, 1000 MPa (A)")
+# bushes, S: standing and moving load. Bar: GGB DP4 12 x 14 x 12, lever: SKF PCM 161825 E. Both see the full pallet while they turn, so the moving limit has to hold the worst case
+for what, p, still, move in (("çubuk burcu", pull / 2 / (2 * s.BOLT * 12), 250, 140), ("kol burcu", math.hypot(pull, n) / 2 / (2 * s.PIN * 25), 250, 80)):
+    need(what + " basıncı", still / p, 1.5, f"{p:.0f} MPa, duran yük sınırı {still} MPa")
+    need(what + ", dönerken", move / p, 1.0, f"{p:.0f} MPa, hareketli yük sınırı {move} MPa, yük 50 mm yanda ve %10 pay içinde")
 W_l = 27 * 28**2 / 6
 m_l = n / 2 * s.LEVER
 need("kaldırma kolu eğilme", S700 / (m_l / W_l), 1.5, f"{m_l / W_l:.0f} MPa, S700 çelik")
 stub = math.pi / 32 * 16**3
-need("teker mili eğilme", S700 / (n / 2 * 6 / stub), 1.5, f"{n / 2 * 6 / stub:.0f} MPa")
+need("teker mafsal mili eğilme", S700 / (n / 2 * 8.5 / stub), 1.5, f"{n / 2 * 8.5 / stub:.0f} MPa")
 pv = math.hypot(pull, n) / 2
 need("kol mili kesme", 0.58 * S700 / (pv / (math.pi * s.PIN**2)), 1.5)
 need("çatal duvarında mil ezilmesi", 1.5 * S355 / (pv / (2 * s.PIN * 8)), 1.5, f"{pv / (16 * s.PIN):.0f} MPa")
@@ -145,7 +150,7 @@ def section(rects):
 
 
 walls = [(0, 8, 30, 74), (152, 160, 30, 74), (8, 22, 30, 42), (138, 152, 30, 42)]
-SEC = {"düz": section([(0, 160, 74, 82), *walls]), "takviyeli": section([(0, 160, 74, 82), *walls, (22, 32, 30, 38), (128, 138, 30, 38)]), "pencere": section([(0, 41, 74, 82), (119, 160, 74, 82), *walls])}
+SEC = {"düz": section([(0, 160, 74, 82), *walls]), "takviyeli": section([(0, 160, 74, 82), *walls, (22, 30, 30, 38), (130, 138, 30, 38)]), "pencere": section([(0, 41, 74, 82), (119, 160, 74, 82), *walls])}
 kind = lambda x: "pencere" if -411 <= x <= -259 else "takviyeli" if -200 <= x <= 440 else "düz"
 peak, usual = {}, {}
 for mix in ((0.3, 0.4, 0.3), (0.5, 0.0, 0.5), (0.15, 0.7, 0.15)):  # how the three cross boards share the load (A)
@@ -197,16 +202,42 @@ need("makara mili", S700 / (roll * 11 / rod), 1.5, f"makarada {roll / 1e3:.1f} k
 ntie = supports(s.LOAD, s.RISE)["front"] * share * SHOCK
 lev = 705 - (s.lever(s.RISE)[1] + s.REAR_X - s.PIV_X)
 wb = 30 * 55**2 / 6
-strip = ntie * 92 / 8 / (30 * 12**2 / 6)
+_, zu, iu, lu, hu = section([(0, 30, 0, 8), (0, 22, 8, 12.5)])  # upper strip beside the slot, with the cable groove
+strip = ntie / 2 * 92 / 4 / (iu / max(zu - lu, hu - zu))
 glob = ntie * lev / wb
+hold = lev + (780 - 717) / 2 + 12  # the arm is welded to the side plate in its groove, 717 to 780, two seams of 5 mm above and below
+seam = ntie * hold / (2 * 5 * 0.7 * (780 - 717) * 30)  # couple between the upper and the lower seams, 30 mm apart
+need("ray kolu yatağı kaynağı", 208 / seam, 1.5, f"{seam:.0f} MPa, 5 mm köşe dikiş, sınır 208 MPa (A)")
+need("ray kolu yatağı kaynağı yorulma", fat(71) / 1.35 / (seam / SHOCK), 1.1, "sınıf 71, kaynak payı ek")
 need("ray kolu yatağı kökü", S355 / glob, 1.5, f"{glob:.0f} MPa")
-need("ray kolu yatağı oluğu", S355 / (strip + ntie * 40 / wb), 1.5, f"{strip + ntie * 40 / wb:.0f} MPa")
+need("ray kolu yatağı oluğu", S355 / (strip + ntie * 40 / wb), 1.5, f"{strip + ntie * 40 / wb:.0f} MPa, kablo kanalıyla")
 need("ray kolu yatağı yorulma", fat(71) / (glob / SHOCK), 1.1, "sınıf 71")
 ribs = section([(0, 12, 40, 120), (0, 12, 40, 120), (0, 124, 28, 40)])
 need("silindir ayağı", S355 / (F * 37 * (120 - ribs[1]) / ribs[2]), 1.5)
-web = 2 * 10 * (306 - 34) ** 2 / 6
-need("şasi yan sacları", S355 / (F * (C["x"] - s.RAM["x"]) / web), 1.5)
 fs = s.PRESS["spring"] + math.pi / 4 * s.PRESS["ram_d"] ** 2 * bar(s.LOAD) / 10
+# side plates as a beam: everything behind the cut holds it up or presses it down. The recess for the castor and the window for the drive arm weaken it
+cast = supports(s.LOAD, s.RISE)["castors"] * SHOCK
+
+
+def web(x, *holes):
+    """Bending and shear stress of the two 10 mm plates at x with these openings left out."""
+    rects, z = [], 34
+    for a, b in sorted(holes) + [(306, 306)]:
+        rects += [(0, 20, z, a)] if a > z else []
+        z = b
+    ar, zc, I, lo, hi = section(rects)
+    m = cast * max(0, C["x"] + C["off"] - x) + 2 * fs * SHOCK * max(0, 1020 - x)  # the weight behind the cut would help, left out
+    v = cast + 2 * fs * SHOCK
+    small = min(t - b for _, _, b, t in rects)
+    tilt = v / len(rects) * 90 / 2 / (20 * small**2 / 6) if len(rects) > 1 else 0  # each strip bends over the length of the opening
+    return m * max(hi - zc, zc - lo) / I + tilt + 1.7 * v / ar
+
+
+for what, x, holes in (("ön kenarı", 717, ()), ("teker oyuğu", C["x"] - 48, ((20, 112),)), ("teker oyuğu ve pencere", 985, ((20, 112), (190, 252)))):
+    sig = web(x, *holes)
+    need("şasi yan sacı, " + what, S355 / sig, 1.5, f"{sig:.0f} MPa")
+shelf = cast / 2 * 1.3 * (C["y"] - 188) / ((1080 - 866 - 38) * 12**2 / 6)  # held at the side plate only, the middle wall would help
+need("teker rafı", S355 / shelf, 1.5, f"{shelf:.0f} MPa, kablo deliğiyle")
 need("tahrik kolu kulağı", S355 / (fs * 70 * SHOCK / (64 * 12**2 / 6)), 1.5, f"{fs * 70 * SHOCK / (64 * 144 / 6):.0f} MPa")
 buckle = math.pi**2 * 210e3 * (math.pi * s.RAM["d"] ** 4 / 64) / (2 * 260) ** 2
 need("kaldırma mili burkulma", buckle / F, 5)
@@ -267,6 +298,8 @@ out["kütle"] = {"robot kg": round(EMPTY), "yüklü kg": round(FULL)}
 out["palete giriş"] = {k: {a: round(b, 1) for a, b in v.items()} for k, v in s.entry().items()}
 out["dönüş"] = {"dönme yarıçapı mm": round(math.hypot(s.X1 - s.lever(s.RISE)[1], 330)), "boy mm": s.X1 - s.TIP}
 if not hasattr(s, "NO_SOLID"):
+    out["kuvvetler N"] = {k: round(v) for k, v in {"makara": roll, "yan pabuç": side, "yay ve silindir": fs * SHOCK, "tahrik teker": full["drive"] * SHOCK, "çekiş": 2.5 * D["force"], "yan teker": cast / 2 * 1.3, "yük tekeri aksı ucu": n1 * share * SHOCK * 1.27 / 2, "ray kolu": ntie, "kaldırma": F}.items()}
+    out["yorulma oranı"] = round(WEAR / SHOCK, 3)
     (HERE / "data/hesap.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 print(json.dumps({k: v for k, v in out.items() if k not in ("paylar", "palete giriş")}, ensure_ascii=False))
 print("YETMEYEN:", bad or "yok")

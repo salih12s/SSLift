@@ -1,0 +1,588 @@
+{
+ "satırlar": [
+  {
+   "grup": "Hareket",
+   "ad": "Tahrik ünitesi: Honest HW210-SM1000-48-B",
+   "adet": 1,
+   "az": 1733,
+   "çok": 2154,
+   "işaret": "B"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Yürüme sürücüsü: Kinco FD144S-CB-000",
+   "adet": 1,
+   "az": 358,
+   "çok": 420,
+   "işaret": "S"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Yön sürücüsü: Kinco FD124S-CB-000",
+   "adet": 1,
+   "az": 161,
+   "çok": 248,
+   "işaret": "S"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Fren direnci: Kinco T-10R-100",
+   "adet": 1,
+   "az": 30,
+   "çok": 60,
+   "işaret": "T"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Yön açısı kodlayıcısı: SICK AHM36I-BBCC014x12",
+   "adet": 1,
+   "az": 250,
+   "çok": 400,
+   "işaret": "T"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Hız ölçüm tekeri: SICK DBV50E-22EKA0500",
+   "adet": 1,
+   "az": 250,
+   "çok": 400,
+   "işaret": "T"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Kodlayıcı ayırıcı: SICK FX3-EBX3",
+   "adet": 1,
+   "az": 150,
+   "çok": 300,
+   "işaret": "T"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Yan teker: Blickle LK-ALTH 100K-1",
+   "adet": 2,
+   "az": 60,
+   "çok": 80,
+   "işaret": "B"
+  },
+  {
+   "grup": "Hareket",
+   "ad": "Baskı silindiri: norelem 04624-70, yay ile",
+   "adet": 2,
+   "az": 150,
+   "çok": 220,
+   "işaret": "B"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Hidrolik ünite: Bucher YBZ5-E1.0W9T2",
+   "adet": 1,
+   "az": 866,
+   "çok": 1002,
+   "işaret": "B"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Kaldırma silindiri: 50 mm, 115 mm strok, özel yapım",
+   "adet": 1,
+   "az": 250,
+   "çok": 700,
+   "işaret": "T"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Hortum kopma vanası: Hydac RBE-R1/4-X-25",
+   "adet": 1,
+   "az": 25,
+   "çok": 70,
+   "işaret": "T"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Hidrolik hortum 2SN DN6 ve 10 mm çelik boru",
+   "adet": 1,
+   "az": 90,
+   "çok": 130,
+   "işaret": "B"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Basınç sensörü: WIKA A-10, 250 bar",
+   "adet": 1,
+   "az": 154,
+   "çok": 282,
+   "işaret": "S"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Kaldırma yüksekliği: Micro-Epsilon WPS-150-MK30-P25",
+   "adet": 1,
+   "az": 150,
+   "çok": 350,
+   "işaret": "T"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Yük tekeri: Blickle HTH 80x70/20-70K",
+   "adet": 4,
+   "az": 102,
+   "çok": 102,
+   "işaret": "S"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Kızak makarası: INA NATR15-PP",
+   "adet": 2,
+   "az": 106,
+   "çok": 120,
+   "işaret": "B"
+  },
+  {
+   "grup": "Kaldırma",
+   "ad": "Burçlar: GGB DP4 ve SKF PCM",
+   "adet": 1,
+   "az": 40,
+   "çok": 55,
+   "işaret": "S"
+  },
+  {
+   "grup": "Güç",
+   "ad": "Akü: ROYPOW S51105L-B",
+   "adet": 1,
+   "az": 2034,
+   "çok": 2810,
+   "işaret": "B"
+  },
+  {
+   "grup": "Güç",
+   "ad": "Akü şalteri: Albright ED125B-1",
+   "adet": 1,
+   "az": 60,
+   "çok": 120,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "Ana sigorta: Eaton NH000 63 A",
+   "adet": 1,
+   "az": 30,
+   "çok": 60,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "Yürüme sigortası: Eaton NH000 50 A",
+   "adet": 1,
+   "az": 30,
+   "çok": 60,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "48 V sigortaları: 10x38, 30 A ve 2 x 10 A",
+   "adet": 1,
+   "az": 40,
+   "çok": 80,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "K1 ve K2 kontaktörü: Schaltbau C310S/150 24I-V1",
+   "adet": 2,
+   "az": 240,
+   "çok": 500,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "K3 ve K4 kontaktörü: Altran ALEV100",
+   "adet": 2,
+   "az": 88,
+   "çok": 160,
+   "işaret": "B"
+  },
+  {
+   "grup": "Güç",
+   "ad": "48/24 V çevirici: Mean Well DDR-240C-24",
+   "adet": 1,
+   "az": 88,
+   "çok": 104,
+   "işaret": "S"
+  },
+  {
+   "grup": "Güç",
+   "ad": "24 V sigortalı klemensler, 8 yol",
+   "adet": 1,
+   "az": 60,
+   "çok": 100,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "5 V çevirici: Mean Well DDR-15G-5",
+   "adet": 1,
+   "az": 20,
+   "çok": 35,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "Bakır baralar ve lama",
+   "adet": 1,
+   "az": 30,
+   "çok": 60,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güç",
+   "ad": "Şarj kontakları: Roboteq RoboPads RPC90100",
+   "adet": 1,
+   "az": 100,
+   "çok": 200,
+   "işaret": "B"
+  },
+  {
+   "grup": "Güvenlik",
+   "ad": "Güvenlik tarayıcısı: SICK nanoScan3 Pro I/O",
+   "adet": 3,
+   "az": 9000,
+   "çok": 9000,
+   "işaret": "S"
+  },
+  {
+   "grup": "Güvenlik",
+   "ad": "Tarayıcı fişi: SICK NANSX-AAACAEZZ1",
+   "adet": 3,
+   "az": 300,
+   "çok": 600,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güvenlik",
+   "ad": "Güvenlik kontrolcüsü: SICK Flexi Soft, 5 modül",
+   "adet": 1,
+   "az": 2636,
+   "çok": 3139,
+   "işaret": "S"
+  },
+  {
+   "grup": "Güvenlik",
+   "ad": "Emniyet rölesi: SICK RLY3-OSSD100",
+   "adet": 1,
+   "az": 100,
+   "çok": 180,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güvenlik",
+   "ad": "Acil stop: Schneider XB4BS8444",
+   "adet": 2,
+   "az": 62,
+   "çok": 100,
+   "işaret": "B"
+  },
+  {
+   "grup": "Güvenlik",
+   "ad": "Yeniden başlatma düğmesi: Schneider XB4, mavi",
+   "adet": 1,
+   "az": 20,
+   "çok": 35,
+   "işaret": "T"
+  },
+  {
+   "grup": "Güvenlik",
+   "ad": "Sesli uyarı: WERMA 450.100.55",
+   "adet": 1,
+   "az": 50,
+   "çok": 80,
+   "işaret": "B"
+  },
+  {
+   "grup": "Beyin ve ağ",
+   "ad": "Bilgisayar: Seeed reComputer Robotics J4012",
+   "adet": 1,
+   "az": 1498,
+   "çok": 1498,
+   "işaret": "S"
+  },
+  {
+   "grup": "Beyin ve ağ",
+   "ad": "Ağ anahtarı: Teltonika TSW100",
+   "adet": 1,
+   "az": 70,
+   "çok": 110,
+   "işaret": "T"
+  },
+  {
+   "grup": "Beyin ve ağ",
+   "ad": "Kablosuz yönlendirici: Teltonika RUTX10",
+   "adet": 1,
+   "az": 217,
+   "çok": 217,
+   "işaret": "S"
+  },
+  {
+   "grup": "Beyin ve ağ",
+   "ad": "Giriş çıkış modülü: Moxa ioLogik E1242",
+   "adet": 1,
+   "az": 402,
+   "çok": 402,
+   "işaret": "S"
+  },
+  {
+   "grup": "Beyin ve ağ",
+   "ad": "Röle modülü: Moxa ioLogik E1214",
+   "adet": 1,
+   "az": 330,
+   "çok": 420,
+   "işaret": "T"
+  },
+  {
+   "grup": "Beyin ve ağ",
+   "ad": "Yarı iletken röle: Sensata DRA1-CMXE100D6",
+   "adet": 2,
+   "az": 50,
+   "çok": 100,
+   "işaret": "T"
+  },
+  {
+   "grup": "Algılama",
+   "ad": "Derinlik kamerası: Orbbec Gemini 335L",
+   "adet": 2,
+   "az": 672,
+   "çok": 672,
+   "işaret": "S"
+  },
+  {
+   "grup": "Algılama",
+   "ad": "Çatal ucu sensörü: Pololu 3417 ve Adafruit 5724",
+   "adet": 2,
+   "az": 84,
+   "çok": 90,
+   "işaret": "S"
+  },
+  {
+   "grup": "Algılama",
+   "ad": "Dönüş ölçer: LP-Research LPMS-CANAL3",
+   "adet": 1,
+   "az": 374,
+   "çok": 374,
+   "işaret": "S"
+  },
+  {
+   "grup": "Küçük parçalar",
+   "ad": "X8 ve X9 klemensi: WAGO 2002-1401, 18 adet",
+   "adet": 1,
+   "az": 50,
+   "çok": 90,
+   "işaret": "T"
+  },
+  {
+   "grup": "Küçük parçalar",
+   "ad": "Üst kapak fişi, 16 uçlu",
+   "adet": 1,
+   "az": 30,
+   "çok": 70,
+   "işaret": "T"
+  },
+  {
+   "grup": "Küçük parçalar",
+   "ad": "LED şerit 24 V",
+   "adet": 1,
+   "az": 42,
+   "çok": 60,
+   "işaret": "B"
+  },
+  {
+   "grup": "Küçük parçalar",
+   "ad": "Kablolar, fişler, pabuçlar",
+   "adet": 1,
+   "az": 350,
+   "çok": 700,
+   "işaret": "T"
+  },
+  {
+   "grup": "Küçük parçalar",
+   "ad": "Cıvata, somun, pul",
+   "adet": 1,
+   "az": 60,
+   "çok": 120,
+   "işaret": "T"
+  },
+  {
+   "grup": "Bizim parçalar",
+   "ad": "Şasi: lazer kesim S355 sac, kaynak",
+   "adet": 1,
+   "kg": 91.9,
+   "az": 774,
+   "çok": 1849,
+   "işaret": "T"
+  },
+  {
+   "grup": "Bizim parçalar",
+   "ad": "Çatallar ve kızak: S355, kaynaktan sonra işlenir",
+   "adet": 1,
+   "kg": 63.5,
+   "az": 747,
+   "çok": 1993,
+   "işaret": "T"
+  },
+  {
+   "grup": "Bizim parçalar",
+   "ad": "Kollar, çubuklar ve tahrik kolu: S700 ve S355, işlenir",
+   "adet": 1,
+   "kg": 29.5,
+   "az": 747,
+   "çok": 2295,
+   "işaret": "T"
+  },
+  {
+   "grup": "Bizim parçalar",
+   "ad": "Miller ve pimler: 42CrMo4, torna",
+   "adet": 1,
+   "kg": 2.6,
+   "az": 220,
+   "çok": 739,
+   "işaret": "T"
+  },
+  {
+   "grup": "Bizim parçalar",
+   "ad": "Braketler ve raflar: ince sac, büküm",
+   "adet": 1,
+   "kg": 4.4,
+   "az": 116,
+   "çok": 338,
+   "işaret": "T"
+  },
+  {
+   "grup": "Bizim parçalar",
+   "ad": "Toz boya, 6.1 m²",
+   "adet": 1,
+   "az": 60,
+   "çok": 122,
+   "işaret": "T"
+  },
+  {
+   "grup": "Bizim parçalar",
+   "ad": "Dış kapaklar: ASA, büyük boy 3D baskı ve boya, kauçuk kaplamalar",
+   "adet": 1,
+   "az": 500,
+   "çok": 1200,
+   "işaret": "T"
+  }
+ ],
+ "gruplar": {
+  "Hareket": [
+   3142,
+   4282
+  ],
+  "Kaldırma": [
+   1783,
+   2811
+  ],
+  "Güç": [
+   2820,
+   4289
+  ],
+  "Güvenlik": [
+   12168,
+   13134
+  ],
+  "Beyin ve ağ": [
+   2567,
+   2747
+  ],
+  "Algılama": [
+   1130,
+   1136
+  ],
+  "Küçük parçalar": [
+   532,
+   1040
+  ],
+  "Bizim parçalar": [
+   3164,
+   8536
+  ]
+ },
+ "yedek": [
+  4096,
+  5696
+ ],
+ "toplam": [
+  31402,
+  43671
+ ],
+ "toplam TL": [
+  1732000.0,
+  2408000.0
+ ],
+ "istasyon": [
+  {
+   "ad": "Şarj cihazı: Mean Well NPB-1700-48",
+   "az": 345,
+   "çok": 345,
+   "işaret": "S"
+  },
+  {
+   "ad": "Duvar kontağı: Roboteq RPB90100",
+   "az": 104,
+   "çok": 200,
+   "işaret": "S"
+  }
+ ],
+ "fiyat güveni": {
+  "S": 0.5,
+  "B": 0.19,
+  "T": 0.31
+ },
+ "ilk sorulacak": [
+  "Kollar, çubuklar ve tahrik kolu: S700 ve S355, işlenir",
+  "Çatallar ve kızak: S355, kaynaktan sonra işlenir",
+  "Şasi: lazer kesim S355 sac, kaynak",
+  "Akü: ROYPOW S51105L-B",
+  "Dış kapaklar: ASA, büyük boy 3D baskı ve boya, kauçuk kaplamalar",
+  "Miller ve pimler: 42CrMo4, torna"
+ ],
+ "dahil değil": [
+  "KDV, gümrük ve kargo",
+  "Montaj, kablolama ve yazılım işçiliği",
+  "Kaynak bağlama aparatı, takım ve ölçü aletleri",
+  "Yağ, boya hazırlığı, küçük sarf malzeme",
+  "Güvenlik belgelendirmesi (CE, ISO 3691-4) ve testler",
+  "Bozulan prototip parçaları için ikinci tur",
+  "Palet, fabrika kurulumu ve yazılım lisansları"
+ ],
+ "vidalar": {
+  "ISO 10642 M10x40": 1,
+  "ISO 4762 M8x25": 12,
+  "ISO 4762 M8x20": 22,
+  "ISO 8734 10x20": 6,
+  "ISO 10642 M6x14": 4,
+  "ISO 4017 M8x20": 8,
+  "ISO 4017 M8x14": 2,
+  "ISO 7380 M5x16": 8,
+  "ISO 10642 M5x20": 8,
+  "ISO 7380 M5x12": 23,
+  "ISO 4026 M5x6": 8,
+  "ISO 4026 M6x8": 2,
+  "ISO 4026 M6x12": 4,
+  "ISO 10642 M8x25": 8,
+  "ISO 10642 M6x12": 6,
+  "ISO 7380 M5x10": 24,
+  "ISO 4762 M6x16": 4,
+  "ISO 7380 M6x12": 6,
+  "ISO 7380 M4x8": 5,
+  "ISO 4762 M5x10": 2,
+  "ISO 7380 M4x12": 6,
+  "ISO 7380 M5x8": 4,
+  "ISO 7380 M6x10": 4,
+  "ISO 4762 M5x16": 4,
+  "ISO 4762 M4x10": 4,
+  "ISO 7380 M6x14": 1,
+  "ISO 4762 M3x30": 4,
+  "ISO 7380 M6x6": 1,
+  "ISO 4762 M4x25": 2,
+  "ISO 4762 M3x20": 3
+ },
+ "kur": "1 € = 55.1446 TL, ECB 28.12.2026"
+}

@@ -2,7 +2,7 @@
 <p align="center"><b>An autonomous mobile robot that slides under a pallet on the floor and lifts it.</b><br>Saydam Robotics · <a href="README.md">Türkçe</a></p>
 
 <p align="center"><img src="docs/kosu.webp" width="760" alt="SSLift finds the pallet, slides under it, lifts it, drives a path with a turn and sets it down in the yellow frame"></p>
-<p align="center">Recording of one real simulation run: 1,320 kg load, a 70 second job, sped up.</p>
+<p align="center">Recording of one real simulation run: 1,320 kg load, an 84 second job, sped up.</p>
 
 > **This is a design and simulation study. No physical robot has been built yet.** Every value is a calculation, a simulation result or a manufacturer data sheet value.
 
@@ -10,7 +10,7 @@
 
 | Size | Load target | Forks | Lift | Top speed | Battery |
 |---|---|---|---|---|---|
-| 2050 × 800 × 322 mm, 364 kg | 1,500 kg including the pallet | 160 mm wide, 85 mm lowered | 115 mm in 4.4 s | 1.2 m/s | 51.2 V 105 Ah, about 12 hours |
+| 2050 × 800 × 322 mm, 368 kg | 1,500 kg including the pallet | 160 mm wide, 85 mm lowered | 115 mm in 4.4 s | 1.2 m/s | 51.2 V 105 Ah, about 12 hours |
 
 One low body and two flat forks. The forks fit the 100 mm opening of an EPAL pallet. The load wheels sit in the fork tips and swing down while the forks rise.
 
@@ -27,29 +27,49 @@ Pallet position, load, centre of gravity, floor and camera error are random in e
 | Find, pick up, carry, set down | 100 of 100 successful |
 | Same job, poor camera, slippery floor with more slope | 40 of 40 successful |
 | Contact with the pallet or its neighbours while entering | none |
-| Placement error | 11 mm on average, 29 mm at most (39 mm in the hard jobs) |
+| Placement error | 11 mm on average, 29 mm at most (38 mm in the hard jobs) |
 | Wrong order (no pallet, pallet turned, carton, wrong place) | gave up without contact in 24 of 24 |
 | Person standing in the way or stepping in from the side | no contact in 72 tests |
-| Person who keeps walking into the robot | contact in 33 of 36 tests, robot at 0.18 m/s or less |
+| Person who keeps walking into the robot | contact in 33 of 36 tests, robot at 0.17 m/s or less |
+
+## Real products inside
+
+The robot contains 51 different products. Their sizes and connectors were drawn from manufacturer documents, and their compatibility was checked.
+
+| Work | Result |
+|---|---|
+| Cables and hoses | 110 cables (238 wires) and the oil line, 66 m in total, every route is in the model |
+| Both ends of every wire | terminal, colour and size are defined; voltage, wire size and fuse were checked on paper. 8 cables still have a question for the manufacturer |
+| Assembly | 26 steps, a tool reaches all 190 bolts |
+| Load-carrying bolted joints | 9 joints, all pass the required margin |
+| Parts for one prototype | about €31,000 to €44,000 without VAT and labour, half of it based on similar products or estimates |
+
+| ![Both ends of every cable](robot/SSLift-kablo.jpg) | ![Assembly steps](robot/SSLift-montaj.jpg) |
+|---|---|
+| Both ends of every cable | Assembly, with the names of the arriving parts |
+
+Lists (Turkish): [products and electrics](robot/data/elektrik.md), [cable guide](robot/data/kablo-rehberi.md), [cost](robot/data/maliyet.md), [assembly and faults found](robot/faz6.md).
 
 ## Strength
 
 ![Stress](robot/SSLift-dayanim.png)
 
-Forks, lift frame, levers and pull bars were solved as solid models. The highest stress in the forks and the frame is 310 MPa, the steel yields at 355 MPa. This analysis found two weak spots in the first design and both were corrected. Details are in the [report](robot/faz5.md) (Turkish).
+Forks, lift frame, levers and pull bars were solved as solid models. The highest stress in the forks and the frame is 277 MPa, the steel yields at 355 MPa. This analysis found two weak spots in the first design and both were corrected. Details are in the [simulation report](robot/faz5.md) and the [parts and assembly report](robot/faz6.md) (both in Turkish).
 
 ## Open points
 
 - With a pallet on the forks, the safety scanners cannot see the fork side. The distance sensors in the fork tips are not safety sensors. Speed in that direction is limited to 0.3 m/s.
 - The texts of ISO 3691-4 and ISO 13849-1 have not been read yet. No safety level was calculated and nothing is certified.
-- The short-time force of the drive motor has to be confirmed by its manufacturer. A few small parts have no product yet.
+- Some electrical points cannot be settled on paper, for example a short between two cables that would bypass both contactors. The list is in the [electrical report](robot/data/elektrik.md) (Turkish).
+- The short-time force of the drive motor and its match with the motor controller have to be confirmed by the manufacturers.
+- Some cable bends are tight, and the safety controller has about 30 mm of free space above it instead of 50 mm.
 - The robot cannot enter from the long side, or pallets whose bottom board blocks the forks.
 
-The full list is at the end of the [report](robot/faz5.md).
+The full list is at the end of the [latest report](robot/faz6.md).
 
 ## Open the 3D model
 
-Turn the robot, take its covers off and watch the recorded simulation run:
+Turn the robot, take its covers off, step through the products, the cables with their terminals and the assembly, and watch the recorded simulation run:
 
 ```bash
 git clone https://github.com/salih12s/SSLift.git

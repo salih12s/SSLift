@@ -1,0 +1,187 @@
+{
+ "bağlantılar": [
+  {
+   "bağlantı": "kızak rayı",
+   "durum": "palet 50 mm yanda, makara iki cıvataya yakın",
+   "cıvata": "M8",
+   "adet": 12,
+   "tork Nm": 24.6,
+   "çekme N": 4762,
+   "yan N": 0,
+   "paylar": {
+    "açılma": 3.17,
+    "akma": 1.35,
+    "yorulma": 2.97,
+    "diş boyu": 1.25
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "tahrik ünitesi",
+   "durum": "kaymaya kadar fren, teker 289 mm aşağıda",
+   "cıvata": "M8",
+   "adet": 8,
+   "tork Nm": 24.6,
+   "çekme N": 2070,
+   "yan N": 407,
+   "paylar": {
+    "açılma": 7.3,
+    "akma": 1.41,
+    "kayma": 3.36,
+    "yorulma": 2.34,
+    "diş boyu": 1.67
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "kol kulağı",
+   "durum": "yay ve silindir aşağı iter",
+   "cıvata": "M8",
+   "adet": 4,
+   "tork Nm": 24.6,
+   "çekme N": 1412,
+   "yan N": 736,
+   "paylar": {
+    "açılma": 9.9,
+    "akma": 1.43,
+    "kayma": 1.96,
+    "yorulma": 3.43,
+    "diş boyu": 1.67
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "yay üstü",
+   "durum": "yay ve silindir yukarı iter",
+   "cıvata": "M8",
+   "adet": 8,
+   "tork Nm": 24.6,
+   "çekme N": 526,
+   "yan N": 368,
+   "paylar": {
+    "açılma": 9.9,
+    "akma": 1.45,
+    "kayma": 4.16,
+    "yorulma": 9.2,
+    "diş boyu": 1.39
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "yan teker",
+   "durum": "tekere yandan 0,3 kat kuvvet",
+   "cıvata": "M8",
+   "adet": 8,
+   "tork Nm": 24.6,
+   "çekme N": 1608,
+   "yan N": 199,
+   "paylar": {
+    "açılma": 9.4,
+    "akma": 1.42,
+    "kayma": 7.13,
+    "yorulma": 3.01,
+    "diş boyu": 1.94
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "yük tekeri aksı",
+   "durum": "teker yükü iki uçta",
+   "cıvata": "M8",
+   "adet": 8,
+   "tork Nm": 19.7,
+   "çekme N": 0,
+   "yan N": 2654,
+   "paylar": {
+    "açılma": 9.9,
+    "akma": 9.9,
+    "kesme": 4.24,
+    "kesme yorulma": 2.58,
+    "yorulma": 9.9,
+    "diş boyu": 2.22
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "akü tutucu",
+   "durum": "akü 2 g ile yukarı sıçrar",
+   "cıvata": "M8",
+   "adet": 2,
+   "tork Nm": 24.6,
+   "çekme N": 245,
+   "yan N": 0,
+   "paylar": {
+    "açılma": 9.9,
+    "akma": 1.46,
+    "yorulma": 9.9,
+    "diş boyu": 1.11
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "kaldırma mili",
+   "durum": "çatal takılırsa mil tek yöne 1 kN çeker (A)",
+   "cıvata": "M10",
+   "adet": 1,
+   "tork Nm": 38.4,
+   "çekme N": 1000,
+   "yan N": 0,
+   "paylar": {
+    "açılma": 9.9,
+    "akma": 1.45,
+    "yorulma": 7.67,
+    "diş boyu": 2.0
+   },
+   "yetmeyen": []
+  },
+  {
+   "bağlantı": "kızak rayı pimi",
+   "durum": "yan yükü üç geçme pim taşır, en yakını %70",
+   "cıvata": "pim 10",
+   "adet": 6,
+   "tork Nm": 0,
+   "çekme N": 0,
+   "yan N": 5853,
+   "paylar": {
+    "kesme": 4.18,
+    "kesme yorulma": 2.51,
+    "ezilme": 4.85
+   },
+   "yetmeyen": []
+  }
+ ],
+ "vidalar": {
+  "ISO 10642 M10x40": 1,
+  "ISO 4762 M8x25": 12,
+  "ISO 4762 M8x20": 22,
+  "ISO 8734 10x20": 6,
+  "ISO 10642 M6x14": 4,
+  "ISO 4017 M8x20": 8,
+  "ISO 4017 M8x14": 2,
+  "ISO 7380 M5x16": 8,
+  "ISO 10642 M5x20": 8,
+  "ISO 7380 M5x12": 23,
+  "ISO 4026 M5x6": 8,
+  "ISO 4026 M6x8": 2,
+  "ISO 4026 M6x12": 4,
+  "ISO 10642 M8x25": 8,
+  "ISO 10642 M6x12": 6,
+  "ISO 7380 M5x10": 22,
+  "ISO 4762 M6x16": 4,
+  "ISO 7380 M6x12": 6,
+  "ISO 7380 M4x8": 5,
+  "ISO 4762 M5x10": 2,
+  "ISO 7380 M4x12": 6,
+  "ISO 7380 M5x8": 4,
+  "ISO 7380 M6x10": 4,
+  "ISO 4762 M5x16": 4,
+  "ISO 4762 M4x10": 4,
+  "ISO 7380 M6x14": 1,
+  "ISO 4762 M3x30": 4,
+  "ISO 7380 M6x6": 1,
+  "ISO 4762 M4x25": 2,
+  "ISO 4762 M3x20": 3
+ },
+ "adet": 194,
+ "not": "Elle hesap, sınıf 8.8. Hiçbir cıvata sıkılıp denenmedi."
+}

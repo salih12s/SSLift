@@ -5,19 +5,19 @@
  "komşuya değen": 0,
  "girince yan pay mm": {
   "en az": 13.7,
-  "ortalama": 25.3
+  "ortalama": 25.2
  },
  "bırakma hatası mm": {
-  "ortalama": 16.9,
-  "en çok": 39.3
+  "ortalama": 15.6,
+  "en çok": 38.4
  },
- "çatalda kayma mm en çok": 1.8,
+ "çatalda kayma mm en çok": 2.1,
  "eğim en çok": 0.45,
  "süre s ortalama": 72,
  "deneme": {
-  "1": 7,
-  "2": 28,
-  "3": 5,
+  "1": 8,
+  "2": 29,
+  "3": 3,
   "4": 0,
   "5": 0,
   "6": 0

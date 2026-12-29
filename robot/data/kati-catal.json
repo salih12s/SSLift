@@ -1,6 +1,6 @@
 {
- "düğüm": 465369,
- "eleman": 267332,
+ "düğüm": 464460,
+ "eleman": 266036,
  "durumlar": [
   {
    "kalkış mm": 115,
@@ -11,37 +11,37 @@
    ],
    "silindir N": 18394,
    "silindirde kalan N": 0,
-   "en çok sehim mm": 7.27,
+   "en çok sehim mm": 7.21,
    "makara N": {
     "70/1": [
-     5860,
+     5655,
      0
     ],
     "70/-1": [
-     1212,
-     7072
+     1178,
+     6989
     ],
     "180/1": [
-     -5952,
-     -7072
+     -5757,
+     -6989
     ],
     "180/-1": [
-     -1120,
+     -1076,
      0
     ]
    },
    "bölge": {
     "çatal gövdesi": {
-     "en yüksek MPa": 120,
-     "binde 999 MPa": 85
+     "en yüksek MPa": 125,
+     "binde 999 MPa": 90
     },
     "çatal arkası": {
-     "en yüksek MPa": 300,
-     "binde 999 MPa": 166
+     "en yüksek MPa": 270,
+     "binde 999 MPa": 154
     },
     "çatal kökü ve kızak": {
-     "en yüksek MPa": 296,
-     "binde 999 MPa": 126
+     "en yüksek MPa": 310,
+     "binde 999 MPa": 134
     }
    },
    "yerler": {
@@ -52,7 +52,7 @@
        114,
        81
       ],
-      "MPa": 120
+      "MPa": 125
      },
      {
       "yer": [
@@ -65,78 +65,78 @@
      {
       "yer": [
        424,
-       266,
+       106,
        30
       ],
-      "MPa": 111
+      "MPa": 112
      },
      {
       "yer": [
        424,
-       106,
+       266,
        30
       ],
-      "MPa": 109
+      "MPa": 111
      }
     ],
     "çatal arkası": [
      {
       "yer": [
-       500,
-       113,
-       28
+       501,
+       261,
+       29
       ],
-      "MPa": 300
+      "MPa": 270
      },
      {
       "yer": [
-       500,
-       259,
-       28
+       501,
+       111,
+       29
       ],
-      "MPa": 296
+      "MPa": 269
      },
      {
       "yer": [
-       500,
+       502,
        -259,
-       28
+       29
       ],
-      "MPa": 173
+      "MPa": 163
      },
      {
       "yer": [
-       500,
+       502,
        -113,
-       28
+       29
       ],
-      "MPa": 170
+      "MPa": 152
      }
     ],
     "çatal kökü ve kızak": [
      {
       "yer": [
        675,
-       214,
+       213,
        189
       ],
-      "MPa": 296
+      "MPa": 310
      },
      {
       "yer": [
-       669,
-       -213,
-       67
+       668,
+       -214,
+       71
       ],
-      "MPa": 222
+      "MPa": 211
      },
      {
       "yer": [
-       633,
-       98,
-       131
+       621,
+       -86,
+       121
       ],
-      "MPa": 152
+      "MPa": 171
      },
      {
       "yer": [
@@ -144,13 +144,23 @@
        -195,
        74
       ],
-      "MPa": 151
+      "MPa": 153
      }
     ]
    },
-   "delik kenarı MPa": 300,
-   "makara mili kökü MPa": 296,
+   "delik kenarı MPa": 270,
+   "makara mili kökü MPa": 310,
    "kaynak": [
+    {
+     "yer": [
+      621,
+      -86,
+      121
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 171,
+     "dikiş MPa": 185
+    },
     {
      "yer": [
       489,
@@ -158,8 +168,8 @@
       17
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 160,
-     "dikiş MPa": 165
+     "tepe MPa": 147,
+     "dikiş MPa": 154
     },
     {
      "yer": [
@@ -168,8 +178,18 @@
       17
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 160,
-     "dikiş MPa": 164
+     "tepe MPa": 147,
+     "dikiş MPa": 154
+    },
+    {
+     "yer": [
+      631,
+      -58,
+      130
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 129,
+     "dikiş MPa": 138
     },
     {
      "yer": [
@@ -178,18 +198,8 @@
       51
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 141,
-     "dikiş MPa": 144
-    },
-    {
-     "yer": [
-      630,
-      -53,
-      127
-     ],
-     "tür": "kesim kenarı",
-     "tepe MPa": 124,
-     "dikiş MPa": 130
+     "tepe MPa": 140,
+     "dikiş MPa": 137
     },
     {
      "yer": [
@@ -199,7 +209,7 @@
      ],
      "tür": "kesim kenarı",
      "tepe MPa": 124,
-     "dikiş MPa": 125
+     "dikiş MPa": 127
     },
     {
      "yer": [
@@ -213,23 +223,23 @@
     },
     {
      "yer": [
+      621,
+      61,
+      129
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 120,
+     "dikiş MPa": 120
+    },
+    {
+     "yer": [
       647,
       110,
       109
      ],
      "tür": "kaynak",
-     "tepe MPa": 135,
-     "dikiş MPa": 122
-    },
-    {
-     "yer": [
-      517,
-      114,
-      17
-     ],
-     "tür": "kesim kenarı",
-     "tepe MPa": 116,
-     "dikiş MPa": 117
+     "tepe MPa": 133,
+     "dikiş MPa": 115
     },
     {
      "yer": [
@@ -248,8 +258,8 @@
       131
      ],
      "tür": "kaynak",
-     "tepe MPa": 152,
-     "dikiş MPa": 107
+     "tepe MPa": 150,
+     "dikiş MPa": 108
     },
     {
      "yer": [
@@ -258,8 +268,8 @@
       81
      ],
      "tür": "kaynak",
-     "tepe MPa": 120,
-     "dikiş MPa": 100
+     "tepe MPa": 125,
+     "dikiş MPa": 104
     },
     {
      "yer": [
@@ -268,18 +278,8 @@
       74
      ],
      "tür": "kaynak",
-     "tepe MPa": 151,
-     "dikiş MPa": 97
-    },
-    {
-     "yer": [
-      633,
-      -98,
-      132
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 124,
-     "dikiş MPa": 95
+     "tepe MPa": 153,
+     "dikiş MPa": 94
     },
     {
      "yer": [
@@ -288,8 +288,8 @@
       189
      ],
      "tür": "kaynak",
-     "tepe MPa": 143,
-     "dikiş MPa": 56
+     "tepe MPa": 149,
+     "dikiş MPa": 60
     }
    ]
   },
@@ -302,37 +302,37 @@
    ],
    "silindir N": 18394,
    "silindirde kalan N": 0,
-   "en çok sehim mm": 5.79,
+   "en çok sehim mm": 5.69,
    "makara N": {
     "70/1": [
-     6848,
+     6642,
      0
     ],
     "70/-1": [
-     1809,
-     7043
+     1776,
+     6960
     ],
     "180/1": [
-     -6939,
-     -7043
+     -6743,
+     -6960
     ],
     "180/-1": [
-     -1718,
+     -1676,
      0
     ]
    },
    "bölge": {
     "çatal gövdesi": {
-     "en yüksek MPa": 200,
-     "binde 999 MPa": 137
+     "en yüksek MPa": 210,
+     "binde 999 MPa": 143
     },
     "çatal arkası": {
-     "en yüksek MPa": 286,
-     "binde 999 MPa": 158
+     "en yüksek MPa": 260,
+     "binde 999 MPa": 149
     },
     "çatal kökü ve kızak": {
-     "en yüksek MPa": 299,
-     "binde 999 MPa": 132
+     "en yüksek MPa": 314,
+     "binde 999 MPa": 138
     }
    },
    "yerler": {
@@ -343,7 +343,7 @@
        114,
        81
       ],
-      "MPa": 200
+      "MPa": 210
      },
      {
       "yer": [
@@ -351,7 +351,7 @@
        257,
        82
       ],
-      "MPa": 192
+      "MPa": 193
      },
      {
       "yer": [
@@ -359,67 +359,75 @@
        142,
        81
       ],
-      "MPa": 179
+      "MPa": 188
      },
      {
       "yer": [
-       -489,
-       230,
+       -488,
+       231,
        81
       ],
-      "MPa": 176
+      "MPa": 160
      }
     ],
     "çatal arkası": [
      {
       "yer": [
-       500,
-       113,
-       28
+       501,
+       261,
+       29
       ],
-      "MPa": 286
+      "MPa": 260
      },
      {
       "yer": [
-       500,
-       259,
-       28
+       501,
+       111,
+       29
       ],
-      "MPa": 283
+      "MPa": 259
      },
      {
       "yer": [
-       500,
+       502,
        -259,
-       28
+       29
       ],
-      "MPa": 165
+      "MPa": 157
      },
      {
       "yer": [
-       500,
-       -113,
-       28
+       610,
+       206,
+       51
       ],
-      "MPa": 162
+      "MPa": 146
      }
     ],
     "çatal kökü ve kızak": [
      {
       "yer": [
        675,
-       214,
+       213,
        189
       ],
-      "MPa": 299
+      "MPa": 314
      },
      {
       "yer": [
-       669,
+       668,
        -214,
-       66
+       71
       ],
-      "MPa": 231
+      "MPa": 216
+     },
+     {
+      "yer": [
+       621,
+       -86,
+       121
+      ],
+      "MPa": 172
      },
      {
       "yer": [
@@ -427,20 +435,12 @@
        98,
        131
       ],
-      "MPa": 157
-     },
-     {
-      "yer": [
-       612,
-       204,
-       51
-      ],
-      "MPa": 156
+      "MPa": 155
      }
     ]
    },
-   "delik kenarı MPa": 286,
-   "makara mili kökü MPa": 299,
+   "delik kenarı MPa": 260,
+   "makara mili kökü MPa": 314,
    "kaynak": [
     {
      "yer": [
@@ -449,8 +449,18 @@
       82
      ],
      "tür": "kaynak",
-     "tepe MPa": 192,
-     "dikiş MPa": 185
+     "tepe MPa": 193,
+     "dikiş MPa": 188
+    },
+    {
+     "yer": [
+      621,
+      -86,
+      121
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 172,
+     "dikiş MPa": 188
     },
     {
      "yer": [
@@ -459,8 +469,28 @@
       81
      ],
      "tür": "kaynak",
-     "tepe MPa": 200,
-     "dikiş MPa": 168
+     "tepe MPa": 210,
+     "dikiş MPa": 176
+    },
+    {
+     "yer": [
+      -499,
+      142,
+      81
+     ],
+     "tür": "kaynak",
+     "tepe MPa": 188,
+     "dikiş MPa": 164
+    },
+    {
+     "yer": [
+      -488,
+      231,
+      81
+     ],
+     "tür": "kaynak",
+     "tepe MPa": 160,
+     "dikiş MPa": 164
     },
     {
      "yer": [
@@ -469,17 +499,7 @@
       51
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 156,
-     "dikiş MPa": 159
-    },
-    {
-     "yer": [
-      489,
-      114,
-      17
-     ],
-     "tür": "kesim kenarı",
-     "tepe MPa": 149,
+     "tepe MPa": 155,
      "dikiş MPa": 152
     },
     {
@@ -489,28 +509,18 @@
       17
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 149,
-     "dikiş MPa": 151
+     "tepe MPa": 137,
+     "dikiş MPa": 142
     },
     {
      "yer": [
-      -489,
-      230,
-      81
+      489,
+      114,
+      17
      ],
-     "tür": "kaynak",
-     "tepe MPa": 176,
-     "dikiş MPa": 146
-    },
-    {
-     "yer": [
-      647,
-      110,
-      109
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 148,
-     "dikiş MPa": 134
+     "tür": "kesim kenarı",
+     "tepe MPa": 137,
+     "dikiş MPa": 142
     },
     {
      "yer": [
@@ -519,28 +529,18 @@
       82
      ],
      "tür": "kaynak",
-     "tepe MPa": 139,
-     "dikiş MPa": 134
+     "tepe MPa": 133,
+     "dikiş MPa": 130
     },
     {
      "yer": [
-      576,
-      106,
-      30
-     ],
-     "tür": "kesim kenarı",
-     "tepe MPa": 127,
-     "dikiş MPa": 127
-    },
-    {
-     "yer": [
-      -499,
-      258,
-      81
+      647,
+      110,
+      109
      ],
      "tür": "kaynak",
-     "tepe MPa": 150,
-     "dikiş MPa": 119
+     "tepe MPa": 146,
+     "dikiş MPa": 127
     },
     {
      "yer": [
@@ -549,18 +549,18 @@
       131
      ],
      "tür": "kaynak",
-     "tepe MPa": 157,
-     "dikiş MPa": 110
+     "tepe MPa": 155,
+     "dikiş MPa": 111
     },
     {
      "yer": [
       -499,
-      142,
+      258,
       81
      ],
      "tür": "kaynak",
-     "tepe MPa": 179,
-     "dikiş MPa": 102
+     "tepe MPa": 160,
+     "dikiş MPa": 100
     },
     {
      "yer": [
@@ -569,8 +569,8 @@
       74
      ],
      "tür": "kaynak",
-     "tepe MPa": 151,
-     "dikiş MPa": 95
+     "tepe MPa": 152,
+     "dikiş MPa": 93
     },
     {
      "yer": [
@@ -579,8 +579,8 @@
       189
      ],
      "tür": "kaynak",
-     "tepe MPa": 145,
-     "dikiş MPa": 56
+     "tepe MPa": 151,
+     "dikiş MPa": 61
     }
    ]
   },
@@ -593,37 +593,37 @@
    ],
    "silindir N": 18394,
    "silindirde kalan N": 0,
-   "en çok sehim mm": 8.37,
+   "en çok sehim mm": 8.35,
    "makara N": {
     "70/1": [
-     5119,
+     4914,
      0
     ],
     "70/-1": [
-     764,
-     7093
+     729,
+     7010
     ],
     "180/1": [
-     -5212,
-     -7093
+     -5017,
+     -7010
     ],
     "180/-1": [
-     -671,
+     -626,
      0
     ]
    },
    "bölge": {
     "çatal gövdesi": {
-     "en yüksek MPa": 119,
-     "binde 999 MPa": 87
+     "en yüksek MPa": 121,
+     "binde 999 MPa": 90
     },
     "çatal arkası": {
-     "en yüksek MPa": 310,
-     "binde 999 MPa": 171
+     "en yüksek MPa": 277,
+     "binde 999 MPa": 159
     },
     "çatal kökü ve kızak": {
-     "en yüksek MPa": 293,
-     "binde 999 MPa": 123
+     "en yüksek MPa": 308,
+     "binde 999 MPa": 133
     }
    },
    "yerler": {
@@ -631,18 +631,18 @@
      {
       "yer": [
        424,
-       266,
+       106,
        30
       ],
-      "MPa": 119
+      "MPa": 121
      },
      {
       "yer": [
        424,
-       106,
+       266,
        30
       ],
-      "MPa": 117
+      "MPa": 119
      },
      {
       "yer": [
@@ -664,53 +664,61 @@
     "çatal arkası": [
      {
       "yer": [
-       500,
-       113,
-       28
+       501,
+       261,
+       29
       ],
-      "MPa": 310
+      "MPa": 277
      },
      {
       "yer": [
-       500,
-       259,
-       28
+       501,
+       111,
+       29
       ],
-      "MPa": 306
+      "MPa": 276
      },
      {
       "yer": [
-       500,
+       502,
        -259,
-       28
+       29
       ],
-      "MPa": 179
+      "MPa": 169
      },
      {
       "yer": [
-       500,
+       502,
        -113,
-       28
+       29
       ],
-      "MPa": 176
+      "MPa": 156
      }
     ],
     "çatal kökü ve kızak": [
      {
       "yer": [
        675,
-       214,
+       213,
        189
       ],
-      "MPa": 293
+      "MPa": 308
      },
      {
       "yer": [
-       669,
-       -213,
-       67
+       668,
+       -214,
+       71
       ],
-      "MPa": 218
+      "MPa": 208
+     },
+     {
+      "yer": [
+       621,
+       -86,
+       121
+      ],
+      "MPa": 169
      },
      {
       "yer": [
@@ -718,21 +726,23 @@
        -195,
        74
       ],
-      "MPa": 152
-     },
-     {
-      "yer": [
-       633,
-       98,
-       131
-      ],
-      "MPa": 148
+      "MPa": 154
      }
     ]
    },
-   "delik kenarı MPa": 310,
-   "makara mili kökü MPa": 293,
+   "delik kenarı MPa": 277,
+   "makara mili kökü MPa": 308,
    "kaynak": [
+    {
+     "yer": [
+      621,
+      -86,
+      121
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 169,
+     "dikiş MPa": 182
+    },
     {
      "yer": [
       489,
@@ -740,8 +750,8 @@
       17
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 168,
-     "dikiş MPa": 175
+     "tepe MPa": 155,
+     "dikiş MPa": 162
     },
     {
      "yer": [
@@ -750,8 +760,18 @@
       17
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 168,
-     "dikiş MPa": 173
+     "tepe MPa": 154,
+     "dikiş MPa": 162
+    },
+    {
+     "yer": [
+      631,
+      -58,
+      130
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 129,
+     "dikiş MPa": 139
     },
     {
      "yer": [
@@ -760,18 +780,8 @@
       51
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 130,
-     "dikiş MPa": 132
-    },
-    {
-     "yer": [
-      630,
-      -53,
-      127
-     ],
-     "tür": "kesim kenarı",
-     "tepe MPa": 125,
-     "dikiş MPa": 131
+     "tepe MPa": 129,
+     "dikiş MPa": 125
     },
     {
      "yer": [
@@ -785,13 +795,23 @@
     },
     {
      "yer": [
+      621,
+      61,
+      129
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 120,
+     "dikiş MPa": 120
+    },
+    {
+     "yer": [
       576,
       266,
       30
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 119,
-     "dikiş MPa": 121
+     "tepe MPa": 118,
+     "dikiş MPa": 120
     },
     {
      "yer": [
@@ -805,13 +825,23 @@
     },
     {
      "yer": [
+      424,
+      106,
+      30
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 121,
+     "dikiş MPa": 114
+    },
+    {
+     "yer": [
       647,
       110,
       109
      ],
      "tür": "kaynak",
-     "tepe MPa": 125,
-     "dikiş MPa": 113
+     "tepe MPa": 124,
+     "dikiş MPa": 107
     },
     {
      "yer": [
@@ -820,7 +850,7 @@
       131
      ],
      "tür": "kaynak",
-     "tepe MPa": 148,
+     "tepe MPa": 146,
      "dikiş MPa": 105
     },
     {
@@ -830,38 +860,8 @@
       74
      ],
      "tür": "kaynak",
-     "tepe MPa": 152,
-     "dikiş MPa": 98
-    },
-    {
-     "yer": [
-      633,
-      -98,
-      132
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 122,
-     "dikiş MPa": 95
-    },
-    {
-     "yer": [
-      459,
-      116,
-      42
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 122,
-     "dikiş MPa": 87
-    },
-    {
-     "yer": [
-      459,
-      256,
-      42
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 120,
-     "dikiş MPa": 83
+     "tepe MPa": 154,
+     "dikiş MPa": 96
     },
     {
      "yer": [
@@ -870,8 +870,8 @@
       189
      ],
      "tür": "kaynak",
-     "tepe MPa": 141,
-     "dikiş MPa": 56
+     "tepe MPa": 147,
+     "dikiş MPa": 59
     }
    ]
   },
@@ -882,134 +882,126 @@
     0.4,
     0.3
    ],
-   "silindir N": 16187,
+   "silindir N": 16186,
    "silindirde kalan N": 0,
-   "en çok sehim mm": 6.41,
+   "en çok sehim mm": 6.35,
    "makara N": {
     "70/1": [
-     7938,
+     7741,
      0
     ],
     "70/-1": [
-     2736,
-     6163
+     2707,
+     6091
     ],
     "180/1": [
-     -8017,
-     -6163
+     -7829,
+     -6091
     ],
     "180/-1": [
-     -2657,
+     -2619,
      0
     ]
    },
    "bölge": {
     "çatal gövdesi": {
-     "en yüksek MPa": 129,
-     "binde 999 MPa": 116
+     "en yüksek MPa": 146,
+     "binde 999 MPa": 127
     },
     "çatal arkası": {
-     "en yüksek MPa": 304,
-     "binde 999 MPa": 171
+     "en yüksek MPa": 275,
+     "binde 999 MPa": 159
     },
     "çatal kökü ve kızak": {
-     "en yüksek MPa": 269,
-     "binde 999 MPa": 129
+     "en yüksek MPa": 282,
+     "binde 999 MPa": 131
     }
    },
    "yerler": {
     "çatal gövdesi": [
      {
       "yer": [
+       -463,
+       113,
+       34
+      ],
+      "MPa": 146
+     },
+     {
+      "yer": [
        -465,
-       107,
-       30
+       265,
+       31
       ],
-      "MPa": 129
-     },
-     {
-      "yer": [
-       -458,
-       266,
-       40
-      ],
-      "MPa": 128
+      "MPa": 143
      },
      {
       "yer": [
        -391,
-       114,
+       110,
        30
       ],
-      "MPa": 117
+      "MPa": 116
      },
      {
       "yer": [
        -391,
-       258,
+       262,
        30
       ],
-      "MPa": 115
+      "MPa": 116
      }
     ],
     "çatal arkası": [
      {
       "yer": [
-       500,
-       113,
-       28
+       501,
+       261,
+       29
       ],
-      "MPa": 304
+      "MPa": 275
      },
      {
       "yer": [
-       500,
-       259,
-       28
+       501,
+       111,
+       29
       ],
-      "MPa": 300
+      "MPa": 275
      },
      {
       "yer": [
-       500,
-       -259,
-       28
+       501,
+       -261,
+       29
       ],
-      "MPa": 176
+      "MPa": 162
      },
      {
       "yer": [
-       500,
-       -113,
-       28
+       610,
+       206,
+       51
       ],
-      "MPa": 172
+      "MPa": 158
      }
     ],
     "çatal kökü ve kızak": [
      {
       "yer": [
        675,
-       214,
+       213,
        189
       ],
-      "MPa": 269
+      "MPa": 282
      },
      {
       "yer": [
-       669,
+       668,
        -214,
-       66
+       71
       ],
-      "MPa": 223
-     },
-     {
-      "yer": [
-       676,
-       212,
-       61
-      ],
-      "MPa": 179
+      "MPa": 197
      },
      {
       "yer": [
@@ -1018,12 +1010,30 @@
        51
       ],
       "MPa": 167
+     },
+     {
+      "yer": [
+       676,
+       212,
+       61
+      ],
+      "MPa": 157
      }
     ]
    },
-   "delik kenarı MPa": 304,
-   "makara mili kökü MPa": 269,
+   "delik kenarı MPa": 275,
+   "makara mili kökü MPa": 282,
    "kaynak": [
+    {
+     "yer": [
+      621,
+      -86,
+      121
+     ],
+     "tür": "kesim kenarı",
+     "tepe MPa": 154,
+     "dikiş MPa": 170
+    },
     {
      "yer": [
       612,
@@ -1032,7 +1042,7 @@
      ],
      "tür": "kesim kenarı",
      "tepe MPa": 167,
-     "dikiş MPa": 171
+     "dikiş MPa": 163
     },
     {
      "yer": [
@@ -1041,8 +1051,8 @@
       17
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 141,
-     "dikiş MPa": 145
+     "tepe MPa": 129,
+     "dikiş MPa": 136
     },
     {
      "yer": [
@@ -1051,8 +1061,8 @@
       17
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 139,
-     "dikiş MPa": 144
+     "tepe MPa": 128,
+     "dikiş MPa": 134
     },
     {
      "yer": [
@@ -1061,8 +1071,8 @@
       109
      ],
      "tür": "kaynak",
-     "tepe MPa": 151,
-     "dikiş MPa": 137
+     "tepe MPa": 150,
+     "dikiş MPa": 130
     },
     {
      "yer": [
@@ -1071,8 +1081,8 @@
       30
      ],
      "tür": "kesim kenarı",
-     "tepe MPa": 126,
-     "dikiş MPa": 126
+     "tepe MPa": 127,
+     "dikiş MPa": 130
     },
     {
      "yer": [
@@ -1086,53 +1096,23 @@
     },
     {
      "yer": [
-      -456,
-      114,
-      37
+      -457,
+      258,
+      40
      ],
      "tür": "kaynak",
-     "tepe MPa": 120,
-     "dikiş MPa": 120
+     "tepe MPa": 125,
+     "dikiş MPa": 117
     },
     {
      "yer": [
-      603,
-      202,
-      82
+      -457,
+      106,
+      39
      ],
      "tür": "kaynak",
-     "tepe MPa": 128,
-     "dikiş MPa": 113
-    },
-    {
-     "yer": [
-      650,
-      -212,
-      53
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 118,
-     "dikiş MPa": 108
-    },
-    {
-     "yer": [
-      633,
-      98,
-      131
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 146,
-     "dikiş MPa": 102
-    },
-    {
-     "yer": [
-      648,
-      212,
-      62
-     ],
-     "tür": "kaynak",
-     "tepe MPa": 126,
-     "dikiş MPa": 101
+     "tepe MPa": 124,
+     "dikiş MPa": 116
     },
     {
      "yer": [
@@ -1141,8 +1121,18 @@
       72
      ],
      "tür": "kaynak",
-     "tepe MPa": 120,
-     "dikiş MPa": 93
+     "tepe MPa": 121,
+     "dikiş MPa": 111
+    },
+    {
+     "yer": [
+      633,
+      98,
+      131
+     ],
+     "tür": "kaynak",
+     "tepe MPa": 145,
+     "dikiş MPa": 105
     },
     {
      "yer": [
@@ -1151,8 +1141,18 @@
       74
      ],
      "tür": "kaynak",
-     "tepe MPa": 132,
-     "dikiş MPa": 82
+     "tepe MPa": 134,
+     "dikiş MPa": 80
+    },
+    {
+     "yer": [
+      648,
+      212,
+      75
+     ],
+     "tür": "kaynak",
+     "tepe MPa": 124,
+     "dikiş MPa": 74
     },
     {
      "yer": [
@@ -1161,8 +1161,8 @@
       189
      ],
      "tür": "kaynak",
-     "tepe MPa": 132,
-     "dikiş MPa": 49
+     "tepe MPa": 137,
+     "dikiş MPa": 56
     }
    ]
   }

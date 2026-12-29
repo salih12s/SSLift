@@ -10,22 +10,27 @@ sys.path.insert(0, str(HERE))
 import cadquery as cq
 import numpy as np
 from scipy.ndimage import distance_transform_edt, map_coordinates
-import model as m
+import parca
 import spec as s
+from cizim import Rope, moved
 
 STEP, X, Y = 5, (-1800, 2700), (-1500, 1500)
 nx, ny = (X[1] - X[0]) // STEP, (Y[1] - Y[0]) // STEP
 gx, gy = np.meshgrid(X[0] + STEP * (np.arange(nx) + 0.5), Y[0] + STEP * (np.arange(ny) + 0.5), indexing="ij")
-SKIP = {"tarayıcı camı", "tarayıcı üstü", "koliler", "bant", "ışık çizgisi", "yazı"}
+SKIP = {"güvenlik tarayıcısı, camı", "güvenlik tarayıcısı, üstü", "koliler", "bant", "ışık çizgisi", "yazı"}
 
 
 def solid_at(rise, pallet):
     grid = np.zeros((nx, ny), bool)
     slab = cq.Workplane().box(9000, 9000, 1).translate((0, 0, s.EYE_Z)).val()
-    for p in m.parts:
+    for p in parca.load():
         if p["n"] in SKIP or (p["g"] == "pallet" and not pallet):
             continue
-        q = m.moved(p, rise)
+        q = moved(p, rise)
+        if isinstance(q, Rope):  # a cable that crosses the light plane
+            for a in q.line[abs(q.line[:, 2] - s.EYE_Z) < q.d / 2 + 3]:
+                grid |= np.hypot(gx - a[0], gy - a[1]) < q.d / 2 + STEP / 2
+            continue
         b = q.BoundingBox()
         if b.zmin > s.EYE_Z or b.zmax < s.EYE_Z:
             continue

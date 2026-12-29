@@ -1,0 +1,4501 @@
+{
+"kablolar": [
+{
+"ad": "Akü artı",
+"tür": "48",
+"çap": 9,
+"a": "akü",
+"aAd": "Akü",
+"b": "ed125",
+"bAd": "Akü şalteri",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "akü.artı",
+"aUç": "+ kutbu",
+"b": "ed125.g",
+"bUç": "saplama 1",
+"mm2": 16,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Şalter çıkışı",
+"tür": "48",
+"çap": 9,
+"a": "ed125",
+"aAd": "Akü şalteri",
+"b": "f1",
+"bAd": "Ana sigorta 63 A",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "ed125.ç",
+"aUç": "saplama 2",
+"b": "f1.g",
+"bUç": "üst uç",
+"mm2": 16,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Akü eksi",
+"tür": "0",
+"çap": 9,
+"a": "akü",
+"aAd": "Akü",
+"b": "bara-",
+"bAd": "Eksi bara",
+"damar": [
+{
+"renk": "siyah",
+"a": "akü.eksi",
+"aUç": "- kutbu",
+"b": "bara-.1",
+"bUç": "1 numaralı vida",
+"mm2": 16,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor."
+},
+{
+"ad": "Yürüme hattı K1'e",
+"tür": "48",
+"çap": 9,
+"a": "bara+",
+"aAd": "Artı bara",
+"b": "k1",
+"bAd": "K1 kontaktörü",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "bara+.2",
+"aUç": "2 numaralı vida",
+"b": "k1.g",
+"bUç": "ana uç 1, M8",
+"mm2": 16,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Yürüme hattı K2'den",
+"tür": "48",
+"çap": 9,
+"a": "k2",
+"aAd": "K2 kontaktörü",
+"b": "f2",
+"bAd": "Yürüme sigortası 50 A",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "k2.ç",
+"aUç": "ana uç 2, M8",
+"b": "f2.g",
+"bUç": "alt uç",
+"mm2": 16,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Çevirici sigortasına",
+"tür": "48",
+"çap": 3.6,
+"a": "bara+",
+"aAd": "Artı bara",
+"b": "f3",
+"bAd": "48 V sigortaları",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "bara+.3",
+"aUç": "3 numaralı vida",
+"b": "f3.g3",
+"bUç": "3. yuva giriş",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları."
+},
+{
+"ad": "Çevirici artı",
+"tür": "48",
+"çap": 3.6,
+"a": "f3",
+"aAd": "48 V sigortaları",
+"b": "ddr240",
+"bAd": "48/24 V çevirici",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f3.ç3",
+"aUç": "3. yuva çıkış",
+"b": "ddr240.48+",
+"bUç": "TB1-3 (+Vin)",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları, 48/24 V çevirici."
+},
+{
+"ad": "Çevirici eksi",
+"tür": "0",
+"çap": 3.6,
+"a": "bara-",
+"aAd": "Eksi bara",
+"b": "ddr240",
+"bAd": "48/24 V çevirici",
+"damar": [
+{
+"renk": "siyah",
+"a": "bara-.3",
+"aUç": "3 numaralı vida",
+"b": "ddr240.48-",
+"bUç": "TB1-2 (-Vin)",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: 48/24 V çevirici."
+},
+{
+"ad": "Şarj eksi",
+"tür": "0",
+"çap": 8,
+"a": "robopad",
+"aAd": "Şarj kontakları",
+"b": "bara-",
+"bAd": "Eksi bara",
+"damar": [
+{
+"renk": "siyah",
+"a": "robopad.-",
+"aUç": "- saplama",
+"b": "bara-.6",
+"bUç": "6 numaralı vida",
+"mm2": 10,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor."
+},
+{
+"ad": "Şarj artı",
+"tür": "48",
+"çap": 8,
+"a": "robopad",
+"aAd": "Şarj kontakları",
+"b": "k4",
+"bAd": "K4 kontaktörü",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "robopad.+",
+"aUç": "+ saplama",
+"b": "k4.g",
+"bUç": "ana uç A1 (yönsüz tip)",
+"mm2": 10,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Şarj, K4'ten baraya",
+"tür": "48",
+"çap": 8,
+"a": "k4",
+"aAd": "K4 kontaktörü",
+"b": "bara+",
+"bAd": "Artı bara",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "k4.ç",
+"aUç": "ana uç A2 (yönsüz tip)",
+"b": "bara+.5",
+"bUç": "5 numaralı vida",
+"mm2": 10,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Yürüme sürücüsü artı",
+"tür": "48",
+"çap": 6.5,
+"a": "f2",
+"aAd": "Yürüme sigortası 50 A",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f2.ç",
+"aUç": "üst uç",
+"b": "fd144.dc+",
+"bUç": "X5 DC+/RB+",
+"mm2": 8.37,
+"aralık": [
+"",
+"0,52-8,37"
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Yürüme sürücüsü eksi",
+"tür": "0",
+"çap": 6.5,
+"a": "bara-",
+"aAd": "Eksi bara",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "siyah",
+"a": "bara-.2",
+"aUç": "2 numaralı vida",
+"b": "fd144.dc-",
+"bUç": "X5 DC-",
+"mm2": 8.37,
+"aralık": [
+"",
+"0,52-8,37"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor."
+},
+{
+"ad": "Pompa eksi",
+"tür": "0",
+"çap": 5.5,
+"a": "bara-",
+"aAd": "Eksi bara",
+"b": "pompa",
+"bAd": "Hidrolik ünite",
+"damar": [
+{
+"renk": "siyah",
+"a": "bara-.4",
+"aUç": "4 numaralı vida",
+"b": "pompa.-",
+"bUç": "motor -",
+"mm2": 6,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor."
+},
+{
+"ad": "Pompa artı",
+"tür": "48",
+"çap": 5.5,
+"a": "k3",
+"aAd": "K3 kontaktörü",
+"b": "pompa",
+"bAd": "Hidrolik ünite",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "k3.ç",
+"aUç": "ana uç -A2",
+"b": "pompa.+",
+"bUç": "röle girişi",
+"mm2": 6,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Pompa sigortasından K3'e",
+"tür": "48",
+"çap": 5.5,
+"a": "f3",
+"aAd": "48 V sigortaları",
+"b": "k3",
+"bAd": "K3 kontaktörü",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f3.ç1",
+"aUç": "1. yuva çıkış",
+"b": "k3.g",
+"bUç": "ana uç +A1",
+"mm2": 6,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları."
+},
+{
+"ad": "Pompa sigortasına",
+"tür": "48",
+"çap": 5.5,
+"a": "bara+",
+"aAd": "Artı bara",
+"b": "f3",
+"bAd": "48 V sigortaları",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "bara+.1",
+"aUç": "1 numaralı vida",
+"b": "f3.g1",
+"bUç": "1. yuva giriş",
+"mm2": 6,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları."
+},
+{
+"ad": "Yön hattı sigortası",
+"tür": "48",
+"çap": 3.6,
+"a": "k2",
+"aAd": "K2 kontaktörü",
+"b": "f3",
+"bAd": "48 V sigortaları",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "k2.ç2",
+"aUç": "ana uç 2, ikinci pabuç",
+"b": "f3.g2",
+"bUç": "2. yuva giriş",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları."
+},
+{
+"ad": "Yön sürücüsü artı",
+"tür": "48",
+"çap": 3.6,
+"a": "f3",
+"aAd": "48 V sigortaları",
+"b": "fd124",
+"bAd": "Yön sürücüsü",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f3.ç2",
+"aUç": "2. yuva çıkış",
+"b": "fd124.dc+",
+"bUç": "X5 DC+/RB+",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları, Yön sürücüsü."
+},
+{
+"ad": "Yön sürücüsü eksi",
+"tür": "0",
+"çap": 3.6,
+"a": "bara-",
+"aAd": "Eksi bara",
+"b": "fd124",
+"bAd": "Yön sürücüsü",
+"damar": [
+{
+"renk": "siyah",
+"a": "bara-.5",
+"aUç": "5 numaralı vida",
+"b": "fd124.dc-",
+"bUç": "X5 DC-",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: Yön sürücüsü."
+},
+{
+"ad": "Fren direnci",
+"tür": "motor",
+"çap": 3.2,
+"a": "fren direnci",
+"aAd": "Fren direnci",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "turuncu",
+"a": "fren direnci.uç1",
+"aUç": "1. tel",
+"b": "fd144.rb-",
+"bUç": "X5 RB-",
+"mm2": 1.5,
+"aralık": [
+"1-4",
+"0,52-8,37"
+]
+}
+],
+"grup": "Motorlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun."
+},
+{
+"ad": "Fren direnci artı",
+"tür": "48",
+"çap": 3.2,
+"a": "f2",
+"aAd": "Yürüme sigortası 50 A",
+"b": "fren direnci",
+"bAd": "Fren direnci",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f2.ç2",
+"aUç": "üst uç, ikinci pabuç",
+"b": "fren direnci.uç2",
+"bUç": "2. tel",
+"mm2": 1.5,
+"aralık": [
+"",
+"1-4"
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun.",
+"not": "Sürücünün DC+ ucuna ikinci tel sığmıyor. Aynı hattaki sigorta çıkışına bağlandı."
+},
+{
+"ad": "Ön sol tarayıcı",
+"tür": "güvenlik",
+"çap": 7.5,
+"a": "tarayıcı1",
+"aAd": "Ön sol tarayıcı",
+"b": "xtio1",
+"bAd": "Güvenlik modülü 1",
+"damar": [
+{
+"renk": "beyaz",
+"a": "tarayıcı1.güç/beyaz",
+"aUç": "OSSD 1.A",
+"b": "xtio1.I1",
+"bUç": "I1 (giriş)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "yeşil",
+"a": "tarayıcı1.güç/yeşil",
+"aUç": "OSSD 1.B",
+"b": "xtio1.I2",
+"bUç": "I2 (giriş)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "kırmızı",
+"a": "tarayıcı1.güç/kırmızı",
+"aUç": "giriş C1 (alan seçimi)",
+"b": "xtio2.Q1",
+"bUç": "Q1 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "mor",
+"a": "tarayıcı1.güç/mor",
+"aUç": "giriş C2 (alan seçimi)",
+"b": "xtio2.Q2",
+"bUç": "Q2 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "gri/pembe",
+"a": "tarayıcı1.güç/gri/pembe",
+"aUç": "giriş D1 (alan seçimi)",
+"b": "xtio2.Q3",
+"bUç": "Q3 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "kırmızı/mavi",
+"a": "tarayıcı1.güç/kırmızı/mavi",
+"aUç": "giriş D2 (alan seçimi)",
+"b": "xtio2.Q4",
+"bUç": "Q4 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "17 damarlı hazır SICK kablosu. Kalan 9 damar boşta, uçları yalıtılır. Alan seçimi telleri öbür ön tarayıcıyla aynı uca, ikili yüksükle girer."
+},
+{
+"ad": "Ön sağ tarayıcı",
+"tür": "güvenlik",
+"çap": 7.5,
+"a": "tarayıcı2",
+"aAd": "Ön sağ tarayıcı",
+"b": "xtio2",
+"bAd": "Güvenlik modülü 2",
+"damar": [
+{
+"renk": "beyaz",
+"a": "tarayıcı2.güç/beyaz",
+"aUç": "OSSD 1.A",
+"b": "xtio2.I1",
+"bUç": "I1 (giriş)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "yeşil",
+"a": "tarayıcı2.güç/yeşil",
+"aUç": "OSSD 1.B",
+"b": "xtio2.I2",
+"bUç": "I2 (giriş)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "kırmızı",
+"a": "tarayıcı2.güç/kırmızı",
+"aUç": "giriş C1 (alan seçimi)",
+"b": "xtio2.Q1",
+"bUç": "Q1 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "mor",
+"a": "tarayıcı2.güç/mor",
+"aUç": "giriş C2 (alan seçimi)",
+"b": "xtio2.Q2",
+"bUç": "Q2 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "gri/pembe",
+"a": "tarayıcı2.güç/gri/pembe",
+"aUç": "giriş D1 (alan seçimi)",
+"b": "xtio2.Q3",
+"bUç": "Q3 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "kırmızı/mavi",
+"a": "tarayıcı2.güç/kırmızı/mavi",
+"aUç": "giriş D2 (alan seçimi)",
+"b": "xtio2.Q4",
+"bUç": "Q4 (çıkış)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "17 damarlı hazır SICK kablosu. Kalan 9 damar boşta, uçları yalıtılır. Alan seçimi telleri öbür ön tarayıcıyla aynı uca, ikili yüksükle girer."
+},
+{
+"ad": "Arka tarayıcı",
+"tür": "güvenlik",
+"çap": 7.5,
+"a": "tarayıcı3",
+"aAd": "Arka tarayıcı",
+"b": "xtio3",
+"bAd": "Güvenlik modülü 3",
+"damar": [
+{
+"renk": "beyaz",
+"a": "tarayıcı3.güç/beyaz",
+"aUç": "OSSD 1.A",
+"b": "xtio3.I1",
+"bUç": "I1 (giriş)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "yeşil",
+"a": "tarayıcı3.güç/yeşil",
+"aUç": "OSSD 1.B",
+"b": "xtio3.I2",
+"bUç": "I2 (giriş)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "kırmızı",
+"a": "tarayıcı3.güç/kırmızı",
+"aUç": "giriş C1 (alan seçimi)",
+"b": "xtio3.Q1",
+"bUç": "Q1 (çıkış)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "mor",
+"a": "tarayıcı3.güç/mor",
+"aUç": "giriş C2 (alan seçimi)",
+"b": "xtio3.Q2",
+"bUç": "Q2 (çıkış)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "gri/pembe",
+"a": "tarayıcı3.güç/gri/pembe",
+"aUç": "giriş D1 (alan seçimi)",
+"b": "xtio3.Q3",
+"bUç": "Q3 (çıkış)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "kırmızı/mavi",
+"a": "tarayıcı3.güç/kırmızı/mavi",
+"aUç": "giriş D2 (alan seçimi)",
+"b": "xtio3.Q4",
+"bUç": "Q4 (çıkış)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "17 damarlı hazır SICK kablosu. Kalan 9 damar boşta, uçları yalıtılır."
+},
+{
+"ad": "Ön sol tarayıcı ağı",
+"tür": "ağ",
+"çap": 6,
+"a": "tarayıcı1",
+"aAd": "Ön sol tarayıcı",
+"b": "tsw100",
+"bAd": "Ağ anahtarı",
+"damar": [
+{
+"renk": "8 damar, düz",
+"a": "tarayıcı1.ağ/M12",
+"aUç": "M12 ağ fişi, 4 uçlu D",
+"b": "tsw100.lan1/RJ45",
+"bUç": "LAN1, RJ45",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Ağ",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"not": "Hazır kablo: bir ucu M12-D, bir ucu RJ45."
+},
+{
+"ad": "Ön sağ tarayıcı ağı",
+"tür": "ağ",
+"çap": 6,
+"a": "tarayıcı2",
+"aAd": "Ön sağ tarayıcı",
+"b": "tsw100",
+"bAd": "Ağ anahtarı",
+"damar": [
+{
+"renk": "8 damar, düz",
+"a": "tarayıcı2.ağ/M12",
+"aUç": "M12 ağ fişi, 4 uçlu D",
+"b": "tsw100.lan2/RJ45",
+"bUç": "LAN2, RJ45",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Ağ",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"not": "Hazır kablo: bir ucu M12-D, bir ucu RJ45."
+},
+{
+"ad": "Arka tarayıcı ağı",
+"tür": "ağ",
+"çap": 6,
+"a": "tarayıcı3",
+"aAd": "Arka tarayıcı",
+"b": "tsw100",
+"bAd": "Ağ anahtarı",
+"damar": [
+{
+"renk": "8 damar, düz",
+"a": "tarayıcı3.ağ/M12",
+"aUç": "M12 ağ fişi, 4 uçlu D",
+"b": "tsw100.lan3/RJ45",
+"bUç": "LAN3, RJ45",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Ağ",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"not": "Hazır kablo: bir ucu M12-D, bir ucu RJ45."
+},
+{
+"ad": "Giriş çıkış modülü ağı",
+"tür": "ağ",
+"çap": 5.5,
+"a": "e1242",
+"aAd": "Giriş çıkış modülü",
+"b": "tsw100",
+"bAd": "Ağ anahtarı",
+"damar": [
+{
+"renk": "8 damar, düz",
+"a": "e1242.lan1/RJ45",
+"aUç": "LAN1, RJ45",
+"b": "tsw100.lan4/RJ45",
+"bUç": "LAN4, RJ45",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Ağ",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Modüller arası ağ",
+"tür": "ağ",
+"çap": 5.5,
+"a": "e1214",
+"aAd": "Röle modülü",
+"b": "e1242",
+"bAd": "Giriş çıkış modülü",
+"damar": [
+{
+"renk": "8 damar, düz",
+"a": "e1214.lan1/RJ45",
+"aUç": "LAN1, RJ45",
+"b": "e1242.lan2/RJ45",
+"bUç": "LAN2, RJ45",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Ağ",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Anahtar ile yönlendirici",
+"tür": "ağ",
+"çap": 5.5,
+"a": "tsw100",
+"aAd": "Ağ anahtarı",
+"b": "rutx10",
+"bAd": "Kablosuz yönlendirici",
+"damar": [
+{
+"renk": "8 damar, düz",
+"a": "tsw100.lan5/RJ45",
+"aUç": "LAN5, RJ45",
+"b": "rutx10.lan1/RJ45",
+"bUç": "LAN1, RJ45",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Ağ",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Bilgisayar ağı",
+"tür": "ağ",
+"çap": 6,
+"a": "bilgisayar",
+"aAd": "Bilgisayar",
+"b": "rutx10",
+"bAd": "Kablosuz yönlendirici",
+"damar": [
+{
+"renk": "8 damar, düz",
+"a": "bilgisayar.lan1/RJ45",
+"aUç": "LAN1, RJ45",
+"b": "rutx10.lan2/RJ45",
+"bUç": "LAN2, RJ45",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Ağ",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Kodlayıcı, sürücüye",
+"tür": "ölçü",
+"çap": 6.5,
+"a": "ebx3",
+"aAd": "Kodlayıcı ayırıcı",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "çift 1a",
+"a": "ebx3.sürücüye/C1-10",
+"aUç": "C1-10, ikinci delik (A+)",
+"b": "fd144.x4/8",
+"bUç": "X4-8 (A)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 1b",
+"a": "ebx3.sürücüye/C1-9",
+"aUç": "C1-9, ikinci delik (A-)",
+"b": "fd144.x4/13",
+"bUç": "X4-13 (A ters)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 2a",
+"a": "ebx3.sürücüye/C1-6",
+"aUç": "C1-6, ikinci delik (C+)",
+"b": "fd144.x4/7",
+"bUç": "X4-7 (B)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 2b",
+"a": "ebx3.sürücüye/C1-5",
+"aUç": "C1-5, ikinci delik (C-)",
+"b": "fd144.x4/12",
+"bUç": "X4-12 (B ters)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 3a",
+"a": "ebx3.sürücüye/C1-8",
+"aUç": "C1-8, ikinci delik (B+)",
+"b": "fd144.x4/6",
+"bUç": "X4-6 (Z)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 3b",
+"a": "ebx3.sürücüye/C1-7",
+"aUç": "C1-7, ikinci delik (B-)",
+"b": "fd144.x4/11",
+"bUç": "X4-11 (Z ters)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 4a",
+"a": "ebx3.sürücüye/C2-1",
+"aUç": "C2-1, ikinci delik",
+"b": "fd144.x4/4",
+"bUç": "X4-4 (U)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 4b",
+"a": "ebx3.sürücüye/C2-2",
+"aUç": "C2-2, ikinci delik",
+"b": "fd144.x4/5",
+"bUç": "X4-5 (U ters)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 5a",
+"a": "ebx3.sürücüye/C2-3",
+"aUç": "C2-3, ikinci delik",
+"b": "fd144.x4/10",
+"bUç": "X4-10 (V)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 5b",
+"a": "ebx3.sürücüye/C2-4",
+"aUç": "C2-4, ikinci delik",
+"b": "fd144.x4/15",
+"bUç": "X4-15 (V ters)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 6a",
+"a": "ebx3.sürücüye/C2-5",
+"aUç": "C2-5, ikinci delik",
+"b": "fd144.x4/9",
+"bUç": "X4-9 (W)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "çift 6b",
+"a": "ebx3.sürücüye/C2-6",
+"aUç": "C2-6, ikinci delik",
+"b": "fd144.x4/14",
+"bUç": "X4-14 (W ters)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+},
+{
+"renk": "0 V",
+"a": "ebx3.sürücüye/C1-4",
+"aUç": "C1-4, ikinci delik (0 V)",
+"b": "fd144.x4/2",
+"bUç": "X4-2 (GND)",
+"mm2": 0.22,
+"aralık": [
+"0,2-1,5",
+""
+]
+}
+],
+"grup": "Kodlayıcı ve kamera",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"soru": 1,
+"not": "Sürücünün 5 V ucu boş bırakılır, kodlayıcı 5 V'u ayırıcıdan alır. X4 uç sırası Kinco el kitabında ve satıcının FD144S sayfasında farklı. El kitabı alındı, Kinco'ya sorulacak."
+},
+{
+"ad": "Kodlayıcı, hız modülüne",
+"tür": "ölçü",
+"çap": 6.5,
+"a": "ebx3",
+"aAd": "Kodlayıcı ayırıcı",
+"b": "moc",
+"bAd": "Güvenlik hız modülü",
+"damar": [
+{
+"renk": "beyaz",
+"a": "ebx3.moc/1",
+"aUç": "C3-1 (ENC1 A+)",
+"b": "moc.enc/1",
+"bUç": "uç 1 (ENC1 A+)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "kahverengi",
+"a": "ebx3.moc/2",
+"aUç": "C3-2 (ENC1 A-)",
+"b": "moc.enc/9",
+"bUç": "uç 9 (ENC1 A-)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "gri",
+"a": "ebx3.moc/11",
+"aUç": "C3-11 (ENC1 C+)",
+"b": "moc.enc/3",
+"bUç": "uç 3 (ENC1 C+)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "pembe",
+"a": "ebx3.moc/12",
+"aUç": "C3-12 (ENC1 C-)",
+"b": "moc.enc/11",
+"bUç": "uç 11 (ENC1 C-)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "kırmızı",
+"a": "ebx3.moc/3",
+"aUç": "C3-3 (24 V)",
+"b": "moc.enc/4",
+"bUç": "uç 4 (ENC1 24 V)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "yeşil",
+"a": "ebx3.moc/13",
+"aUç": "C3-13 (kimlik, 24 V)",
+"b": "moc.enc/5",
+"bUç": "uç 5 (ENC2 24 V)",
+"mm2": 0.22,
+"iki": 1,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "ebx3.moc/8",
+"aUç": "C3-8 (0 V)",
+"b": "moc.enc/12",
+"bUç": "uç 12 (0 V)",
+"mm2": 0.22,
+"iki": 1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Kodlayıcı ve kamera",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"not": "Hız modülünün fişine iki kablo girer: bu ve hız ölçüm tekerininki. RS-422 kodlayıcının B hattı modülün C uçlarına girer. Yeşil damar ayırıcının kimliğini taşır."
+},
+{
+"ad": "CAN, bilgisayardan yön sürücüsüne",
+"tür": "can",
+"çap": 5.5,
+"a": "bilgisayar",
+"aAd": "Bilgisayar",
+"b": "fd124",
+"bAd": "Yön sürücüsü",
+"damar": [
+{
+"renk": "sarı",
+"a": "bilgisayar.can0/H",
+"aUç": "CAN0 yuvası, H",
+"b": "fd124.x1a/1",
+"bUç": "X1A, uç 1 (CAN H)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "yeşil",
+"a": "bilgisayar.can0/L",
+"aUç": "CAN0 yuvası, L",
+"b": "fd124.x1a/2",
+"bUç": "X1A, uç 2 (CAN L)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "bilgisayar.can0/G",
+"aUç": "CAN0 yuvası, GND",
+"b": "fd124.x1a/3",
+"bUç": "X1A, uç 3 (GND)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "CAN veri hattı",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"soru": 1,
+"not": "Bilgisayarın CAN0 fişindeki uç sırası belgede okunamadı, Seeed'e sorulacak. İçindeki 120 ohm uç direnci anahtarla (SW1) açılır."
+},
+{
+"ad": "CAN, sürücüler arası",
+"tür": "can",
+"çap": 5.5,
+"a": "fd124",
+"aAd": "Yön sürücüsü",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "sarı",
+"a": "fd124.x1b/1",
+"aUç": "X1B, uç 1 (CAN H)",
+"b": "fd144.x1a/1",
+"bUç": "X1A, uç 1 (CAN H)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "yeşil",
+"a": "fd124.x1b/2",
+"aUç": "X1B, uç 2 (CAN L)",
+"b": "fd144.x1a/2",
+"bUç": "X1A, uç 2 (CAN L)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "fd124.x1b/3",
+"aUç": "X1B, uç 3 (GND)",
+"b": "fd144.x1a/3",
+"bUç": "X1A, uç 3 (GND)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "CAN veri hattı",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "CAN, bilgisayardan X9'a",
+"tür": "can",
+"çap": 5,
+"a": "bilgisayar",
+"aAd": "Bilgisayar",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "sarı",
+"a": "bilgisayar.can1/H",
+"aUç": "CAN1 yuvası, H",
+"b": "x9.1A",
+"bUç": "1A (CAN1 H)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "yeşil",
+"a": "bilgisayar.can1/L",
+"aUç": "CAN1 yuvası, L",
+"b": "x9.2A",
+"bUç": "2A (CAN1 L)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "bilgisayar.can1/G",
+"aUç": "CAN1 yuvası, GND",
+"b": "x9.5A",
+"bUç": "5A (0 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "CAN veri hattı",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "Bilgisayarın içindeki 120 ohm uç direnci anahtarla (SW1) açılır. Hat X9'da dallanıyor, bu yüzden düşük hızda (125 kbit/s) denenecek."
+},
+{
+"ad": "Dönüş ölçer",
+"tür": "can",
+"çap": 5.5,
+"a": "jiro",
+"aAd": "Dönüş ölçer",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "jiro.fiş/8",
+"aUç": "uç 8 (CAN H)",
+"b": "x9.1B",
+"bUç": "1B (CAN1 H)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "gri",
+"a": "jiro.fiş/5",
+"aUç": "uç 5 (CAN L)",
+"b": "x9.2B",
+"bUç": "2B (CAN1 L)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "beyaz",
+"a": "jiro.fiş/1",
+"aUç": "uç 1 (5-18 V)",
+"b": "x9.3B",
+"bUç": "3B (5 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "kahverengi",
+"a": "jiro.fiş/2",
+"aUç": "uç 2 (GND)",
+"b": "x9.5B",
+"bUç": "5B (0 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "CAN veri hattı",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"soru": 1,
+"not": "Belge fişe 5 uçlu diyor ama 8 uç sayıyor. Üreticiye sorulacak."
+},
+{
+"ad": "Arka kamera",
+"tür": "ölçü",
+"çap": 5.5,
+"a": "arka kamera",
+"aAd": "Arka kamera",
+"b": "bilgisayar",
+"bAd": "Bilgisayar",
+"damar": [
+{
+"renk": "USB 3.0",
+"a": "arka kamera.usb/C",
+"aUç": "USB-C, dirsekli fiş",
+"b": "bilgisayar.usb1/A",
+"bUç": "USB 1, tip A 3.0",
+"mm2": 0.1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Kodlayıcı ve kamera",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "24 V giriş",
+"tür": "24",
+"çap": 3.6,
+"a": "ddr240",
+"aAd": "48/24 V çevirici",
+"b": "f24",
+"bAd": "24 V sigortaları",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "ddr240.24+",
+"aUç": "TB2-1 (+Vo)",
+"b": "f24.ç1",
+"bUç": "1 alt",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V sigortaları, 48/24 V çevirici."
+},
+{
+"ad": "24 V eksi",
+"tür": "0",
+"çap": 3.6,
+"a": "ddr240",
+"aAd": "48/24 V çevirici",
+"b": "f24",
+"bAd": "24 V sigortaları",
+"damar": [
+{
+"renk": "siyah",
+"a": "ddr240.24-",
+"aUç": "TB2-3 (-Vo)",
+"b": "f24.ç8",
+"bUç": "8 alt",
+"mm2": 2.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: 24 V sigortaları, 48/24 V çevirici."
+},
+{
+"ad": "Güvenlik 24 V",
+"tür": "24",
+"çap": 2.8,
+"a": "f24",
+"aAd": "24 V sigortaları",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "f24.g1",
+"aUç": "1 üst",
+"b": "x8.1A",
+"bUç": "1A (24 V)",
+"mm2": 1.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V sigortaları."
+},
+{
+"ad": "Güvenlik 0 V",
+"tür": "0",
+"çap": 2.8,
+"a": "f24",
+"aAd": "24 V sigortaları",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "siyah",
+"a": "f24.ç7",
+"aUç": "7 alt",
+"b": "x8.3A",
+"bUç": "3A (0 V)",
+"mm2": 1.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: 24 V sigortaları."
+},
+{
+"ad": "Güvenlik ana modülü beslemesi",
+"tür": "24",
+"çap": 3.6,
+"a": "x8",
+"aAd": "X8 klemensi",
+"b": "cpu",
+"bAd": "Güvenlik ana modülü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "x8.1B",
+"aUç": "1B (24 V)",
+"b": "cpu.A1",
+"bUç": "A1 (24 V)",
+"mm2": 0.5,
+"iki": 1,
+"aralık": [
+"0,25-4",
+"0,2-1,5"
+]
+},
+{
+"renk": "mavi",
+"a": "x8.3B",
+"aUç": "3B (0 V)",
+"b": "cpu.A2",
+"bUç": "A2 (0 V)",
+"mm2": 0.5,
+"iki": 1,
+"aralık": [
+"0,25-4",
+"0,2-1,5"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun."
+},
+{
+"ad": "Emniyet rölesi 24 V",
+"tür": "24",
+"çap": 2.4,
+"a": "f24",
+"aAd": "24 V sigortaları",
+"b": "rly3",
+"bAd": "Emniyet rölesi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "f24.g2",
+"aUç": "2 üst",
+"b": "rly3.13",
+"bUç": "13",
+"mm2": 0.5,
+"iki": 1,
+"aralık": [
+"",
+"0,14-1,5"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V sigortaları."
+},
+{
+"ad": "Bilgisayar beslemesi",
+"tür": "24",
+"çap": 5,
+"a": "f24",
+"aAd": "24 V sigortaları",
+"b": "bilgisayar",
+"bAd": "Bilgisayar",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "f24.g6",
+"aUç": "6 üst",
+"b": "bilgisayar.güç/+",
+"bUç": "XT30(2+2), + ucu",
+"mm2": 1.5,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "f24.g7",
+"aUç": "7 üst",
+"b": "bilgisayar.güç/-",
+"bUç": "XT30(2+2), - ucu",
+"mm2": 1.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V sigortaları."
+},
+{
+"ad": "Ağ anahtarı beslemesi",
+"tür": "24",
+"çap": 4.5,
+"a": "f24",
+"aAd": "24 V sigortaları",
+"b": "tsw100",
+"bAd": "Ağ anahtarı",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f24.g3",
+"aUç": "3 üst",
+"b": "tsw100.güç/kırmızı",
+"bUç": "+ (kırmızı)",
+"mm2": 0.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V sigortaları."
+},
+{
+"ad": "Yönlendirici beslemesi",
+"tür": "24",
+"çap": 4.5,
+"a": "f24",
+"aAd": "24 V sigortaları",
+"b": "rutx10",
+"bAd": "Kablosuz yönlendirici",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f24.g4",
+"aUç": "4 üst",
+"b": "rutx10.güç/kırmızı",
+"bUç": "+ (kırmızı)",
+"mm2": 0.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V sigortaları."
+},
+{
+"ad": "X9 beslemesi",
+"tür": "24",
+"çap": 4.5,
+"a": "f24",
+"aAd": "24 V sigortaları",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "f24.g5",
+"aUç": "5 üst",
+"b": "x9.9A",
+"bUç": "9A (24 V)",
+"mm2": 1.5,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "f24.g8",
+"aUç": "8 üst",
+"b": "x9.7A",
+"bUç": "7A (0 V)",
+"mm2": 1.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 24 V sigortaları."
+},
+{
+"ad": "5 V çevirici girişi",
+"tür": "24",
+"çap": 3.6,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "ddr15",
+"bAd": "5 V çevirici",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "x9.9D",
+"aUç": "9D (24 V)",
+"b": "ddr15.4",
+"bUç": "4 (+Vin)",
+"mm2": 0.75,
+"aralık": [
+"0,25-4",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "x9.6D",
+"aUç": "6D (0 V)",
+"b": "ddr15.3",
+"bUç": "3 (-Vin)",
+"mm2": 0.75,
+"aralık": [
+"0,25-4",
+""
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 5 V çevirici."
+},
+{
+"ad": "5 V, X9'a",
+"tür": "24",
+"çap": 2.4,
+"a": "ddr15",
+"aAd": "5 V çevirici",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "turuncu",
+"a": "ddr15.1",
+"aUç": "1 (+Vo)",
+"b": "x9.3A",
+"bUç": "3A (5 V)",
+"mm2": 0.75,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: 5 V çevirici."
+},
+{
+"ad": "5 V eksisi",
+"tür": "0",
+"çap": 2.4,
+"a": "ddr15",
+"aAd": "5 V çevirici",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "siyah",
+"a": "ddr15.2",
+"aUç": "2 (-Vo)",
+"b": "x9.6C",
+"bUç": "6C (0 V)",
+"mm2": 0.75,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: 5 V çevirici."
+},
+{
+"ad": "Giriş çıkış modülü beslemesi",
+"tür": "24",
+"çap": 3.6,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "e1242",
+"bAd": "Giriş çıkış modülü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "x9.9B",
+"aUç": "9B (24 V)",
+"b": "e1242.V+",
+"bUç": "güç fişi V+",
+"mm2": 0.5,
+"iki": 1,
+"aralık": [
+"0,25-4",
+"0,2-3,31"
+]
+},
+{
+"renk": "mavi",
+"a": "x9.6B",
+"aUç": "6B (0 V)",
+"b": "e1242.V-",
+"bUç": "güç fişi V-",
+"mm2": 0.5,
+"aralık": [
+"0,25-4",
+"0,2-3,31"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun."
+},
+{
+"ad": "Röle modülü beslemesi",
+"tür": "24",
+"çap": 3.6,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "e1214",
+"bAd": "Röle modülü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "x9.9C",
+"aUç": "9C (24 V)",
+"b": "e1214.V+",
+"bUç": "güç fişi V+",
+"mm2": 0.5,
+"aralık": [
+"0,25-4",
+"0,2-3,31"
+]
+},
+{
+"renk": "mavi",
+"a": "x9.7B",
+"aUç": "7B (0 V)",
+"b": "e1214.V-",
+"bUç": "güç fişi V-",
+"mm2": 0.5,
+"iki": 1,
+"aralık": [
+"0,25-4",
+"0,2-3,31"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun."
+},
+{
+"ad": "Röle ortak ucu 24 V",
+"tür": "24",
+"çap": 2.4,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "e1214",
+"bAd": "Röle modülü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "x9.10A",
+"aUç": "10A (24 V)",
+"b": "e1214.20",
+"bUç": "20 (R5_C)",
+"mm2": 0.75,
+"iki": 1,
+"aralık": [
+"0,25-4",
+"0,13-1,31"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun."
+},
+{
+"ad": "Analog eksi",
+"tür": "0",
+"çap": 2.4,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "e1242",
+"bAd": "Giriş çıkış modülü",
+"damar": [
+{
+"renk": "siyah",
+"a": "x9.6A",
+"aUç": "6A (0 V)",
+"b": "e1242.2",
+"bUç": "2 (AI0-)",
+"mm2": 0.5,
+"iki": 1,
+"aralık": [
+"0,25-4",
+"0,13-1,31"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor."
+},
+{
+"ad": "Emniyet rölesi 0 V",
+"tür": "0",
+"çap": 2.4,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "rly3",
+"bAd": "Emniyet rölesi",
+"damar": [
+{
+"renk": "siyah",
+"a": "x9.8B",
+"aUç": "8B (0 V)",
+"b": "rly3.A2",
+"bUç": "A2 (0 V)",
+"mm2": 0.5,
+"aralık": [
+"0,25-4",
+"0,14-1,5"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor."
+},
+{
+"ad": "Yarı iletken röle 0 V",
+"tür": "0",
+"çap": 2.4,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "dra1b",
+"bAd": "Pompa rölesi",
+"damar": [
+{
+"renk": "siyah",
+"a": "x9.7C",
+"aUç": "7C (0 V)",
+"b": "dra1b.4",
+"bUç": "4 (kontrol -)",
+"mm2": 0.5,
+"iki": 1,
+"aralık": [
+"0,25-4",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: Pompa rölesi."
+},
+{
+"ad": "Acil stop ve başlatma",
+"tür": "güvenlik",
+"çap": 7,
+"a": "kapak fişi",
+"aAd": "Üst kapak fişi",
+"b": "xtio2",
+"bAd": "Güvenlik modülü 2",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "kapak fişi.alt1/1",
+"aUç": "uç 1",
+"b": "xtio2.X1",
+"bUç": "X1 (test çıkışı)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "beyaz",
+"a": "kapak fişi.alt1/2",
+"aUç": "uç 2",
+"b": "xtio2.X2",
+"bUç": "X2 (test çıkışı)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "mavi",
+"a": "kapak fişi.alt1/3",
+"aUç": "uç 3",
+"b": "xtio2.I3",
+"bUç": "I3 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "siyah",
+"a": "kapak fişi.alt1/4",
+"aUç": "uç 4",
+"b": "xtio2.I4",
+"bUç": "I4 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "gri",
+"a": "kapak fişi.alt1/5",
+"aUç": "uç 5",
+"b": "xtio2.I5",
+"bUç": "I5 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "pembe",
+"a": "kapak fişi.alt1/6",
+"aUç": "uç 6",
+"b": "xtio2.I6",
+"bUç": "I6 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "mor",
+"a": "kapak fişi.alt1/7",
+"aUç": "uç 7",
+"b": "xtio2.I7",
+"bUç": "I7 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Uyarı ve ışık",
+"tür": "sinyal",
+"çap": 5.5,
+"a": "kapak fişi",
+"aAd": "Üst kapak fişi",
+"b": "e1214",
+"bAd": "Röle modülü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "kapak fişi.alt2/9",
+"aUç": "uç 9",
+"b": "e1214.9",
+"bUç": "9 (R0_NO)",
+"mm2": 0.75,
+"aralık": [
+"",
+"0,13-1,31"
+]
+},
+{
+"renk": "beyaz",
+"a": "kapak fişi.alt2/10",
+"aUç": "uç 10",
+"b": "e1214.11",
+"bUç": "11 (R1_NO)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,13-1,31"
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Uyarı ve ışık eksisi",
+"tür": "0",
+"çap": 2.4,
+"a": "kapak fişi",
+"aAd": "Üst kapak fişi",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "siyah",
+"a": "kapak fişi.alt2/11",
+"aUç": "uç 11",
+"b": "x9.7D",
+"bUç": "7D (0 V)",
+"mm2": 0.75,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor."
+},
+{
+"ad": "Emniyet rölesine",
+"tür": "güvenlik",
+"çap": 5,
+"a": "xtio1",
+"aAd": "Güvenlik modülü 1",
+"b": "rly3",
+"bAd": "Emniyet rölesi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "xtio1.Q1",
+"aUç": "Q1 (çıkış)",
+"b": "rly3.I1",
+"bUç": "I1 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"0,2-1,5",
+"0,14-1,5"
+]
+},
+{
+"renk": "beyaz",
+"a": "xtio1.Q2",
+"aUç": "Q2 (çıkış)",
+"b": "rly3.I2",
+"bUç": "I2 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"0,2-1,5",
+"0,14-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "K1 bobini",
+"tür": "güvenlik",
+"çap": 2.4,
+"a": "rly3",
+"aAd": "Emniyet rölesi",
+"b": "k1",
+"bAd": "K1 kontaktörü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "rly3.14",
+"aUç": "14",
+"b": "k1.bobin/+",
+"bUç": "bobin +",
+"mm2": 1,
+"aralık": [
+"0,14-1,5",
+"0,5-2,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "K1 bobini eksisi",
+"tür": "0",
+"çap": 2.4,
+"a": "x9",
+"aAd": "X9 klemensi",
+"b": "k1",
+"bAd": "K1 kontaktörü",
+"damar": [
+{
+"renk": "mavi",
+"a": "x9.8C",
+"aUç": "8C (0 V)",
+"b": "k1.bobin/-",
+"bUç": "bobin -",
+"mm2": 1,
+"aralık": [
+"0,25-4",
+"0,5-2,5"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor."
+},
+{
+"ad": "K2 bobini",
+"tür": "güvenlik",
+"çap": 4,
+"a": "k1",
+"aAd": "K1 kontaktörü",
+"b": "k2",
+"bAd": "K2 kontaktörü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "k1.bobin2/+",
+"aUç": "bobin +, ikinci fiş",
+"b": "k2.bobin/+",
+"bUç": "bobin +",
+"mm2": 1,
+"aralık": [
+"0,5-2,5",
+"0,5-2,5"
+]
+},
+{
+"renk": "mavi",
+"a": "k1.bobin2/-",
+"aUç": "bobin -, ikinci fiş",
+"b": "k2.bobin/-",
+"bUç": "bobin -",
+"mm2": 1,
+"aralık": [
+"0,5-2,5",
+"0,5-2,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "K1 ve K2 aynı röle ucundan, birlikte çeker."
+},
+{
+"ad": "K1 geri bildirimi",
+"tür": "güvenlik",
+"çap": 4,
+"a": "k1",
+"aAd": "K1 kontaktörü",
+"b": "xtio3",
+"bAd": "Güvenlik modülü 3",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "k1.yardımcı/COM",
+"aUç": "ayna kontağı ortak",
+"b": "xtio3.X1",
+"bUç": "X1 (test çıkışı)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1",
+"0,2-1,5"
+]
+},
+{
+"renk": "beyaz",
+"a": "k1.yardımcı/NC",
+"aUç": "ayna kontağı NC",
+"b": "xtio3.I3",
+"bUç": "I3 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "K2 geri bildirimi",
+"tür": "güvenlik",
+"çap": 4,
+"a": "k2",
+"aAd": "K2 kontaktörü",
+"b": "xtio3",
+"bAd": "Güvenlik modülü 3",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "k2.yardımcı/COM",
+"aUç": "ayna kontağı ortak",
+"b": "xtio3.X2",
+"bUç": "X2 (test çıkışı)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1",
+"0,2-1,5"
+]
+},
+{
+"renk": "beyaz",
+"a": "k2.yardımcı/NC",
+"aUç": "ayna kontağı NC",
+"b": "xtio3.I4",
+"bUç": "I4 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Röle geri bildirimi",
+"tür": "güvenlik",
+"çap": 2.4,
+"a": "rly3",
+"aAd": "Emniyet rölesi",
+"b": "xtio3",
+"bAd": "Güvenlik modülü 3",
+"damar": [
+{
+"renk": "gri",
+"a": "rly3.32",
+"aUç": "32",
+"b": "xtio3.I5",
+"bUç": "I5 (giriş)",
+"mm2": 0.5,
+"aralık": [
+"0,14-1,5",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "K3 bobini",
+"tür": "güvenlik",
+"çap": 4,
+"a": "k3",
+"aAd": "K3 kontaktörü",
+"b": "xtio1",
+"bAd": "Güvenlik modülü 1",
+"damar": [
+{
+"renk": "beyaz",
+"a": "k3.bobin/+",
+"aUç": "beyaz bobin teli (yönsüz)",
+"b": "xtio1.Q3",
+"bUç": "Q3 (çıkış)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1,5",
+"0,2-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "K4 bobini",
+"tür": "sinyal",
+"çap": 4,
+"a": "k4",
+"aAd": "K4 kontaktörü",
+"b": "e1214",
+"bAd": "Röle modülü",
+"damar": [
+{
+"renk": "beyaz",
+"a": "k4.bobin/+",
+"aUç": "beyaz bobin teli (yönsüz)",
+"b": "e1214.13",
+"bUç": "13 (R2_NO)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1,5",
+"0,13-1,31"
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Yürüme sürücüsü kumandası",
+"tür": "güvenlik",
+"çap": 5,
+"a": "x8",
+"aAd": "X8 klemensi",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "beyaz",
+"a": "x8.6A",
+"aUç": "6A (fren BR+)",
+"b": "fd144.x3-6",
+"bUç": "X3-6 (BR+)",
+"mm2": 0.75,
+"aralık": [
+"0,25-4",
+"0,2-1,31"
+]
+},
+{
+"renk": "siyah",
+"a": "x8.7A",
+"aUç": "7A (fren BR-)",
+"b": "fd144.x3-11",
+"bUç": "X3-11 (BR-)",
+"mm2": 0.75,
+"aralık": [
+"0,25-4",
+"0,2-1,31"
+]
+},
+{
+"renk": "kahverengi",
+"a": "x8.2B",
+"aUç": "2B (24 V)",
+"b": "fd144.x3-1",
+"bUç": "X3-1 (24 V)",
+"mm2": 0.75,
+"aralık": [
+"0,25-4",
+"0,2-1,31"
+]
+},
+{
+"renk": "mavi",
+"a": "x8.4B",
+"aUç": "4B (0 V)",
+"b": "fd144.x3-2",
+"bUç": "X3-2 (0 V)",
+"mm2": 0.75,
+"iki": 1,
+"aralık": [
+"0,25-4",
+"0,2-1,31"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Fren, emniyet rölesinden",
+"tür": "güvenlik",
+"çap": 4.5,
+"a": "x8",
+"aAd": "X8 klemensi",
+"b": "rly3",
+"bAd": "Emniyet rölesi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "x8.6B",
+"aUç": "6B (fren BR+)",
+"b": "rly3.23",
+"bUç": "23",
+"mm2": 0.75,
+"aralık": [
+"0,25-4",
+"0,14-1,5"
+]
+},
+{
+"renk": "beyaz",
+"a": "x8.8B",
+"aUç": "8B (fren +)",
+"b": "rly3.24",
+"bUç": "24",
+"mm2": 0.75,
+"aralık": [
+"0,25-4",
+"0,14-1,5"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "Röle bırakınca fren akımı kesilir, yay freni kapatır. Sürücü bozulsa da çalışır."
+},
+{
+"ad": "Sürücü izni",
+"tür": "güvenlik",
+"çap": 2.4,
+"a": "xtio1",
+"aAd": "Güvenlik modülü 1",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "gri",
+"a": "xtio1.Q4",
+"aUç": "Q4 (çıkış)",
+"b": "fd144.x3-8",
+"bUç": "X3-8 (IN1)",
+"mm2": 0.5,
+"aralık": [
+"0,2-1,5",
+"0,2-1,31"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Yön sürücüsü kumandası",
+"tür": "24",
+"çap": 3.6,
+"a": "x8",
+"aAd": "X8 klemensi",
+"b": "fd124",
+"bAd": "Yön sürücüsü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "x8.2C",
+"aUç": "2C (24 V)",
+"b": "fd124.x3-1",
+"bUç": "X3-1 (24 V)",
+"mm2": 0.5,
+"aralık": [
+"0,25-4",
+"0,2-1,31"
+]
+},
+{
+"renk": "mavi",
+"a": "x8.4C",
+"aUç": "4C (0 V)",
+"b": "fd124.x3-2",
+"bUç": "X3-2 (0 V)",
+"mm2": 0.5,
+"aralık": [
+"0,25-4",
+"0,2-1,31"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun."
+},
+{
+"ad": "Şarj algılama",
+"tür": "sinyal",
+"çap": 3.6,
+"a": "robopad",
+"aAd": "Şarj kontakları",
+"b": "e1214",
+"bAd": "Röle modülü",
+"damar": [
+{
+"renk": "siyah",
+"a": "robopad.hal/siyah",
+"aUç": "hall eksi",
+"b": "e1214.8",
+"bUç": "8 (GND)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,13-1,31"
+]
+},
+{
+"renk": "beyaz",
+"a": "robopad.hal/beyaz",
+"aUç": "hall çıkışı (açık kolektör)",
+"b": "e1214.2",
+"bUç": "2 (DI0)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,13-1,31"
+]
+},
+{
+"renk": "kırmızı",
+"a": "robopad.hal/kırmızı",
+"aUç": "hall beslemesi",
+"b": "e1214.10",
+"bUç": "10 (R0_C)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,13-1,31"
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Basınç sensörü",
+"tür": "sinyal",
+"çap": 5,
+"a": "basınç",
+"aAd": "Basınç sensörü",
+"b": "e1242",
+"bAd": "Giriş çıkış modülü",
+"damar": [
+{
+"renk": "mavi",
+"a": "basınç.fiş/3",
+"aUç": "uç 3 (U-)",
+"b": "e1242.1",
+"bUç": "1 (AI0+)",
+"mm2": 0.34,
+"aralık": [
+"",
+"0,13-1,31"
+]
+},
+{
+"renk": "kahverengi",
+"a": "basınç.fiş/1",
+"aUç": "uç 1 (U+)",
+"b": "e1242.V+",
+"bUç": "güç fişi V+",
+"mm2": 0.34,
+"iki": 1,
+"aralık": [
+"",
+"0,2-3,31"
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "Modülün içindeki köprü 1. kanalda akım (4-20 mA) konumuna alınır."
+},
+{
+"ad": "Röle 48 V beslemesi",
+"tür": "48",
+"çap": 2.8,
+"a": "f3",
+"aAd": "48 V sigortaları",
+"b": "dra1a",
+"bAd": "Vana rölesi",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f3.ç3b",
+"aUç": "3. yuva çıkış, ikinci tel",
+"b": "dra1a.1",
+"bUç": "1 (yük +)",
+"mm2": 1.5,
+"iki": 1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: 48 V sigortaları, Vana rölesi."
+},
+{
+"ad": "Vana rölesi komutu",
+"tür": "24",
+"çap": 2.4,
+"a": "e1214",
+"aAd": "Röle modülü",
+"b": "dra1a",
+"bAd": "Vana rölesi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "e1214.15",
+"aUç": "15 (R3_NO)",
+"b": "dra1a.3",
+"bUç": "3 (kontrol +)",
+"mm2": 0.5,
+"aralık": [
+"0,13-1,31",
+""
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: Vana rölesi."
+},
+{
+"ad": "Pompa rölesi komutu",
+"tür": "24",
+"çap": 2.4,
+"a": "e1214",
+"aAd": "Röle modülü",
+"b": "dra1b",
+"bAd": "Pompa rölesi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "e1214.17",
+"aUç": "17 (R4_NO)",
+"b": "dra1b.3",
+"bUç": "3 (kontrol +)",
+"mm2": 0.5,
+"aralık": [
+"0,13-1,31",
+""
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun. Klemensin tel aralığı belgede yok: Pompa rölesi."
+},
+{
+"ad": "İniş vanası",
+"tür": "48",
+"çap": 2.4,
+"a": "pompa",
+"aAd": "Hidrolik ünite",
+"b": "dra1a",
+"bAd": "Vana rölesi",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "pompa.vana",
+"aUç": "iniş vanası 1",
+"b": "dra1a.2",
+"bUç": "2 (yük -)",
+"mm2": 1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: Vana rölesi.",
+"not": "Vana iki ucundaki ters diyotla korunur."
+},
+{
+"ad": "Pompa rölesi",
+"tür": "48",
+"çap": 2.4,
+"a": "pompa",
+"aAd": "Hidrolik ünite",
+"b": "dra1b",
+"bAd": "Pompa rölesi",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "pompa.röle bobini",
+"aUç": "motor rölesi bobini 1",
+"b": "dra1b.2",
+"bUç": "2 (yük -)",
+"mm2": 1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: Pompa rölesi.",
+"soru": 1,
+"not": "Bobin voltajı belgede yok, Bucher'e sorulacak. Bobinin iki ucunda ters diyot var."
+},
+{
+"ad": "Vana eksisi",
+"tür": "0",
+"çap": 2.4,
+"a": "pompa",
+"aAd": "Hidrolik ünite",
+"b": "pompa",
+"bAd": "Hidrolik ünite",
+"damar": [
+{
+"renk": "siyah",
+"a": "pompa.vana2",
+"aUç": "iniş vanası 2",
+"b": "pompa.-2",
+"bUç": "motor -, ikinci pabuç",
+"mm2": 1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor."
+},
+{
+"ad": "Pompa rölesi eksisi",
+"tür": "0",
+"çap": 2.4,
+"a": "pompa",
+"aAd": "Hidrolik ünite",
+"b": "pompa",
+"bAd": "Hidrolik ünite",
+"damar": [
+{
+"renk": "siyah",
+"a": "pompa.röle bobini 2",
+"aUç": "motor rölesi bobini 2",
+"b": "pompa.-3",
+"bUç": "motor -, üçüncü pabuç",
+"mm2": 1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor."
+},
+{
+"ad": "Ön sol tarayıcı, besleme damarı",
+"tür": "24",
+"çap": 2.8,
+"a": "tarayıcı1",
+"aAd": "Ön sol tarayıcı",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "tarayıcı1.güç/kahverengi",
+"aUç": "24 V",
+"b": "x8.1C",
+"bUç": "1C (24 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "tarayıcı1.güç/mavi",
+"aUç": "0 V",
+"b": "x8.3C",
+"bUç": "3C (0 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.",
+"not": "\"Ön sol tarayıcı\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Ön sağ tarayıcı, besleme damarı",
+"tür": "24",
+"çap": 2.8,
+"a": "tarayıcı2",
+"aAd": "Ön sağ tarayıcı",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "tarayıcı2.güç/kahverengi",
+"aUç": "24 V",
+"b": "x8.1D",
+"bUç": "1D (24 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "tarayıcı2.güç/mavi",
+"aUç": "0 V",
+"b": "x8.3D",
+"bUç": "3D (0 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.",
+"not": "\"Ön sağ tarayıcı\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Arka tarayıcı, besleme damarı",
+"tür": "24",
+"çap": 2.8,
+"a": "tarayıcı3",
+"aAd": "Arka tarayıcı",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "tarayıcı3.güç/kahverengi",
+"aUç": "24 V",
+"b": "x8.2A",
+"bUç": "2A (24 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "tarayıcı3.güç/mavi",
+"aUç": "0 V",
+"b": "x8.4A",
+"bUç": "4A (0 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.",
+"not": "\"Arka tarayıcı\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Yön açısı, besleme damarı",
+"tür": "24",
+"çap": 2.4,
+"a": "ahm36",
+"aAd": "Yön açısı kodlayıcısı",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "ahm36.fiş/2",
+"aUç": "uç 2 (besleme 10-30 V)",
+"b": "x8.2D",
+"bUç": "2D (24 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "ahm36.fiş/3",
+"aUç": "uç 3 (GND)",
+"b": "x8.5C",
+"bUç": "5C (0 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.",
+"not": "\"Yön açısı\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Ağ anahtarı beslemesi, siyah damar",
+"tür": "0",
+"çap": 1.7,
+"a": "tsw100",
+"aAd": "Ağ anahtarı",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "siyah",
+"a": "tsw100.güç/siyah",
+"aUç": "- (siyah)",
+"b": "x8.5A",
+"bUç": "5A (0 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.",
+"not": "\"Ağ anahtarı beslemesi\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Yönlendirici beslemesi, siyah damar",
+"tür": "0",
+"çap": 1.7,
+"a": "rutx10",
+"aAd": "Kablosuz yönlendirici",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "siyah",
+"a": "rutx10.güç/siyah",
+"aUç": "- (siyah)",
+"b": "x8.5B",
+"bUç": "5B (0 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.",
+"not": "\"Yönlendirici beslemesi\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "K3 bobini, beyaz damar",
+"tür": "0",
+"çap": 1.7,
+"a": "k3",
+"aAd": "K3 kontaktörü",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "beyaz",
+"a": "k3.bobin/-",
+"aUç": "öbür beyaz bobin teli (yönsüz)",
+"b": "x8.4D",
+"bUç": "4D (0 V)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1,5",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.",
+"not": "\"K3 bobini\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "K4 bobini, beyaz damar",
+"tür": "0",
+"çap": 1.7,
+"a": "k4",
+"aAd": "K4 kontaktörü",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "beyaz",
+"a": "k4.bobin/-",
+"aUç": "öbür beyaz bobin teli (yönsüz)",
+"b": "x9.8A",
+"bUç": "8A (0 V)",
+"mm2": 0.5,
+"aralık": [
+"0,3-1,5",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.",
+"not": "\"K4 bobini\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Kızak ışığı, mavi damar",
+"tür": "0",
+"çap": 1.7,
+"a": "kızak ışığı",
+"aAd": "Kızak ışığı",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "mavi",
+"a": "kızak ışığı.uç/-",
+"aUç": "şerit -",
+"b": "x9.8D",
+"bUç": "8D (0 V)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, doğru eksiye gidiyor.",
+"not": "\"Kızak ışığı\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Kaldırma yüksekliği, beyaz damar",
+"tür": "24",
+"çap": 1.7,
+"a": "çizgi",
+"aAd": "Yükseklik sensörü",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "beyaz",
+"a": "çizgi.uç/beyaz",
+"aUç": "besleme +",
+"b": "x9.4A",
+"bUç": "4A (5 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "24 V ve 5 V",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.",
+"not": "\"Kaldırma yüksekliği\" kablosunun damarı, kılıfın ucunda ayrılır."
+},
+{
+"ad": "Sol çatal ucu sensörü",
+"tür": "can",
+"çap": 4.8,
+"a": "uç sol",
+"aAd": "Sol çatal ucu",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "sarı",
+"a": "uç sol.hat/H",
+"aUç": "klemens CAN H",
+"b": "x9.1C",
+"bUç": "1C (CAN1 H)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "yeşil",
+"a": "uç sol.hat/L",
+"aUç": "klemens CAN L",
+"b": "x9.2C",
+"bUç": "2C (CAN1 L)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "kahverengi",
+"a": "uç sol.hat/5V",
+"aUç": "5 V girişi",
+"b": "x9.3C",
+"bUç": "3C (5 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "uç sol.hat/G",
+"aUç": "GND",
+"b": "x9.5C",
+"bUç": "5C (0 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "CAN veri hattı",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Sağ çatal ucu sensörü",
+"tür": "can",
+"çap": 4.8,
+"a": "uç sağ",
+"aAd": "Sağ çatal ucu",
+"b": "x9",
+"bAd": "X9 klemensi",
+"damar": [
+{
+"renk": "sarı",
+"a": "uç sağ.hat/H",
+"aUç": "klemens CAN H",
+"b": "x9.1D",
+"bUç": "1D (CAN1 H)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "yeşil",
+"a": "uç sağ.hat/L",
+"aUç": "klemens CAN L",
+"b": "x9.2D",
+"bUç": "2D (CAN1 L)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "kahverengi",
+"a": "uç sağ.hat/5V",
+"aUç": "5 V girişi",
+"b": "x9.3D",
+"bUç": "3D (5 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "uç sağ.hat/G",
+"aUç": "GND",
+"b": "x9.5D",
+"bUç": "5D (0 V)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "CAN veri hattı",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Palet kamerası",
+"tür": "ölçü",
+"çap": 5,
+"a": "palet kamerası",
+"aAd": "Palet kamerası",
+"b": "bilgisayar",
+"bAd": "Bilgisayar",
+"damar": [
+{
+"renk": "USB 3.0",
+"a": "palet kamerası.usb/C",
+"aUç": "USB-C",
+"b": "bilgisayar.usb2/A",
+"bUç": "USB 2, tip A 3.0",
+"mm2": 0.1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Kodlayıcı ve kamera",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Kızak ışığı",
+"tür": "sinyal",
+"çap": 3.4,
+"a": "kızak ışığı",
+"aAd": "Kızak ışığı",
+"b": "e1214",
+"bAd": "Röle modülü",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "kızak ışığı.uç/+",
+"aUç": "şerit +",
+"b": "e1214.19",
+"bUç": "19 (R5_NO)",
+"mm2": 0.5,
+"aralık": [
+"",
+"0,13-1,31"
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Kaldırma yüksekliği",
+"tür": "sinyal",
+"çap": 4,
+"a": "çizgi",
+"aAd": "Yükseklik sensörü",
+"b": "e1242",
+"bAd": "Giriş çıkış modülü",
+"damar": [
+{
+"renk": "yeşil",
+"a": "çizgi.uç/yeşil",
+"aUç": "sinyal",
+"b": "e1242.3",
+"bUç": "3 (AI1+)",
+"mm2": 0.25,
+"aralık": [
+"",
+"0,13-1,31"
+]
+},
+{
+"renk": "kahverengi",
+"a": "çizgi.uç/kahverengi",
+"aUç": "GND",
+"b": "e1242.4",
+"bUç": "4 (AI1-)",
+"mm2": 0.25,
+"iki": 1,
+"aralık": [
+"",
+"0,13-1,31"
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "Sensör bir potansiyometre, 5 V ile 0-5 V sinyal verir."
+},
+{
+"ad": "Yürüme motoru",
+"tür": "motor",
+"çap": 10,
+"a": "tahrik",
+"aAd": "Tahrik ünitesi",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "1",
+"a": "tahrik.motor/U",
+"aUç": "yürüme motoru U",
+"b": "fd144.u",
+"bUç": "X5 U",
+"mm2": 6,
+"aralık": [
+"",
+"0,52-8,37"
+]
+},
+{
+"renk": "2",
+"a": "tahrik.motor/V",
+"aUç": "yürüme motoru V",
+"b": "fd144.v",
+"bUç": "X5 V",
+"mm2": 6,
+"aralık": [
+"",
+"0,52-8,37"
+]
+},
+{
+"renk": "3",
+"a": "tahrik.motor/W",
+"aUç": "yürüme motoru W",
+"b": "fd144.w",
+"bUç": "X5 W",
+"mm2": 6,
+"aralık": [
+"",
+"0,52-8,37"
+]
+},
+{
+"renk": "sarı/yeşil",
+"a": "tahrik.motor/PE",
+"aUç": "yürüme motoru gövde",
+"b": "fd144.pe",
+"bUç": "X5 PE",
+"mm2": 6,
+"aralık": [
+"",
+"0,52-8,37"
+]
+}
+],
+"grup": "Motorlar",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: tel kalınlığı klemense uyuyor, faz sırası aynı.",
+"soru": 1,
+"not": "Motorun uç işaretleri belgede yok, Honest'a sorulacak."
+},
+{
+"ad": "Yürüme kodlayıcısı",
+"tür": "ölçü",
+"çap": 7,
+"a": "tahrik",
+"aAd": "Tahrik ünitesi",
+"b": "ebx3",
+"bAd": "Kodlayıcı ayırıcı",
+"damar": [
+{
+"renk": "çift 1a",
+"a": "tahrik.kodlayıcı/A",
+"aUç": "yürüme kodlayıcısı A",
+"b": "ebx3.giriş/C1-10",
+"bUç": "C1-10 (A+)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 1b",
+"a": "tahrik.kodlayıcı/A-",
+"aUç": "yürüme kodlayıcısı A ters",
+"b": "ebx3.giriş/C1-9",
+"bUç": "C1-9 (A-)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 2a",
+"a": "tahrik.kodlayıcı/B",
+"aUç": "yürüme kodlayıcısı B",
+"b": "ebx3.giriş/C1-6",
+"bUç": "C1-6 (C+)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 2b",
+"a": "tahrik.kodlayıcı/B-",
+"aUç": "yürüme kodlayıcısı B ters",
+"b": "ebx3.giriş/C1-5",
+"bUç": "C1-5 (C-)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 3a",
+"a": "tahrik.kodlayıcı/Z",
+"aUç": "yürüme kodlayıcısı Z",
+"b": "ebx3.giriş/C1-8",
+"bUç": "C1-8 (B+)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 3b",
+"a": "tahrik.kodlayıcı/Z-",
+"aUç": "yürüme kodlayıcısı Z ters",
+"b": "ebx3.giriş/C1-7",
+"bUç": "C1-7 (B-)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 4a",
+"a": "tahrik.kodlayıcı/U",
+"aUç": "yürüme kodlayıcısı U",
+"b": "ebx3.giriş/C2-1",
+"bUç": "C2-1 (geçiş)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 4b",
+"a": "tahrik.kodlayıcı/U-",
+"aUç": "yürüme kodlayıcısı U ters",
+"b": "ebx3.giriş/C2-2",
+"bUç": "C2-2 (geçiş)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 5a",
+"a": "tahrik.kodlayıcı/V",
+"aUç": "yürüme kodlayıcısı V",
+"b": "ebx3.giriş/C2-3",
+"bUç": "C2-3 (geçiş)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 5b",
+"a": "tahrik.kodlayıcı/V-",
+"aUç": "yürüme kodlayıcısı V ters",
+"b": "ebx3.giriş/C2-4",
+"bUç": "C2-4 (geçiş)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 6a",
+"a": "tahrik.kodlayıcı/W",
+"aUç": "yürüme kodlayıcısı W",
+"b": "ebx3.giriş/C2-5",
+"bUç": "C2-5 (geçiş)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "çift 6b",
+"a": "tahrik.kodlayıcı/W-",
+"aUç": "yürüme kodlayıcısı W ters",
+"b": "ebx3.giriş/C2-6",
+"bUç": "C2-6 (geçiş)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "5 V",
+"a": "tahrik.kodlayıcı/5V",
+"aUç": "yürüme kodlayıcısı 5 V",
+"b": "ebx3.giriş/C1-3",
+"bUç": "C1-3 (Uout, 5 V'a ayarlı)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+},
+{
+"renk": "0 V",
+"a": "tahrik.kodlayıcı/0V",
+"aUç": "yürüme kodlayıcısı 0 V",
+"b": "ebx3.giriş/C1-4",
+"bUç": "C1-4 (0 V)",
+"mm2": 0.22,
+"aralık": [
+"",
+"0,2-1,5"
+]
+}
+],
+"grup": "Kodlayıcı ve kamera",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"soru": 1,
+"not": "Kodlayıcının türü ve fişi belgede yok. 5 V, çift hatlı (RS-422) varsayıldı, Honest'a sorulacak."
+},
+{
+"ad": "Yön açısı",
+"tür": "can",
+"çap": 6,
+"a": "ahm36",
+"aAd": "Yön açısı kodlayıcısı",
+"b": "fd144",
+"bAd": "Yürüme sürücüsü",
+"damar": [
+{
+"renk": "siyah",
+"a": "ahm36.fiş/4",
+"aUç": "uç 4 (CAN H)",
+"b": "fd144.x1b/1",
+"bUç": "X1B, uç 1 (CAN H)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "pembe",
+"a": "ahm36.fiş/5",
+"aUç": "uç 5 (CAN L)",
+"b": "fd144.x1b/2",
+"bUç": "X1B, uç 2 (CAN L)",
+"mm2": 0.25,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "CAN veri hattı",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"not": "CAN0 hattının sonu, 120 ohm uç direnci bu fişe takılır."
+},
+{
+"ad": "Yön motoru",
+"tür": "motor",
+"çap": 7,
+"a": "tahrik",
+"aAd": "Tahrik ünitesi",
+"b": "fd124",
+"bAd": "Yön sürücüsü",
+"damar": [
+{
+"renk": "1",
+"a": "tahrik.yön güç/U",
+"aUç": "yön motoru U",
+"b": "fd124.u",
+"bUç": "X5 U",
+"mm2": 1.5,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "2",
+"a": "tahrik.yön güç/V",
+"aUç": "yön motoru V",
+"b": "fd124.v",
+"bUç": "X5 V",
+"mm2": 1.5,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "3",
+"a": "tahrik.yön güç/W",
+"aUç": "yön motoru W",
+"b": "fd124.w",
+"bUç": "X5 W",
+"mm2": 1.5,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "sarı/yeşil",
+"a": "tahrik.yön güç/PE",
+"aUç": "yön motoru gövde",
+"b": "fd124.pe",
+"bUç": "X5 PE",
+"mm2": 1.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Motorlar",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: faz sırası aynı. Klemensin tel aralığı belgede yok: Yön sürücüsü.",
+"soru": 1,
+"not": "Motorun uç işaretleri belgede yok, Honest'a sorulacak."
+},
+{
+"ad": "Yön kodlayıcısı",
+"tür": "ölçü",
+"çap": 6,
+"a": "tahrik",
+"aAd": "Tahrik ünitesi",
+"b": "fd124",
+"bAd": "Yön sürücüsü",
+"damar": [
+{
+"renk": "çift 1a",
+"a": "tahrik.yön kodlayıcı/A",
+"aUç": "yön kodlayıcısı A",
+"b": "fd124.x4/8",
+"bUç": "X4-8 (A)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 1b",
+"a": "tahrik.yön kodlayıcı/A-",
+"aUç": "yön kodlayıcısı A ters",
+"b": "fd124.x4/13",
+"bUç": "X4-13 (A ters)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 2a",
+"a": "tahrik.yön kodlayıcı/B",
+"aUç": "yön kodlayıcısı B",
+"b": "fd124.x4/7",
+"bUç": "X4-7 (B)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 2b",
+"a": "tahrik.yön kodlayıcı/B-",
+"aUç": "yön kodlayıcısı B ters",
+"b": "fd124.x4/12",
+"bUç": "X4-12 (B ters)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 3a",
+"a": "tahrik.yön kodlayıcı/Z",
+"aUç": "yön kodlayıcısı Z",
+"b": "fd124.x4/6",
+"bUç": "X4-6 (Z)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 3b",
+"a": "tahrik.yön kodlayıcı/Z-",
+"aUç": "yön kodlayıcısı Z ters",
+"b": "fd124.x4/11",
+"bUç": "X4-11 (Z ters)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 4a",
+"a": "tahrik.yön kodlayıcı/U",
+"aUç": "yön kodlayıcısı U",
+"b": "fd124.x4/4",
+"bUç": "X4-4 (U)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 4b",
+"a": "tahrik.yön kodlayıcı/U-",
+"aUç": "yön kodlayıcısı U ters",
+"b": "fd124.x4/5",
+"bUç": "X4-5 (U ters)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 5a",
+"a": "tahrik.yön kodlayıcı/V",
+"aUç": "yön kodlayıcısı V",
+"b": "fd124.x4/10",
+"bUç": "X4-10 (V)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 5b",
+"a": "tahrik.yön kodlayıcı/V-",
+"aUç": "yön kodlayıcısı V ters",
+"b": "fd124.x4/15",
+"bUç": "X4-15 (V ters)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 6a",
+"a": "tahrik.yön kodlayıcı/W",
+"aUç": "yön kodlayıcısı W",
+"b": "fd124.x4/9",
+"bUç": "X4-9 (W)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "çift 6b",
+"a": "tahrik.yön kodlayıcı/W-",
+"aUç": "yön kodlayıcısı W ters",
+"b": "fd124.x4/14",
+"bUç": "X4-14 (W ters)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "5 V",
+"a": "tahrik.yön kodlayıcı/5V",
+"aUç": "yön kodlayıcısı 5 V",
+"b": "fd124.x4/1",
+"bUç": "X4-1 (5 V)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "0 V",
+"a": "tahrik.yön kodlayıcı/0V",
+"aUç": "yön kodlayıcısı 0 V",
+"b": "fd124.x4/2",
+"bUç": "X4-2 (GND)",
+"mm2": 0.22,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Kodlayıcı ve kamera",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"soru": 1,
+"not": "Kodlayıcının türü ve fişi belgede yok, Honest'a sorulacak."
+},
+{
+"ad": "Tahrik freni",
+"tür": "güvenlik",
+"çap": 5,
+"a": "tahrik",
+"aAd": "Tahrik ünitesi",
+"b": "x8",
+"bAd": "X8 klemensi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "tahrik.fren/+",
+"aUç": "fren bobini +",
+"b": "x8.8D",
+"bUç": "8D (fren +)",
+"mm2": 0.75,
+"aralık": [
+"",
+"0,25-4"
+]
+},
+{
+"renk": "mavi",
+"a": "tahrik.fren/-",
+"aUç": "fren bobini -",
+"b": "x8.7D",
+"bUç": "7D (fren BR-)",
+"mm2": 0.75,
+"aralık": [
+"",
+"0,25-4"
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Hız ölçüm tekeri",
+"tür": "ölçü",
+"çap": 5,
+"a": "dbv50",
+"aAd": "Hız ölçüm tekeri",
+"b": "moc",
+"bAd": "Güvenlik hız modülü",
+"damar": [
+{
+"renk": "beyaz",
+"a": "dbv50.kablo/beyaz",
+"aUç": "A çıkışı",
+"b": "moc.enc/8",
+"bUç": "uç 8 (ENC2 A+)",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "kahverengi",
+"a": "dbv50.kablo/kahverengi",
+"aUç": "A ters çıkışı",
+"b": "moc.enc/15",
+"bUç": "uç 15 (ENC2 A-)",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "pembe",
+"a": "dbv50.kablo/pembe",
+"aUç": "B çıkışı",
+"b": "moc.enc/7",
+"bUç": "uç 7 (ENC2 B+)",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "siyah",
+"a": "dbv50.kablo/siyah",
+"aUç": "B ters çıkışı",
+"b": "moc.enc/14",
+"bUç": "uç 14 (ENC2 B-)",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "mor",
+"a": "dbv50.kablo/mor",
+"aUç": "Z çıkışı",
+"b": "moc.enc/6",
+"bUç": "uç 6 (ENC2 C+)",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "sarı",
+"a": "dbv50.kablo/sarı",
+"aUç": "Z ters çıkışı",
+"b": "moc.enc/13",
+"bUç": "uç 13 (ENC2 C-)",
+"mm2": 0.14,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "kırmızı",
+"a": "dbv50.kablo/kırmızı",
+"aUç": "+Us, 7-30 V",
+"b": "moc.enc/5",
+"bUç": "uç 5 (ENC2 24 V)",
+"mm2": 0.14,
+"iki": 1,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "dbv50.kablo/mavi",
+"aUç": "GND",
+"b": "moc.enc/12",
+"bUç": "uç 12 (0 V)",
+"mm2": 0.14,
+"iki": 1,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Kodlayıcı ve kamera",
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"not": "Hız modülünün fişine kodlayıcı kablosuyla birlikte girer."
+},
+{
+"ad": "Sağ acil stop",
+"tür": "güvenlik",
+"çap": 5,
+"a": "stop sağ",
+"aAd": "Sağ acil stop",
+"b": "kapak fişi",
+"bAd": "Üst kapak fişi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "stop sağ.uç/21",
+"aUç": "kontak 21",
+"b": "kapak fişi.üst1/1",
+"bUç": "uç 1",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+},
+{
+"renk": "beyaz",
+"a": "stop sağ.uç/11",
+"aUç": "kontak 11",
+"b": "kapak fişi.üst1/2",
+"bUç": "uç 2",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "stop sağ.uç/22",
+"aUç": "kontak 22",
+"b": "kapak fişi.üst1/3",
+"bUç": "uç 3",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+},
+{
+"renk": "siyah",
+"a": "stop sağ.uç/12",
+"aUç": "kontak 12",
+"b": "kapak fişi.üst1/4",
+"bUç": "uç 4",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Sol acil stop",
+"tür": "güvenlik",
+"çap": 5,
+"a": "stop sol",
+"aAd": "Sol acil stop",
+"b": "kapak fişi",
+"bAd": "Üst kapak fişi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "stop sol.uç/21",
+"aUç": "kontak 21",
+"b": "kapak fişi.üst5/13",
+"bUç": "uç 1, ikinci tel",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+},
+{
+"renk": "beyaz",
+"a": "stop sol.uç/11",
+"aUç": "kontak 11",
+"b": "kapak fişi.üst5/8",
+"bUç": "uç 2, ikinci tel",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "stop sol.uç/22",
+"aUç": "kontak 22",
+"b": "kapak fişi.üst5/5",
+"bUç": "uç 5",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+},
+{
+"renk": "siyah",
+"a": "stop sol.uç/12",
+"aUç": "kontak 12",
+"b": "kapak fişi.üst5/6",
+"bUç": "uç 6",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Başlatma düğmesi",
+"tür": "güvenlik",
+"çap": 4,
+"a": "reset",
+"aAd": "Başlatma düğmesi",
+"b": "kapak fişi",
+"bAd": "Üst kapak fişi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "reset.uç/13",
+"aUç": "kontak 13",
+"b": "kapak fişi.üst2/14",
+"bUç": "uç 1, üçüncü tel",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+},
+{
+"renk": "beyaz",
+"a": "reset.uç/14",
+"aUç": "kontak 14",
+"b": "kapak fişi.üst2/7",
+"bUç": "uç 7",
+"mm2": 0.5,
+"aralık": [
+"0,22-1,5",
+""
+]
+}
+],
+"grup": "Güvenlik",
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+},
+{
+"ad": "Işık çizgisi",
+"tür": "sinyal",
+"çap": 4,
+"a": "ışık",
+"aAd": "Işık çizgisi",
+"b": "kapak fişi",
+"bAd": "Üst kapak fişi",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "ışık.uç/+",
+"aUç": "şerit +",
+"b": "kapak fişi.üst3/9",
+"bUç": "uç 9",
+"mm2": 0.75,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "siyah",
+"a": "ışık.uç/-",
+"aUç": "şerit -",
+"b": "kapak fişi.üst3/11",
+"bUç": "uç 11",
+"mm2": 0.75,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: çıkış ile giriş aynı türden."
+},
+{
+"ad": "Sesli uyarı",
+"tür": "sinyal",
+"çap": 4,
+"a": "buzzer",
+"aAd": "Sesli uyarı",
+"b": "kapak fişi",
+"bAd": "Üst kapak fişi",
+"damar": [
+{
+"renk": "kahverengi",
+"a": "buzzer.uç/+",
+"aUç": "+",
+"b": "kapak fişi.üst4/10",
+"bUç": "uç 10",
+"mm2": 0.5,
+"aralık": [
+"",
+""
+]
+},
+{
+"renk": "mavi",
+"a": "buzzer.uç/-",
+"aUç": "-",
+"b": "kapak fişi.üst4/12",
+"bUç": "uç 11, ikinci tel",
+"mm2": 0.5,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "Sensör, ışık ve vana",
+"uyum": "Denetlendi: çıkış ile giriş aynı türden."
+}
+],
+"köprüler": [
+{
+"a": "Güvenlik ana modülü, A1 (24 V)",
+"b": "Güvenlik modülü 1, A1 (24 V)",
+"mm2": 0.5
+},
+{
+"a": "Güvenlik modülü 1, A1 (24 V)",
+"b": "Güvenlik modülü 2, A1 (24 V)",
+"mm2": 0.5
+},
+{
+"a": "Güvenlik modülü 2, A1 (24 V)",
+"b": "Güvenlik modülü 3, A1 (24 V)",
+"mm2": 0.5
+},
+{
+"a": "Güvenlik ana modülü, A2 (0 V)",
+"b": "Güvenlik modülü 1, A2 (0 V)",
+"mm2": 0.5
+},
+{
+"a": "Güvenlik modülü 1, A2 (0 V)",
+"b": "Güvenlik modülü 2, A2 (0 V)",
+"mm2": 0.5
+},
+{
+"a": "Güvenlik modülü 2, A2 (0 V)",
+"b": "Güvenlik modülü 3, A2 (0 V)",
+"mm2": 0.5
+},
+{
+"a": "Röle modülü, 10 (R0_C)",
+"b": "Röle modülü, 12 (R1_C)",
+"mm2": 0.5
+},
+{
+"a": "Röle modülü, 12 (R1_C)",
+"b": "Röle modülü, 14 (R2_C)",
+"mm2": 0.5
+},
+{
+"a": "Röle modülü, 14 (R2_C)",
+"b": "Röle modülü, 16 (R3_C)",
+"mm2": 0.5
+},
+{
+"a": "Röle modülü, 16 (R3_C)",
+"b": "Röle modülü, 18 (R4_C)",
+"mm2": 0.5
+},
+{
+"a": "Röle modülü, 18 (R4_C)",
+"b": "Röle modülü, 20 (R5_C)",
+"mm2": 0.5
+},
+{
+"a": "Röle modülü, güç fişi V-",
+"b": "Röle modülü, 8 (GND)",
+"mm2": 0.5
+},
+{
+"a": "Giriş çıkış modülü, 2 (AI0-)",
+"b": "Giriş çıkış modülü, 4 (AI1-)",
+"mm2": 0.5
+},
+{
+"a": "Emniyet rölesi, 13",
+"b": "Emniyet rölesi, 31",
+"mm2": 0.5
+},
+{
+"a": "Yürüme sürücüsü, X3-2 (0 V)",
+"b": "Yürüme sürücüsü, X3-7 (COMI)",
+"mm2": 0.5
+},
+{
+"a": "Vana rölesi, 1 (yük +)",
+"b": "Pompa rölesi, 1 (yük +)",
+"mm2": 1.5
+},
+{
+"a": "Vana rölesi, 4 (kontrol -)",
+"b": "Pompa rölesi, 4 (kontrol -)",
+"mm2": 0.5
+}
+],
+"parçalar": [
+{
+"a": "K1 kontaktörü, ayna kontağı NC",
+"b": "K1 kontaktörü, bobin -",
+"ad": "direnç 6,8 kΩ, 0,5 W",
+"neden": "Ayna kontağı en az 5 mA ister, güvenlik girişi yaklaşık 3 mA çeker. Dirençle birlikte yaklaşık 6,5 mA geçer."
+},
+{
+"a": "K2 kontaktörü, ayna kontağı NC",
+"b": "K2 kontaktörü, bobin -",
+"ad": "direnç 6,8 kΩ, 0,5 W",
+"neden": "K1'deki ile aynı."
+},
+{
+"a": "X8 klemensi, 8C (fren +)",
+"b": "X8 klemensi, 7C (fren BR-)",
+"ad": "varistör, 24 V",
+"neden": "Röle frenin akımını kesince çıkan gerilimi yutar. Frenin kapanma süresi ölçülecek."
+},
+{
+"a": "K3 kontaktörü, beyaz bobin teli (yönsüz)",
+"b": "K3 kontaktörü, öbür beyaz bobin teli (yönsüz)",
+"ad": "varistör, 24 V",
+"neden": "Kontaktörün belgesi diyot yerine varistör öneriyor."
+},
+{
+"a": "K4 kontaktörü, beyaz bobin teli (yönsüz)",
+"b": "K4 kontaktörü, öbür beyaz bobin teli (yönsüz)",
+"ad": "varistör, 24 V",
+"neden": "K3'teki ile aynı."
+},
+{
+"a": "Hidrolik ünite, iniş vanası 2",
+"b": "Hidrolik ünite, iniş vanası 1",
+"ad": "diyot, 100 V",
+"neden": "Vana kapanırken çıkan gerilimi yutar. Çizgili ucu artıya gelir."
+},
+{
+"a": "Hidrolik ünite, motor rölesi bobini 2",
+"b": "Hidrolik ünite, motor rölesi bobini 1",
+"ad": "diyot, 100 V",
+"neden": "Vanadaki ile aynı."
+},
+{
+"a": "Yön açısı kodlayıcısı, uç 4 (CAN H)",
+"b": "Yön açısı kodlayıcısı, uç 5 (CAN L)",
+"ad": "direnç 120 Ω",
+"neden": "CAN0 hattının sonu."
+},
+{
+"a": "Sağ çatal ucu, klemens CAN H",
+"b": "Sağ çatal ucu, klemens CAN L",
+"ad": "direnç 120 Ω",
+"neden": "CAN1 hattının sonu, sağ çatal ucundaki kartın üstünde."
+}
+]
+}
