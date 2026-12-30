@@ -287,8 +287,6 @@ def rear():
         for i in range(6):
             u.port(str(i + 1), (-35 + 14 * i, 0, 22), (0, 0, 1), "pabuç")
         u.done()
-    # the main fuse sits right over the plus bar: a copper strip joins them instead of a cable
-    put("sigorta lamasası", "copper", "Base", join(bx((1293, 1309), (-276, -273), (74, 92)), bx((1302, 1317), (-291, -273), (78, 81))).cut(cyl(3.6, (1309, -284, 80), 9, "Z")), u="bara+", e=1)
     # battery switch: its knob is reached from outside
     kx, ky = 1438, -289
     steel("şalter braketi", join(bx((1412, 1465), (-320, -260), (276, 279), "|Z", 5), bx((1438, 1465), (-262, -186), (276, 279)), bx((1438, 1441), (-256, -186), (184, 279)), slab(-190, -186, [(1441, 230), (1441, 277), (1464, 277)])).cut(cyl(13, (kx, ky, 278), 10, "Z")))
@@ -398,7 +396,7 @@ def cover():
     from model import skin, UP as TILT
     for q, uid in ((1, "stop sol"), (-1, "stop sağ")):
         sq = bx((1387, 1453), span(q, 300, 450), (211, 277), "|Y", 12)
-        put("acil stop plakası", "yellow", "Skin", skin(sq, 2, **TILT).cut(cyl(11.2, (1420, q * 395, 244), 30)), 0.05, u=uid, e=1)
+        put("acil stop plakası", "yellow", "Skin", skin(sq, 2, 2, **TILT).cut(cyl(11.2, (1420, q * 395, 244), 30)), 0.05, u=uid, e=1)
         u = Unit(uid, "acil stop düğmesi", 0.13, (1420, q * 393.7, 244), (-q, 0, 0), (0, q, 0), "Skin")
         u.add("halka", "chrome", cyl(14.5, (0, 0, 5), 3, "Z")).add("düğme", "stop", cyl(12, (0, 0, 12), 5, "Z").union(cyl(20, (0, 0, 20), 5, "Z").edges("%CIRCLE").fillet(3)))
         u.add("boyun", "steel", cyl(11, (0, 0, -6), 8, "Z")).add("somun", "steel", tube(14.5, 11, (0, 0, -9), 3, "Z"))
@@ -409,6 +407,16 @@ def cover():
         u = Unit(uid, name, 0.05, (x0, y, 247), LEFT, REAR, "Skin")
         u.add("baş", "stop" if red else "blue", cyl(15 if red else 9.5, (0, 0, 5), 3.5, "Z").edges(">Z").fillet(1.5)).add("halka", "black" if red else "chrome", tube(15.5, 9.6, (0, 0, 2.6), 1.6, "Z") if not red else cyl(15.5, (0, 0, 1), 1, "Z"))
         u.add("gövde", "black", cyl(10.8, (0, 0, -21), 20.5, "Z")).port("uç", (0, 0, -41.5), (0, 0, -1), "klemens").done()
+    # the shafts of the buttons go through the cover and the rear panel
+    holes = add(*[cyl(11.2, (1420, q * 395, 244), 30) for q in (1, -1)], *[cyl(11.2, (s.X1, y, 247), 40, "X") for y in (90, -90)],
+                *[cyl(15.2, (1420, q * 384.7, 244), 3.2) for q in (1, -1)], *[cyl(15.7, (x0 + 1.2, y, 247), 1.2, "X") for y in (90, -90)])  # flat seats for the nuts and the rings
+    from cizim import parts
+    for p in parts:
+        if p["n"] in ("üst kapak", "arka panel"):
+            before = p["s"].Volume()
+            x = cq.Workplane(obj=p["s"]).cut(holes)
+            p["s"] = x.val() if x.size() == 1 else cq.Compound.makeCompound(x.vals())
+            p["kg"] *= p["s"].Volume() / before
 
 
 def lift():
@@ -467,7 +475,7 @@ def drive():
     u.add("dişli", "steel", cyl(10.6, (0, 0, 255), 7, "Z").cut(add(*[cyl(1.4, (11.2 * math.cos(b), 11.2 * math.sin(b), 255), 9, "Z") for b in (2 * math.pi * i / 12 for i in range(12))]))).add("mili", "steel", cyl(4, (0, 0, 239), 9.2, "Z"))
     u.add("braketi", "gunmetal", bx((-34, 18), (-15, 15), (230, 232)).cut(cyl(9, (0, 0, 231), 4, "Z")))
     u.port("fiş", (-28, 0, 202), (-1, 0, 0), "m12").done()
-    u = Unit("dbv50", "hız ölçüm tekeri", 0.3, (x + 137.2, 0, R), group="Steer")
+    u = Unit("dbv50", "hız ölçüm tekeri", 0.3, (x + 136.7, 0, R), group="Steer")  # the spring presses it 0.1 mm into the tyre
     u.add("teker", "graphite", tube(31.8, 26, (0, 0, 0), 3.1, "Y")).add("göbek", "alloy", cyl(26, (0, 0, 0), 2.5, "Y"))
     u.add("gövde", "chrome", cyl(25, (0, 14, 0), 9, "Y").union(cyl(18.5, (0, 32, 0), 9, "Y")))
     u.add("yaylı kol", "alloy", slab(-10, -5, [(-12, 0), (12, 0), (11, 63), (-11, 63)]).union(cyl(15, (0, -7.5, 63), 2.5)).union(cyl(4, (0, -3.5, 0), 2)))

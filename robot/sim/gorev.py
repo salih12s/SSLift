@@ -261,6 +261,7 @@ def run(seed, record=False, limit=120.0, hard=False, odd=None):
     mine = {g for g in range(m.ngeom) if m.body_rootid[m.geom_bodyid[g]] == m.body("robot").id}
     kin = {g for g in range(m.ngeom) if m.geom(g).name.startswith("palet_")}
     near = {g for g in range(m.ngeom) if m.geom(g).name.startswith("komsu")}
+    MINE, KIN, NEAR = (np.isin(np.arange(m.ngeom), list(q)) for q in (mine, kin, near))
     first = P.pose("palet")[0]
     touch, hit, worst_tilt, slip, clear, film = 0.0, 0.0, 0.0, 0.0, None, []
     held, f = None, np.zeros(6)
@@ -268,13 +269,15 @@ def run(seed, record=False, limit=120.0, hard=False, odd=None):
         st = sw.tick(0.02)
         for _ in range(10):
             P.step()
-        for k in range(P.d.ncon):
-            g = set(int(q) for q in P.d.contact[k].geom)
-            if g & mine and (g & kin or g & near):
+            if not P.d.ncon:
+                continue
+            a, b = P.d.contact.geom.T  # every step of the physics, a short knock counts as well
+            for k in np.nonzero(MINE[a] & (KIN | NEAR)[b] | MINE[b] & (KIN | NEAR)[a] | NEAR[a] & KIN[b] | NEAR[b] & KIN[a])[0]:
+                g = {int(a[k]), int(b[k])}
                 mujoco.mj_contactForce(m, P.d, k, f)
                 if g & near:
                     hit = max(hit, f[0])
-                elif (st in ("gir", "yanaş") and g & fork) or odd:
+                elif st in ("gir", "yanaş", "geri", "bul") or odd:  # any part of the robot
                     touch = max(touch, f[0])
         rp, pp = P.pose()[0], P.pose("palet")[0]
         if st == "kaldır" and clear is None:
@@ -291,7 +294,7 @@ def run(seed, record=False, limit=120.0, hard=False, odd=None):
             film.append([round(v, 4) for v in (*rp, sw.rise, float(P.d.qpos[P.qa["yon"]]), *pp, z)] + [st])
     pp = P.pose("palet")[0]
     err = into(drop["yer"], pp)
-    ok = sw.state == "bitti" and hit < 5 and abs(err[1]) < 0.05 and abs(err[0]) < 0.05 and slip < 20
+    ok = sw.state == "bitti" and hit < 1 and touch < 5 and worst_tilt < 3 and abs(err[2]) < math.radians(3) and abs(err[1]) < 0.05 and abs(err[0]) < 0.05 and slip < 20
     res = {"seed": seed, "başarılı": bool(ok), "son": sw.state, "süre s": round(sw.t, 1), "deneme": sw.tries + 1, "bırakma düzeltme": sw.again, "palete değme N": round(touch), "komşuya değme N": round(hit),
            "girince yan pay mm": None if clear is None else round(clear[0], 1), "paleti itme mm": None if clear is None else round(clear[1], 1),
            "bırakma hatası mm": [round(err[0] * 1000), round(err[1] * 1000)], "bırakma açı hatası": round(math.degrees(err[2]), 2), "paletin çatalda kayması mm": round(slip, 1), "en çok eğim": round(worst_tilt, 2),

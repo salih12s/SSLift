@@ -76,7 +76,7 @@ def robot(pose):
     # middle of the body without drive and castors, so that the whole stays right
     bx = (body["m"] * SPREAD * body["x"] - drive * D["x"] - 2 * castor * C["x"]) / mb
     by = body["m"] * SPREAD * body["y"] / mb
-    mu = up["m"] * SPREAD - 2 * 2.6
+    mu = (M["robot"]["m"] - body["m"]) * SPREAD - 2 * 4.4  # everything that moves up, with the wheels, without the levers that are added below
     a0, xf = s.lever(0)
     ex, ez = s.LEVER * math.cos(a0) * MM, -s.LEVER * math.sin(a0) * MM
     q = math.radians(pose[2])
@@ -93,7 +93,7 @@ def robot(pose):
         levers += f'''<body name="kol_{n}" pos="{s.PIV_X * MM} {c * MM:.4f} {s.PIV_Z * MM}"><joint name="kol_{n}" axis="0 1 0" armature="0.05"/><inertial pos="{ex / 2:.4f} 0 0" mass="1.6" diaginertia="0.002 0.004 0.004"/>
           <body name="cift_{n}" pos="{ex:.5f} 0 {ez:.5f}"><joint name="cift_{n}" axis="0 1 0" damping="1" armature="0.01"/><inertial pos="0 0 0" mass="1" diaginertia="0.001 0.002 0.002"/>{ww}</body></body>'''
     castors = "".join(f'''<body name="yan_{n}" pos="{C["x"] * MM} {t * C["y"] * MM} 0"><joint name="yan_{n}" axis="0 0 1" damping="0.4" frictionloss="0.6" armature="0.01"/><inertial pos="0.01 0 0.1" mass="{castor - 1.6}" diaginertia="0.01 0.01 0.01"/>
-        <body pos="{C["off"] * MM} 0 {C["r"] * MM}"><joint name="yant_{n}" axis="0 1 0" armature="0.002"/><inertial pos="0 0 0" mass="1.6" diaginertia="0.003 0.004 0.003"/><geom name="yan_{n}" type="cylinder" size="{C["r"] * MM} 0.022" euler="90 0 0" class="wheel"/></body></body>''' for n, t in (("sol", 1), ("sag", -1)))
+        <body pos="{C["off"] * MM} 0 {C["r"] * MM}"><joint name="yant_{n}" axis="0 1 0" armature="0.002"/><inertial pos="0 0 0" mass="1.6" diaginertia="0.003 0.004 0.003"/><geom name="yan_{n}" type="cylinder" size="{C["r"] * MM} {C["w"] / 2 * MM}" euler="90 0 0" class="wheel"/></body></body>''' for n, t in (("sol", 1), ("sag", -1)))
     return f'''<body name="robot" pos="{pose[0]:.5f} {pose[1]:.5f} 0" quat="{math.cos(q / 2):.7f} 0 0 {math.sin(q / 2):.7f}"><freejoint name="robot"/>{inertia(mb, (bx * MM, by * MM, body["z"] * MM), (0.75, 0.76, 0.25))}
       {box("govde_alt", (s.X0, s.X1), (-400, 400), (FOOT_Z, 126), 'class="shell"')}{box("govde_ust", (s.X0, s.X1), (-400, 400), (180, s.TOP), 'class="shell"')}
       {box("ray_sol", (650, 705), (215, 255), (40, 316), 'class="shell"')}{box("ray_sag", (650, 705), (-255, -215), (40, 316), 'class="shell"')}
@@ -118,17 +118,17 @@ def world(pose, pallets, people=(), mu=0.7, slope=(0, 0), lips=(), extra=""):
     xml = f'''<mujoco><compiler angle="degree" autolimits="true"/><option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="8" gravity="{-slope[0] / 100 * g:.4f} {-slope[1] / 100 * g:.4f} {-g}" iterations="60"/>
     <default><geom solref="0.006 1" solimp="0.95 0.99 0.001"/>
       <default class="floor"><geom contype="1" conaffinity="0" friction="{mu} 0.005 0.0001" group="0"/></default>
-      <default class="wheel"><geom contype="0" conaffinity="1" friction="{mu} 0.005 0.0001" group="1"/></default>
+      <default class="wheel"><geom contype="0" conaffinity="9" friction="{mu} 0.005 0.0001" group="1"/></default>
       <default class="lip"><geom contype="1" conaffinity="0" friction="{mu} 0.005 0.0001" group="0"/></default>
       <default class="fork"><geom contype="2" conaffinity="0" friction="0.6 0.005 0.0001" group="2"/></default>
       <default class="shell"><geom contype="2" conaffinity="0" friction="0.4 0.005 0.0001" group="1"/></default>
       <default class="wood"><geom contype="4" conaffinity="7" friction="0.5 0.005 0.0001" group="3"/></default>
       <default class="cargo"><geom contype="4" conaffinity="6" friction="0.4 0.005 0.0001" group="3"/></default>
-      <default class="man"><geom contype="0" conaffinity="2" friction="0.5 0.005 0.0001" group="4"/></default></default>
+      <default class="man"><geom contype="8" conaffinity="6" friction="0.5 0.005 0.0001" group="4"/></default></default>
     <asset>{"".join(f'<mesh name="burun_{n}" vertex="{v}"/>' for n, v in MESH.items())}</asset>
     <worldbody><geom name="zemin" type="plane" size="30 30 1" class="floor"/>{lip}{r}{"".join(pallets)}{man}{extra}</worldbody>
     <equality>{"".join(f'<joint joint1="kol_{n}" joint2="kalkis" polycoef="{" ".join(f"{c:.8g}" for c in p)}" solref="0.004 1" solimp="0.98 0.999 0.001"/>' for n in ("sol", "sag"))}</equality>
-    <actuator><general name="kalkis" joint="kalkis" gainprm="4e6" biastype="affine" biasprm="0 -4e6 -6e4" forcerange="0 40000"/>
+    <actuator><general name="kalkis" joint="kalkis" gainprm="4e6" biastype="affine" biasprm="0 -4e6 -6e4" forcerange="0 {s.PUMP["bar"] * 0.1 * math.pi / 4 * s.RAM["d"] ** 2:.0f}"/>
       <motor name="baski" joint="yay"/>
       <general name="yon" joint="yon" gainprm="6000" biastype="affine" biasprm="0 -6000 -500" forcerange="-180 180"/>
       <velocity name="cekis" joint="cekis" kv="400"/></actuator></mujoco>'''

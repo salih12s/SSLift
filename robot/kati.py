@@ -118,7 +118,14 @@ class Part:
 
     def solve(self, loads, fixed):
         job, out = WORK / f"{self.name}.job.npz", WORK / f"{self.name}.out.npz"
-        np.savez(job, xyz=self.x, tet=self.tet, loads=np.array(loads), gravity=np.zeros((len(loads), 3)), fixed=np.array(sorted(fixed)), young=210000.0, nu=0.3, rho=7.85e-9)
+        task = dict(xyz=self.x, tet=self.tet, loads=np.array(loads), gravity=np.zeros((len(loads), 3)), fixed=np.array(sorted(fixed)), young=210000.0, nu=0.3, rho=7.85e-9)
+        if job.exists() and out.exists() and out.stat().st_mtime > job.stat().st_mtime:  # the same task was solved before
+            with np.load(job) as old:
+                if all(k in old and old[k].shape == np.shape(v) and np.allclose(old[k], v, rtol=1e-7, atol=1e-6) for k, v in task.items()):
+                    print("aynı iş, eski çözüm okunuyor")
+                    q = np.load(out)
+                    return q["DISP"], q["STRESS"], q["FORC"]
+        np.savez(job, **task)
         env = os.environ | {"OMP_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"}
         subprocess.run([SOLVER, "-B", str(HERE / "cozucu.py"), str(job), str(out)], check=True, env=env)
         q = np.load(out)
@@ -153,12 +160,21 @@ def peaks(p, m, n=8, apart=25):
 
 
 def toe(p, m, spot, thick):
-    """Stress at a weld toe without the notch of the weld itself: straight line through 0.4 and 1.0 plate thicknesses, highest value of every direction (IIW way)."""
+    """Stress at a weld toe without the notch of the weld itself: straight line through 0.4 and 1.0 plate thicknesses (IIW way).
+    Both points lie in the same direction from the toe, the highest direction counts. The line uses the true distances of the nodes and cannot pass the highest value of the model at the toe itself, which already holds the notch. Where no second point lies in that direction, the stress at the near point is taken as it is."""
     face = np.zeros(len(p.x), bool)
     face[p.tri] = True
+    here = np.nonzero(face & (np.linalg.norm(p.x - spot, axis=1) < 3))[0]
+    top = here[m[here].argmax()]
+    spot = p.x[top]  # the place came rounded to millimetres
     d = np.linalg.norm(p.x - spot, axis=1)
-    ring = lambda r: m[face & (np.abs(d - r) < 1.5)].max()
-    return 1.67 * ring(0.4 * thick) - 0.67 * ring(thick)
+    near, far = np.nonzero(face & (np.abs(d - 0.4 * thick) < 1.5))[0], np.nonzero(face & (np.abs(d - thick) < 2.0))[0]
+    want = spot + (p.x[near] - spot) * (thick / d[near])[:, None]
+    gap = np.linalg.norm(want[:, None] - p.x[far][None], axis=2)
+    k = gap.argmin(axis=1)
+    pair = gap[np.arange(len(near)), k] < 2.5
+    line = np.where(pair, m[near] + (m[near] - m[far[k]]) * d[near] / (d[far[k]] - d[near]), m[near])
+    return min(line.max(), m[top])
 
 
 def catal():
@@ -192,6 +208,11 @@ def catal():
     for z, q in ((180, 1), (70, -1)):  # the load lies to +y: the frame leans on the upper left and the lower right pad
         fix += [(i, 1) for i in pads[z, q][1]]
     disp, stress, force = p.solve(cases, set(fix))
+    # the other spreads of the load at the low height follow from the solved ones, the model is linear: only the share of the load on the fork changes
+    for k in (1, 2):
+        more = [v[3] + 1.1 / 1.25 * (v[k] - v[0]) for v in (cases, disp, stress, force)]
+        cases.append(more[0]), names.append({"kalkış mm": 15, "paylaşım": MIX[k]})
+        disp, stress, force = (np.concatenate([a, b[None]]) for a, b in zip((disp, stress, force), more[1:]))
     out = {"düğüm": len(x), "eleman": len(p.tet), "durumlar": []}
     m = mises(stress)
     zones = {"çatal gövdesi": (x[:, 0] < 440), "çatal arkası": (x[:, 0] >= 440) & (x[:, 0] < 612), "çatal kökü ve kızak": x[:, 0] >= 612}
@@ -209,9 +230,10 @@ def catal():
             pin = (np.hypot(x[:, 0] - 677, x[:, 2] - z) < 13) & (np.abs(x[:, 1]) > 211)
             row["makara mili kökü MPa"] = max(row.get("makara mili kökü MPa", 0), round(float(m[k][pin].max())))
             hole |= pin
-        welds = peaks(p, np.where(hole, 0, m[k]), 14)
-        kind = lambda a: "kesim kenarı" if a[2] <= 31 or (a[0] > 600 and abs(a[1]) < 70) or (a[0] < 623 and -90 < a[1] < -58 and 90 < a[2] < 124) or (590 < a[0] < 625 and a[2] < 56) else "kaynak"  # edges cut from one plate, no weld there: the third is the notch for the camera plug, the rib behind it starts at z 130
-        row["kaynak"] = sorted(({"yer": w["yer"], "tür": kind(w["yer"]), "tepe MPa": w["MPa"], "dikiş MPa": round(float(toe(p, np.where(hole, 0, m[k]), np.array(w["yer"], float), 8 if w["yer"][0] < 600 else 12)))} for w in welds), key=lambda w: -w["dikiş MPa"])
+        welds = peaks(p, np.where(hole, 0, m[k]), 24)
+        slot = lambda a: a[2] >= 80 and any(-35 <= a[0] - v <= 36 for v in (s.PIV_X, s.REAR_X)) and 41 <= abs(abs(a[1]) - s.MID) <= 74  # the 1 mm skin that stays over the milled pockets of the lever eyes, no weld there
+        kind = lambda a: "cep sacı" if slot(a) else "kesim kenarı" if a[2] <= 31 or (a[0] > 600 and abs(a[1]) < 70) or (a[0] < 623 and -90 < a[1] < -58 and 90 < a[2] < 124) or (590 < a[0] < 625 and a[2] < 56) else "kaynak"  # edges cut from one plate, no weld there: the third is the notch for the camera plug, the rib behind it starts at z 130
+        row["kaynak"] = sorted(({"yer": w["yer"], "tür": kind(w["yer"]), "tepe MPa": w["MPa"], "dikiş MPa": w["MPa"] if kind(w["yer"]) != "kaynak" else round(float(toe(p, np.where(hole, 0, m[k]), np.array(w["yer"], float), 8 if w["yer"][0] < 600 else 12)))} for w in welds), key=lambda w: -w["dikiş MPa"])
         out["durumlar"].append(row)
     return out
 

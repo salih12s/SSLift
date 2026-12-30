@@ -10,16 +10,19 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dunya as w
 
-CAM = np.array([0.606, 0.0, 0.2105])
-NU, NV = 848, 48  # columns as in the real picture, fewer rows
+CAM = np.array([0.604, 0.0, 0.110])  # front glass of the pallet camera, as drawn in cihaz.py
 HALF_U, HALF_V = math.radians(43), math.radians(30)
+ROW = math.tan(math.radians(32.5)) / 240  # step of the tangent between two rows of the real picture, 480 rows over 65 degrees
+# The camera stands low, so a far pallet fills only the rows near the horizon: there every real row is cast, further down only some of them
+ROWS = -np.concatenate([np.linspace(math.tan(HALF_V), 0.085, 14), np.arange(0.08, 0.0005, -ROW)])
+NU, NV = 848, len(ROWS)  # columns as in the real picture
 WOOD = ((-0.400, -0.300), (-0.0725, 0.0725), (0.300, 0.400))  # blocks of the 800 mm side
 
 
 class Camera:
     def __init__(self, m, rng, bad=1.0):
         self.m, self.rng, self.bad = m, rng, bad
-        u, v = np.meshgrid(np.tan(np.linspace(-HALF_U, HALF_U, NU)), np.tan(np.linspace(-HALF_V, -0.02, NV)))
+        u, v = np.meshgrid(np.linspace(-math.tan(HALF_U), math.tan(HALF_U), NU), ROWS)
         self.dir = np.stack([-np.ones(u.size), u.ravel(), v.ravel()], 1)
         self.unit = self.dir / np.linalg.norm(self.dir, axis=1)[:, None]
         # what is left after calibrating the mount (A): 2 mm and 0.15 degree

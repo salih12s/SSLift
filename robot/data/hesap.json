@@ -18,7 +18,7 @@
  },
  "paylar": {
   "yan tekerler yere basıyor, boş": {
-   "pay": 3.26,
+   "pay": 3.27,
    "istenen": 1,
    "not": "en az 300 N"
   },
@@ -28,7 +28,7 @@
    "not": "en az 300 N"
   },
   "yan tekerler yere basıyor, yüklü, palet 60 mm önde": {
-   "pay": 8.74,
+   "pay": 8.75,
    "istenen": 1,
    "not": "en az 300 N"
   },
@@ -223,9 +223,9 @@
    "not": "62 MPa"
   },
   "makara mili": {
-   "pay": 12.08,
+   "pay": 4.19,
    "istenen": 1.5,
-   "not": "makarada 3.0 kN"
+   "not": "makarada 8.7 kN"
   },
   "ray kolu yatağı kaynağı": {
    "pay": 1.9,
@@ -258,7 +258,7 @@
    "not": ""
   },
   "şasi yan sacı, ön kenarı": {
-   "pay": 33.27,
+   "pay": 33.26,
    "istenen": 1.5,
    "not": "11 MPa"
   },
@@ -318,9 +318,9 @@
    "not": "475 MPa, delik kenarında"
   },
   "katı model: çatal ve kızak": {
-   "pay": 1.28,
+   "pay": 1.26,
    "istenen": 1.1,
-   "not": "277 MPa, yalnız köşede"
+   "not": "282 MPa, yalnız köşede"
   },
   "katı model: kol yorulma": {
    "pay": 1.4,
@@ -333,7 +333,7 @@
    "not": "S700, işlenmiş"
   },
   "katı model: çatal deliği yorulma": {
-   "pay": 1.69,
+   "pay": 1.66,
    "istenen": 1.1,
    "not": "S355, işlenmiş"
   },
@@ -343,14 +343,19 @@
    "not": "314 MPa, S700, işlenmiş"
   },
   "katı model: kesim kenarı yorulma": {
-   "pay": 1.5,
+   "pay": 1.41,
    "istenen": 1.1,
-   "not": "155 MPa, yer [621, -86, 121], sınıf 125"
+   "not": "165 MPa, yer [612, 204, 51], sınıf 125"
+  },
+  "katı model: cep sacı yorulma": {
+   "pay": 2.53,
+   "istenen": 1.1,
+   "not": "168 MPa, yer [-481, 114, 81], S355, işlenmiş 1 mm sac, yük doğrudan üstüne basarsa"
   },
   "katı model: kaynak yorulma": {
-   "pay": 1.11,
+   "pay": 1.14,
    "istenen": 1.1,
-   "not": "150 MPa, yer [-470, 257, 82], sınıf 90"
+   "not": "146 MPa, yer [647, 110, 109], sınıf 90"
   },
   "motor ısınması (etkin kuvvet)": {
    "pay": 4.06,
@@ -413,7 +418,7 @@
   "zemin 4 mm eğriyken teker yükü değişimi kg": 105,
   "orta sehim mm (kaba)": 1.0
  },
- "kızak makarası kN": 3.0,
+ "kızak makarası kN": 8.7,
  "kızak yan pabucu kN": 8.4,
  "kaldırma": {
   "basınç bar": 84,
@@ -424,13 +429,13 @@
  "katı model": {
   "kaldırma kolu MPa": 470,
   "çekme çubuğu MPa": 475,
-  "çatal delik kenarı MPa": 277,
+  "çatal delik kenarı MPa": 282,
   "çatal ve kızak, en yüksek köşe MPa": 210,
-  "kaynak dikişi (darbesiz) MPa": 150,
+  "kaynak dikişi (darbesiz) MPa": 146,
   "kaynak yeri": [
-   -470,
-   257,
-   82
+   647,
+   110,
+   109
   ],
   "çatal ucu sehimi mm": 8.35
  },
@@ -487,12 +492,12 @@
   "boy mm": 2050
  },
  "kuvvetler N": {
-  "makara": 3017,
+  "makara": 8695,
   "yan pabuç": 8361,
   "yay ve silindir": 1471,
   "tahrik teker": 5567,
   "çekiş": 1870,
-  "yan teker": 2659,
+  "yan teker": 2660,
   "yük tekeri aksı ucu": 2654,
   "ray kolu": 8359,
   "kaldırma": 19308

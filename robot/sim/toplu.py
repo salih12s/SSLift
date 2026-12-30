@@ -19,7 +19,7 @@ if sys.argv[1] == "ozet":
     r = [r[k] for k in sorted(r)]
     good = [q for q in r if q["başarılı"]]
     col = lambda f: np.array([f(q) for q in good], float)
-    out = {"koşu": len(r), "başarılı": len(good), "palete değen giriş": sum(q["palete değme N"] > 5 for q in r), "komşuya değen": sum(q["komşuya değme N"] > 5 for q in r),
+    out = {"koşu": len(r), "başarılı": len(good), "palete değen giriş": sum(q["palete değme N"] >= 5 for q in r), "komşuya değen": sum(q["komşuya değme N"] >= 1 for q in r), "en çok değme N": max(max(q["palete değme N"], q["komşuya değme N"]) for q in r),
            "girince yan pay mm": {"en az": float(col(lambda q: q["girince yan pay mm"]).min()), "ortalama": round(float(col(lambda q: q["girince yan pay mm"]).mean()), 1)},
            "bırakma hatası mm": {"ortalama": round(float(col(lambda q: np.hypot(*q["bırakma hatası mm"])).mean()), 1), "en çok": round(float(col(lambda q: np.hypot(*q["bırakma hatası mm"])).max()), 1)},
            "çatalda kayma mm en çok": float(col(lambda q: q["paletin çatalda kayması mm"]).max()), "eğim en çok": float(col(lambda q: q["en çok eğim"]).max()),

@@ -4,14 +4,14 @@
 <polyline points="470,59 520,59" fill="none" stroke="#ff6a5e" stroke-width="5" stroke-linejoin="round"/>
 <polyline points="495,59 495,309 520,309" fill="none" stroke="#ff6a5e" stroke-width="5" stroke-linejoin="round"/>
 <polyline points="495,139 520,139" fill="none" stroke="#ff6a5e" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="495,224 520,224" fill="none" stroke="#ff6a5e" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="150,224 180,224" fill="none" stroke="#ff6a5e" stroke-width="4" stroke-linejoin="round"/>
 <polyline points="690,59 730,59" fill="none" stroke="#ff6a5e" stroke-width="5" stroke-linejoin="round"/>
 <polyline points="710,59 710,139 730,139" fill="none" stroke="#ff6a5e" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="900,59 990,59" fill="none" stroke="#ff6a5e" stroke-width="5" stroke-linejoin="round"/>
 <polyline points="900,139 950,139 950,84 990,84" fill="none" stroke="#ff6a5e" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="690,139 700,139 700,190 990,190" fill="none" stroke="#ff6a5e" stroke-width="4" stroke-linejoin="round"/>
 <polyline points="690,309 730,309" fill="none" stroke="#ff6a5e" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="350,224 520,224" fill="none" stroke="#ff6a5e" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="310,224 325,224 325,59" fill="none" stroke="#ff6a5e" stroke-width="4" stroke-linejoin="round"/>
 <polyline points="900,309 960,309" fill="none" stroke="#f2b705" stroke-width="4" stroke-linejoin="round"/>
 <polyline points="960,280 960,637" fill="none" stroke="#f2b705" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="960,280 990,280" fill="none" stroke="#f2b705" stroke-width="3" stroke-linejoin="round"/>
@@ -32,13 +32,13 @@
 <polyline points="730,550 690,550" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 6"/>
 <polyline points="730,632 710,632 710,550" fill="none" stroke="#58b7ff" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 6"/>
 <g><rect x="20" y="30" width="130" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="85.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Akü</text><text x="85.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">51,2 V, 105 Ah</text></g>
-<g><rect x="180" y="30" width="130" height="58" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="245.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Akü şalteri</text><text x="245.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">kırmızı düğme</text></g>
-<g><rect x="340" y="30" width="130" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="405.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Ana sigorta</text><text x="405.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">63 A, 16 mm²</text></g>
+<g><rect x="180" y="30" width="130" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="245.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Ana sigorta</text><text x="245.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">63 A, 16 mm²</text></g>
+<g><rect x="340" y="30" width="130" height="58" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="405.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Akü şalteri</text><text x="405.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">kırmızı düğme</text></g>
 <g><rect x="520" y="30" width="170" height="58" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="605.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">K1 ve K2</text><text x="605.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">yürümeyi keser</text></g>
 <g><rect x="520" y="110" width="170" height="58" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="605.0" y="135" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Sigorta 30 A, K3</text><text x="605.0" y="154" text-anchor="middle" fill="#c3c9d2" font-size="12.5">kaldırmayı keser</text></g>
-<g><rect x="520" y="195" width="170" height="58" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="605.0" y="220" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">K4</text><text x="605.0" y="239" text-anchor="middle" fill="#c3c9d2" font-size="12.5">akü şalteri de keser</text></g>
+<g><rect x="180" y="195" width="130" height="58" rx="7" fill="#5b1a1a" stroke="#4a515c"/><text x="245.0" y="220" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">K4</text><text x="245.0" y="239" text-anchor="middle" fill="#c3c9d2" font-size="12.5">şarj ucunu açar</text></g>
 <g><rect x="520" y="280" width="170" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="605.0" y="305" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Sigorta 10 A</text><text x="605.0" y="324" text-anchor="middle" fill="#c3c9d2" font-size="12.5">24 V hattı</text></g>
-<g><rect x="180" y="195" width="170" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="265.0" y="220" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Şarj kontakları</text><text x="265.0" y="239" text-anchor="middle" fill="#c3c9d2" font-size="12.5">arkada, 25 A</text></g>
+<g><rect x="20" y="195" width="130" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="85.0" y="220" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Şarj kontakları</text><text x="85.0" y="239" text-anchor="middle" fill="#c3c9d2" font-size="12.5">arkada, 25 A</text></g>
 <g><rect x="730" y="30" width="170" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="815.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Sigorta, FD144S</text><text x="815.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">yürüme sürücüsü</text></g>
 <g><rect x="730" y="110" width="170" height="58" rx="7" fill="#23272e" stroke="#4a515c"/><text x="815.0" y="135" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">Sigorta, FD124S</text><text x="815.0" y="154" text-anchor="middle" fill="#c3c9d2" font-size="12.5">yön sürücüsü</text></g>
 <g><rect x="990" y="30" width="230" height="76" rx="7" fill="#23272e" stroke="#4a515c"/><text x="1105.0" y="55" text-anchor="middle" font-weight="700" fill="#fff" font-size="15">HW210 tahrik</text><text x="1105.0" y="74" text-anchor="middle" fill="#c3c9d2" font-size="12.5">yürüme 1 kW, yön 200 W, fren</text></g>

@@ -15,7 +15,7 @@ import spec as s
 import yol
 import yumusat
 from baglanti import AD, BRIDGE, CABLES, PIN
-from cizim import Rope, bx, cyl, moved, parts, ports, put, tube
+from cizim import Rope, add, bx, cyl, moved, parts, ports, put, tube
 
 HERE = Path(__file__).resolve().parent
 STUB = {"rj45": 26, "rj45k": 13, "usb": 24, "usbc": 15, "usbd": 14, "dsubd": 20, "xt30": 22, "dsub": 30, "m12": 30, "m8": 22, "ince": 12, "klemens": 9, "kelepçe": 10, "pabuç": 14, "dirsek": 24, "çatal": 12, "çıkış": 10, "akü": 34}
@@ -23,7 +23,7 @@ COLOR = {"48": "k_red", "0": "k_black", "motor": "k_orange", "güvenlik": "k_yel
 FIXED = {"Kaldırma yüksekliği", "Yürüme motoru", "Yürüme kodlayıcısı", "Yön açısı", "Yön motoru", "Yön kodlayıcısı", "Tahrik freni", "Hız ölçüm tekeri"}  # their last hand laid straight piece may still settle
 TRY = os.environ.get("KABLO_TRY")  # file for experiments with the settling alone
 # which way the cable leaves the screw it is fixed on; seen along the screw there is steel on the other sides
-LUG = {"f1.g": (0, 0, 1), "f2.g": (1, 0, 0), "f2.ç": (-1, 0, 0), "ed125.g": (-1, 0, 0), "ed125.ç": (-1, 0, 0), "k1.g": (0, -1, 0), "k2.ç": (0, -1, 0), "k2.ç2": (1, 0, 0), "f2.ç2": (1, 0, 0), "pompa.-2": (0, 0, 1), "pompa.-3": (0, 1, 0), "k3.g": (-1, 0, 0), "k3.ç": (-1, 0, 0), "k4.g": (-1, 0, 0), "k4.ç": (-1, 0, 0),
+LUG = {"f1.g": (0, 0, 1), "f1.ç": (1, 0, 0), "ed125.g2": (1, 0, 0), "f2.g": (1, 0, 0), "f2.ç": (-1, 0, 0), "ed125.g": (-1, 0, 0), "ed125.ç": (-1, 0, 0), "k1.g": (0, -1, 0), "k2.ç": (0, -1, 0), "k2.ç2": (1, 0, 0), "f2.ç2": (1, 0, 0), "pompa.-2": (0, 0, 1), "pompa.-3": (0, 1, 0), "k3.g": (-1, 0, 0), "k3.ç": (-1, 0, 0), "k4.g": (-1, 0, 0), "k4.ç": (-1, 0, 0),
        "arka kamera.usb": (-1, 0, 0), "ebx3.moc": (0, 0, 1), "pompa.+": (-1, 0, 0), "pompa.-": (0, -1, 0), **{f"bara{q}.{i}": (0, -1, 0) for q in "+-" for i in range(1, 7)}}
 table = []  # name, kind, diameter, from, to, length mm, tightest bend mm
 
@@ -100,9 +100,11 @@ def cores():
                     put("damar", SHADE.get(color, "k_black" if name.endswith("motoru") else "white"), "Base", Rope(line, thick), 0.001, u=hole.split(".")[0], e=1, h=name)
                     tip(hole.split(".")[0], hole, {"h": name})
     for a, b, _ in BRIDGE:
-        p, q, way = np.array(ports[a]["p"], float), np.array(ports[b]["p"], float), np.array(ports[a]["d"], float)
+        if a not in ports or b not in ports:
+            continue  # joined inside the plugs of the computer, listed in the guide and not drawn
+        p, q, way, back = np.array(ports[a]["p"], float), np.array(ports[b]["p"], float), np.array(ports[a]["d"], float), np.array(ports[b]["d"], float)
         side = np.cross(way, (q - p) / np.linalg.norm(q - p)) * 1.2  # beside the wire that is already in the hole
-        put("damar", "k_blue" if a.split(".")[1] in ("A2", "V-", "2", "x3-2", "4", "5D") else "k_brown", "Base", Rope(yol.even(curve([p + side + way, p + side + way * 7.5, q + side + way * 7.5, q + side + way], 5), 1.5), 1.7), 0.001, u=a.split(".")[0], e=1)
+        put("damar", "k_blue" if a.split(".")[1] in ("A2", "V-", "2", "x3-2", "4", "5D") else "k_brown", "Base", Rope(yol.even(curve([p + side + way, p + side + way * 7.5, q + side + back * 7.5, q + side + back], 5), 1.5), 1.7), 0.001, u=a.split(".")[0], e=1)
 
 
 def plug(uid, kind, p, d, dia, way=None, name="", long=0):
@@ -284,8 +286,14 @@ def build():
     known = known["yol"] if known.get("key") == key else {}
     fresh = {}
     # second lugs on one screw and second wires in one terminal
-    for new, old, shift in (("k2.ç2", "k2.ç", (0, 0, 1.7)), ("f3.ç3b", "f3.ç3", (4, 0, 0)), ("f2.ç2", "f2.ç", (0, -1.7, 0)), ("pompa.-2", "pompa.-", (1.7, 0, 0)), ("pompa.-3", "pompa.-", (3.4, 0, 0))):
+    for new, old, shift in (("k2.ç2", "k2.ç", (0, 0, 1.7)), ("f3.ç3b", "f3.ç3", (4, 0, 0)), ("f2.ç2", "f2.ç", (0, -1.7, 0)), ("ed125.g2", "ed125.g", (0, 1.7, 0)), ("pompa.-2", "pompa.-", (1.7, 0, 0)), ("pompa.-3", "pompa.-", (3.4, 0, 0))):
         ports[new] = {**ports[old], "p": tuple(a + b for a, b in zip(ports[old]["p"], shift))}
+    # the clamp that splits the 48 V of the lowering valve and of the pump relay stands on the block of the hydraulic unit
+    for i, y in ((1, 341), (3, 335.5), (2, 330)):
+        ports[f"pompa.ek{i}"] = {"p": (1242.6, y, 137), "d": (1.0, 0.0, 0.0), "kind": "çıkış", "g": "Base"}
+    split = next(c["ad"] for c in CABLES if any("pompa.ek1" in q[1:3] for q in c["damar"]))
+    put("fiş", "white", "Base", bx((1224, 1242.4), (326.2, 344.8), (132.6, 141)), 0.004, u="pompa", e=1, h=split)
+    put("fiş", "k_orange", "Base", add(*[bx((1226, 1238), (y - 2.2, y + 2.2), (141, 142.4)) for y in (330, 335.5, 341)]), 0.001, u="pompa", e=1, h=split)
     WIRE.update(sockets())
 
     # hydraulics: steel pipe from the cylinder, then a hose to the pump
@@ -388,7 +396,7 @@ def build():
     size = [np.array([11.5 if 862 < q[0] < 898 else 7.0 for q in line])] + [np.full(len(q), float(thick[ports[e]["kind"]])) for (n, e), q in zip(leave, still[1:])]
     for (n, e), key_ in [(k, k[1]) for k in leave if ports[k[1]]["kind"] == "demet"]:  # the cores in front of the terminals
         for _, _, line_ in fan(n, e):
-            still.append(line_[:-3:2]), size.append(np.full(len(line_[:-3:2]), 1.5))
+            still.append(line_[:-3:2]), size.append(np.full(len(line_[:-3:2]), 2.2))  # more than a core is thick, so that nothing is pressed in between them
             fans.append(np.full(len(line_[:-3:2]), n))
     # the cables under the cover come later, their first piece keeps its place
     for e in ("stop sağ.uç", "stop sol.uç", "reset.uç", "buzzer.uç"):

@@ -6,13 +6,13 @@
    "cıvata": "M8",
    "adet": 12,
    "tork Nm": 24.6,
-   "çekme N": 4762,
+   "çekme N": 7598,
    "yan N": 0,
    "paylar": {
-    "açılma": 3.17,
-    "akma": 1.35,
-    "yorulma": 2.97,
-    "diş boyu": 1.25
+    "açılma": 1.99,
+    "akma": 1.28,
+    "yorulma": 1.86,
+    "diş boyu": 1.11
    },
    "yetmeyen": []
   },
@@ -29,7 +29,7 @@
     "akma": 1.41,
     "kayma": 3.36,
     "yorulma": 2.34,
-    "diş boyu": 1.67
+    "diş boyu": 1.58
    },
    "yetmeyen": []
   },
@@ -46,7 +46,7 @@
     "akma": 1.43,
     "kayma": 1.96,
     "yorulma": 3.43,
-    "diş boyu": 1.67
+    "diş boyu": 1.17
    },
    "yetmeyen": []
   },
@@ -73,14 +73,14 @@
    "cıvata": "M8",
    "adet": 8,
    "tork Nm": 24.6,
-   "çekme N": 1608,
-   "yan N": 199,
+   "çekme N": 1613,
+   "yan N": 200,
    "paylar": {
-    "açılma": 9.4,
+    "açılma": 9.37,
     "akma": 1.42,
-    "kayma": 7.13,
-    "yorulma": 3.01,
-    "diş boyu": 1.94
+    "kayma": 7.1,
+    "yorulma": 3.0,
+    "diş boyu": 1.03
    },
    "yetmeyen": []
   },
@@ -98,7 +98,7 @@
     "kesme": 4.24,
     "kesme yorulma": 2.58,
     "yorulma": 9.9,
-    "diş boyu": 2.22
+    "diş boyu": 1.24
    },
    "yetmeyen": []
   },
@@ -130,7 +130,7 @@
     "açılma": 9.9,
     "akma": 1.45,
     "yorulma": 7.67,
-    "diş boyu": 2.0
+    "diş boyu": 1.11
    },
    "yetmeyen": []
   },
@@ -151,37 +151,38 @@
   }
  ],
  "vidalar": {
-  "ISO 10642 M10x40": 1,
-  "ISO 4762 M8x25": 12,
-  "ISO 4762 M8x20": 22,
+  "ISO 10642 M10x30": 1,
+  "ISO 4762 M8x25": 8,
+  "ISO 4762 M8x20": 24,
   "ISO 8734 10x20": 6,
-  "ISO 10642 M6x14": 4,
-  "ISO 4017 M8x20": 8,
-  "ISO 4017 M8x14": 2,
-  "ISO 7380 M5x16": 8,
-  "ISO 10642 M5x20": 8,
-  "ISO 7380 M5x12": 23,
-  "ISO 4026 M5x6": 8,
-  "ISO 4026 M6x8": 2,
-  "ISO 4026 M6x12": 4,
-  "ISO 10642 M8x25": 8,
-  "ISO 10642 M6x12": 6,
-  "ISO 7380 M5x10": 22,
-  "ISO 4762 M6x16": 4,
-  "ISO 7380 M6x12": 6,
-  "ISO 7380 M4x8": 5,
+  "ISO 10642 M6x12": 10,
+  "ISO 4017 M8x14": 8,
+  "ISO 4017 M8x16": 2,
+  "ISO 7380 M5x20": 4,
+  "ISO 10642 M5x14": 4,
+  "ISO 7380 M5x8": 36,
+  "ISO 4026 M5x8": 8,
+  "ISO 4026 M6x10": 2,
+  "ISO 4026 M6x14": 4,
+  "ISO 10642 M8x16": 8,
+  "ISO 7380 M5x10": 9,
+  "ISO 4762 M6x12": 4,
+  "ISO 7380 M6x10": 6,
+  "ISO 7380 M4x8": 8,
   "ISO 4762 M5x10": 2,
-  "ISO 7380 M4x12": 6,
-  "ISO 7380 M5x8": 4,
-  "ISO 7380 M6x10": 4,
-  "ISO 4762 M5x16": 4,
-  "ISO 4762 M4x10": 4,
-  "ISO 7380 M6x14": 1,
+  "ISO 7380 M4x6": 2,
+  "ISO 7380 M4x10": 1,
+  "ISO 7380 M5x6": 10,
+  "ISO 10642 M5x20": 4,
+  "ISO 7380 M6x8": 5,
+  "ISO 4762 M5x20": 4,
+  "ISO 4762 M4x12": 4,
+  "ISO 4762 M8x16": 2,
+  "ISO 7380 M6x12": 1,
   "ISO 4762 M3x30": 4,
-  "ISO 7380 M6x6": 1,
-  "ISO 4762 M4x25": 2,
-  "ISO 4762 M3x20": 3
+  "ISO 4762 M4x20": 2,
+  "ISO 4762 M3x16": 3
  },
- "adet": 194,
+ "adet": 196,
  "not": "Elle hesap, sınıf 8.8. Hiçbir cıvata sıkılıp denenmedi."
 }

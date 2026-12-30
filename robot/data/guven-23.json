@@ -83,7 +83,7 @@
 "gördü": true,
 "değdi": false,
 "gören": "tarayıcı",
-"kalan boşluk mm": 444,
+"kalan boşluk mm": 446,
 "dururken değen": false,
 "değme hızı m/s": 0.0
 },
@@ -105,7 +105,7 @@
 "gördü": true,
 "değdi": false,
 "gören": "tarayıcı",
-"kalan boşluk mm": 442,
+"kalan boşluk mm": 422,
 "dururken değen": false,
 "değme hızı m/s": 0.0
 },
@@ -206,7 +206,7 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.08
+"değme hızı m/s": 0.38
 },
 {
 "durum": "boş, çatal önde",
@@ -217,7 +217,7 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.04
+"değme hızı m/s": 0.4
 },
 {
 "durum": "boş, çatal önde",
@@ -228,7 +228,7 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.02
+"değme hızı m/s": 0.37
 },
 {
 "durum": "boş, çatal önde",
@@ -239,7 +239,7 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.06
+"değme hızı m/s": 0.5
 },
 {
 "durum": "boş, çatal önde",
@@ -250,7 +250,7 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.16
+"değme hızı m/s": 0.5
 },
 {
 "durum": "boş, çatal önde",
@@ -261,18 +261,18 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.15
+"değme hızı m/s": 0.5
 },
 {
 "durum": "boş, çatal önde",
 "insan": "yürüyor",
 "yan m": 0.17,
 "gördü": true,
-"değdi": false,
+"değdi": true,
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
-"dururken değen": true,
-"değme hızı m/s": 0.01
+"dururken değen": false,
+"değme hızı m/s": 0.5
 },
 {
 "durum": "boş, çatal önde",
@@ -283,7 +283,7 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.04
+"değme hızı m/s": 0.41
 },
 {
 "durum": "boş, çatal önde",
@@ -294,7 +294,7 @@
 "gören": "tarayıcı",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.16
+"değme hızı m/s": 0.5
 },
 {
 "durum": "yüklü, çatal önde",
@@ -347,7 +347,7 @@
 "gördü": true,
 "değdi": false,
 "gören": "çatal ucu",
-"kalan boşluk mm": 363,
+"kalan boşluk mm": 362,
 "dururken değen": false,
 "değme hızı m/s": 0.0
 },
@@ -358,7 +358,7 @@
 "gördü": true,
 "değdi": false,
 "gören": "çatal ucu",
-"kalan boşluk mm": 383,
+"kalan boşluk mm": 384,
 "dururken değen": false,
 "değme hızı m/s": 0.0
 },
@@ -503,7 +503,7 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.1
+"değme hızı m/s": 0.29
 },
 {
 "durum": "yüklü, çatal önde",
@@ -514,7 +514,7 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.07
+"değme hızı m/s": 0.29
 },
 {
 "durum": "yüklü, çatal önde",
@@ -525,7 +525,7 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.08
+"değme hızı m/s": 0.29
 },
 {
 "durum": "yüklü, çatal önde",
@@ -536,7 +536,7 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.09
+"değme hızı m/s": 0.29
 },
 {
 "durum": "yüklü, çatal önde",
@@ -547,7 +547,7 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.08
+"değme hızı m/s": 0.29
 },
 {
 "durum": "yüklü, çatal önde",
@@ -558,7 +558,7 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.09
+"değme hızı m/s": 0.29
 },
 {
 "durum": "yüklü, çatal önde",
@@ -569,7 +569,7 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.05
+"değme hızı m/s": 0.3
 },
 {
 "durum": "yüklü, çatal önde",
@@ -580,17 +580,17 @@
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
 "dururken değen": false,
-"değme hızı m/s": 0.02
+"değme hızı m/s": 0.29
 },
 {
 "durum": "yüklü, çatal önde",
 "insan": "yürüyor",
 "yan m": 0.35,
 "gördü": true,
-"değdi": false,
+"değdi": true,
 "gören": "çatal ucu",
 "kalan boşluk mm": 0,
-"dururken değen": true,
-"değme hızı m/s": 0.0
+"dururken değen": false,
+"değme hızı m/s": 0.29
 }
 ]

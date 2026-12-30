@@ -1,6 +1,6 @@
 """Does the robot stop before it touches a person? Physics with real braking, scanners by rays, delays from hesap.py.
 Four situations: with a pallet body first, empty body first, empty forks first, with a pallet forks first at walking-in speed where the scanners cannot see.
-A person stands in the way, steps in from the side, or walks at the robot at 1.6 m/s and does not stop by itself. For a touch the speed of the robot is kept: a robot that already stands cannot run into anybody.
+A person stands in the way, steps in from the side, or walks at the robot at 1.6 m/s and never stops by itself. Every touch counts, also one with a robot that already stands. The speed of the robot at the first touch is kept beside it.
 Two layers: at 2.9 m the robot slows to 0.5 m/s, in the protective field the brake falls in. Forks first, a distance sensor in each fork tip (45 degrees, not a safety part) looks out through the pallet.
 guven.py 5 01 runs 5 places for the cases 0 and 1 and writes data/guven-01.json"""
 import json
@@ -77,7 +77,7 @@ def run(case, how, y, seed):
         x_nose = p[0] + nose
         pos = P.d.mocap_pos[man]
         if how == "yürüyor":
-            pos[0] -= math.copysign(WALK, v) * dt if seen_at is None or t < seen_at + 1.0 else 0  # keeps walking for a second, then stands
+            pos[0] -= math.copysign(WALK, v) * dt  # never stops, never steps aside
         elif how == "yandan" and abs(sx - x_nose) - reach < abs(v) * 2.5 / WALK:
             pos[1] = max(y, pos[1] - WALK * dt)
         if k % 20 == 0 and seen_at is None:  # every 40 ms
@@ -105,10 +105,10 @@ def run(case, how, y, seed):
                 how_seen = "tarayıcı" if hit.sum() >= 2 else "çatal ucu"
                 seen_at = t
                 stop_at = t + SCAN + CTRL + BRAKE
+        speed = abs(P.d.qvel[0])  # before the step, a hit already slows the robot down inside it
         P.step()
         k += 1
         t += dt
-        speed = abs(P.d.qvel[0])
         for i in range(P.d.ncon):
             if parts & set(int(g) for g in P.d.contact[i].geom):
                 touch = True
@@ -117,7 +117,7 @@ def run(case, how, y, seed):
             gap = min(gap, abs(edge) - 0.05)
         if (stop_at and t > stop_at + 0.3 and speed < 0.01 and t > (seen_at or 0) + 1.2) or touch:
             break
-    return {"durum": case, "insan": how, "yan m": round(y, 2), "gördü": seen_at is not None, "değdi": bool(touch and speed > 0.02), "gören": how_seen if seen_at is not None else "-", "kalan boşluk mm": round(float(gap) * 1000) if not touch else 0, "dururken değen": bool(touch and speed <= 0.02), "değme hızı m/s": round(float(speed), 2) if touch else 0.0}
+    return {"durum": case, "insan": how, "yan m": round(y, 2), "gördü": seen_at is not None, "değdi": bool(touch), "gören": how_seen if seen_at is not None else "-", "kalan boşluk mm": round(float(gap) * 1000) if not touch else 0, "dururken değen": bool(touch and speed <= 0.02), "değme hızı m/s": round(float(speed), 2) if touch else 0.0}
 
 
 if __name__ == "__main__":

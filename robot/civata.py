@@ -58,7 +58,7 @@ bolt("kaldırma mili", ("kaldırma kızağı", "kaldırma mili"), 10, [(s.RAM["x
 bolt("tahrik ünitesi", ("tahrik kolu", "yön dişlisi"), 8, [(s.DRIVE["x"] + 105 * math.cos(a), 105 * math.sin(a), 289) for a in (math.radians(22.5 + 45 * k) for k in range(8))], less(Z), 12, 12, "Arm")
 for q in (1, -1):
     out, inn = (0, q, 0), (0, -q, 0)
-    bolt("kızak rayı", ("ön duvar", "kızak rayı"), 8, [(717, q * 231, z) for z in RAIL_Z], less(X), 12, 9)
+    bolt("kızak rayı", ("ön duvar", "kızak rayı"), 8, [(717, q * 231, z) for z in RAIL_Z], less(X), 12, 9, washer=False)  # no washer: M8 x 20 then holds 8 mm in the 10 mm wall of the rail
     # fitted pins carry the side load of the rail, the bolts only clamp. ISO 8734, 10 x 20
     bolt("kızak rayı pimi", ("ön duvar", "kızak rayı"), 10, [(717, q * 231, z) for z in (77, 173, 271)], less(X), 12, 8, head="pin")
     bolt("kol kulağı", ("kol kulağı", "tahrik kolu"), 8, [(x, q * 182, 229) for x in (1008, 1052)], inn, 10, 12, "Arm")
@@ -216,6 +216,14 @@ def loads():
     return out
 
 
+def length(b):
+    """The bought length: long enough for the washer and 0.9 d of thread, or for the nut."""
+    ask = b.grip + b.washer * WASHER[b.d][1] + (min(b.thread, 0.9 * b.d) if b.thread else NUT[b.d][1] + 2)
+    if b.head in ("pin", "set"):  # these have to reach the shaft
+        ask = b.grip + b.thread
+    return min((k for k in (6, 8, 10, 12, 14, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80) if k >= ask - 0.01), default=0)
+
+
 def check():
     H = json.loads((HERE / "data/hesap.json").read_text())
     life, lifts = H["yorulma oranı"], H["yorulma varsayımı"]["kaldırma sayısı"]
@@ -234,7 +242,7 @@ def check():
             f["kesme yorulma"] = 100 * (2e6 / 4e5) ** 0.2 / 1.35 / (side / area * life)
             f.pop("kayma")
         f["yorulma"] = 9.9 if pull < 1 else 50 * (2e6 / (lifts if joint == "kızak rayı" else 1e7)) ** (1 / 3) / 1.35 / (SHARE * pull / area * life)  # EN 1993-1-9 class 50. The rail feels one push per lift, the rest ten million bumps (A)
-        f["diş boyu"] = b.thread / b.d / 0.9 if b.thread else 9.9  # steel S355 holds an 8.8 bolt over 0.9 d (A)
+        f["diş boyu"] = min(length(b) - b.grip - b.washer * WASHER[b.d][1], b.thread) / b.d / 0.9 if b.thread else 9.9  # steel S355 holds an 8.8 bolt over 0.9 d (A). The bought length counts, not the drawn one
         ask = {"açılma": 1.5, "akma": 1.0, "kayma": 1.25, "kesme": 1.5, "kesme yorulma": 1.1, "yorulma": 1.1, "diş boyu": 1.0}
         poor = [k for k, v in f.items() if v < ask[k]]
         out.append({"bağlantı": joint, "durum": note, "cıvata": f"M{b.d}", "adet": sum(q.joint == joint for q in rows), "tork Nm": round(nm, 1), "çekme N": round(pull), "yan N": round(side), "paylar": {k: round(min(v, 9.9), 2) for k, v in f.items()}, "yetmeyen": poor})
@@ -252,9 +260,8 @@ def screws():
     """Shopping list: how many of each screw, with those of the devices."""
     from collections import Counter
     name = {"cap": "ISO 4762", "hex": "ISO 4017", "button": "ISO 7380", "flat": "ISO 10642", "set": "ISO 4026", "pin": "ISO 8734"}
-    size = lambda b: min((k for k in (6, 8, 10, 12, 14, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80) if k >= b.grip + b.thread + (0 if b.thread else NUT[b.d][1] + 2) - 1.5), default=0)
     import parca
-    return Counter(f"{name[b.head]} {'' if b.head == 'pin' else 'M'}{b.d}x{size(b)}" for b in (Bolt(*p["b"]) for p in parca.load() if "b" in p))
+    return Counter(f"{name[b.head]} {'' if b.head == 'pin' else 'M'}{b.d}x{length(b)}" for b in (Bolt(*p["b"]) for p in parca.load() if "b" in p))
 
 
 if __name__ == "__main__":

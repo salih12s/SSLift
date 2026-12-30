@@ -3,21 +3,22 @@
  "başarılı": 40,
  "palete değen giriş": 0,
  "komşuya değen": 0,
+ "en çok değme N": 0,
  "girince yan pay mm": {
-  "en az": 13.7,
+  "en az": 13.0,
   "ortalama": 25.2
  },
  "bırakma hatası mm": {
-  "ortalama": 15.6,
-  "en çok": 38.4
+  "ortalama": 15.2,
+  "en çok": 37.2
  },
- "çatalda kayma mm en çok": 2.1,
- "eğim en çok": 0.45,
- "süre s ortalama": 72,
+ "çatalda kayma mm en çok": 2.2,
+ "eğim en çok": 0.44,
+ "süre s ortalama": 67,
  "deneme": {
-  "1": 8,
-  "2": 29,
-  "3": 3,
+  "1": 10,
+  "2": 24,
+  "3": 6,
   "4": 0,
   "5": 0,
   "6": 0
@@ -26,6 +27,6 @@
   112,
   1371
  ],
- "yük ölçme hatası kg en çok": 18.0,
+ "yük ölçme hatası kg en çok": 20.0,
  "başarısız": []
 }

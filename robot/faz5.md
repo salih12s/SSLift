@@ -20,7 +20,7 @@ Her işte rastgele seçilenler: paletin yeri ve ölçü sapması, yük (100 ile 
 | Bir işin süresi | ortalama 67 s |
 | Yanlış sipariş: palet yok, palet 90° dönük, yerinde koli var, palet 0,9 m yanda | 24 / 24 işte hiçbir şeye değmeden vazgeçti |
 | İnsan yolda duruyor ya da yandan giriyor | 72 denemede hiç değmedi, en az boşluk 354 mm |
-| İnsan 1,6 m/s ile durmadan robota yürüyor | 36 denemenin 33'ünde değme oldu, robotun hızı en çok 0,18 m/s |
+| İnsan 1,6 m/s ile durmadan robota yürüyor | 36 denemenin 33'ünde değme oldu, robotun hızı en çok 0,18 m/s (30.12.2026'da düzeltildi: 36'nın hepsi, en çok 0,5 m/s, bkz. faz6.md) |
 
 Başarılı sayılması için: palet hedefe her yönde 50 mm'den yakın, çatalda 20 mm'den az kaymış, komşuya değmemiş olmalı.
 
@@ -69,4 +69,4 @@ Robot işlerin üçte ikisinde bir kez geri çıkıp yeniden hizalandı. Bu norm
 6. Yan teker (en az 320 kg), mesafe sensörü, jiroskop, basınç ve yükseklik sensörü ürünleri seçilmedi.
 7. Pompa gücünün payı dar: ortada 1,12, palet 50 mm yandayken 1,03.
 8. Uzun kenardan ve alt tahtası çatalın önünü kesen paletlere giremez.
-9. Cıvata bağlantıları, montaj sırası ve maliyet çalışılmadı.
+9. Cıvata bağlantıları, montaj sırası çalışılmadı.

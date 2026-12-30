@@ -6,13 +6,39 @@
 "çap": 9,
 "a": "akü",
 "aAd": "Akü",
-"b": "ed125",
-"bAd": "Akü şalteri",
+"b": "f1",
+"bAd": "Ana sigorta 63 A",
 "damar": [
 {
 "renk": "kırmızı",
 "a": "akü.artı",
 "aUç": "+ kutbu",
+"b": "f1.g",
+"bUç": "üst uç",
+"mm2": 16,
+"aralık": [
+"",
+""
+]
+}
+],
+"grup": "48 V güç",
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun.",
+"not": "Sigortasız tek parça bu, elden geldiğince kısa. Yalıtkan kılıfa girer, sivri kenardan uzak kelepçelenir."
+},
+{
+"ad": "Şalter girişi",
+"tür": "48",
+"çap": 9,
+"a": "f1",
+"aAd": "Ana sigorta 63 A",
+"b": "ed125",
+"bAd": "Akü şalteri",
+"damar": [
+{
+"renk": "kırmızı",
+"a": "f1.ç",
+"aUç": "alt uç",
 "b": "ed125.g",
 "bUç": "saplama 1",
 "mm2": 16,
@@ -31,15 +57,15 @@
 "çap": 9,
 "a": "ed125",
 "aAd": "Akü şalteri",
-"b": "f1",
-"bAd": "Ana sigorta 63 A",
+"b": "bara+",
+"bAd": "Artı bara",
 "damar": [
 {
 "renk": "kırmızı",
 "a": "ed125.ç",
 "aUç": "saplama 2",
-"b": "f1.g",
-"bUç": "üst uç",
+"b": "bara+.6",
+"bUç": "6 numaralı vida",
 "mm2": 16,
 "aralık": [
 "",
@@ -203,7 +229,7 @@
 {
 "ad": "Şarj eksi",
 "tür": "0",
-"çap": 8,
+"çap": 9,
 "a": "robopad",
 "aAd": "Şarj kontakları",
 "b": "bara-",
@@ -215,7 +241,7 @@
 "aUç": "- saplama",
 "b": "bara-.6",
 "bUç": "6 numaralı vida",
-"mm2": 10,
+"mm2": 16,
 "aralık": [
 "",
 ""
@@ -228,7 +254,7 @@
 {
 "ad": "Şarj artı",
 "tür": "48",
-"çap": 8,
+"çap": 9,
 "a": "robopad",
 "aAd": "Şarj kontakları",
 "b": "k4",
@@ -240,7 +266,7 @@
 "aUç": "+ saplama",
 "b": "k4.g",
 "bUç": "ana uç A1 (yönsüz tip)",
-"mm2": 10,
+"mm2": 16,
 "aralık": [
 "",
 ""
@@ -251,21 +277,21 @@
 "uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
 },
 {
-"ad": "Şarj, K4'ten baraya",
+"ad": "Şarj, K4'ten şaltere",
 "tür": "48",
-"çap": 8,
+"çap": 9,
 "a": "k4",
 "aAd": "K4 kontaktörü",
-"b": "bara+",
-"bAd": "Artı bara",
+"b": "ed125",
+"bAd": "Akü şalteri",
 "damar": [
 {
 "renk": "kırmızı",
 "a": "k4.ç",
 "aUç": "ana uç A2 (yönsüz tip)",
-"b": "bara+.5",
-"bUç": "5 numaralı vida",
-"mm2": 10,
+"b": "ed125.g2",
+"bUç": "saplama 1, ikinci pabuç",
+"mm2": 16,
 "aralık": [
 "",
 ""
@@ -273,7 +299,8 @@
 }
 ],
 "grup": "48 V güç",
-"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun."
+"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun.",
+"not": "Şalterin akü tarafına bağlanır. Şaltere basılınca K4 yapışmış olsa bile şarj cihazı robotu besleyemez. 16 mm² olduğu için ana sigorta bu hattı da korur."
 },
 {
 "ad": "Yürüme sürücüsü artı",
@@ -565,7 +592,7 @@
 "a": "tarayıcı1.güç/beyaz",
 "aUç": "OSSD 1.A",
 "b": "xtio1.I1",
-"bUç": "I1 (giriş)",
+"bUç": "Güvenlik modülü 1, I1 (giriş)",
 "mm2": 0.25,
 "aralık": [
 "",
@@ -577,7 +604,7 @@
 "a": "tarayıcı1.güç/yeşil",
 "aUç": "OSSD 1.B",
 "b": "xtio1.I2",
-"bUç": "I2 (giriş)",
+"bUç": "Güvenlik modülü 1, I2 (giriş)",
 "mm2": 0.25,
 "aralık": [
 "",
@@ -589,7 +616,7 @@
 "a": "tarayıcı1.güç/kırmızı",
 "aUç": "giriş C1 (alan seçimi)",
 "b": "xtio2.Q1",
-"bUç": "Q1 (çıkış)",
+"bUç": "Güvenlik modülü 2, Q1 (çıkış)",
 "mm2": 0.25,
 "iki": 1,
 "aralık": [
@@ -602,7 +629,7 @@
 "a": "tarayıcı1.güç/mor",
 "aUç": "giriş C2 (alan seçimi)",
 "b": "xtio2.Q2",
-"bUç": "Q2 (çıkış)",
+"bUç": "Güvenlik modülü 2, Q2 (çıkış)",
 "mm2": 0.25,
 "iki": 1,
 "aralık": [
@@ -615,7 +642,7 @@
 "a": "tarayıcı1.güç/gri/pembe",
 "aUç": "giriş D1 (alan seçimi)",
 "b": "xtio2.Q3",
-"bUç": "Q3 (çıkış)",
+"bUç": "Güvenlik modülü 2, Q3 (çıkış)",
 "mm2": 0.25,
 "iki": 1,
 "aralık": [
@@ -628,7 +655,7 @@
 "a": "tarayıcı1.güç/kırmızı/mavi",
 "aUç": "giriş D2 (alan seçimi)",
 "b": "xtio2.Q4",
-"bUç": "Q4 (çıkış)",
+"bUç": "Güvenlik modülü 2, Q4 (çıkış)",
 "mm2": 0.25,
 "iki": 1,
 "aralık": [
@@ -1147,24 +1174,11 @@
 "0,2-1,5",
 ""
 ]
-},
-{
-"renk": "0 V",
-"a": "ebx3.sürücüye/C1-4",
-"aUç": "C1-4, ikinci delik (0 V)",
-"b": "fd144.x4/2",
-"bUç": "X4-2 (GND)",
-"mm2": 0.22,
-"aralık": [
-"0,2-1,5",
-""
-]
 }
 ],
 "grup": "Kodlayıcı ve kamera",
-"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
-"soru": 1,
-"not": "Sürücünün 5 V ucu boş bırakılır, kodlayıcı 5 V'u ayırıcıdan alır. X4 uç sırası Kinco el kitabında ve satıcının FD144S sayfasında farklı. El kitabı alındı, Kinco'ya sorulacak."
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "Sürücünün 5 V ucu boş bırakılır, kodlayıcı 5 V'u ayırıcıdan alır. Sürücünün 0 V ucu da bağlanmaz: sinyal çift hatlı, ortak eksi X8'den geliyor. Böylece motorun dönüş akımı bu ince telden geçemez. X4 uçları Kinco'nun FD1X4S el kitabı, bölüm 3.6.2'ye göredir."
 },
 {
 "ad": "Kodlayıcı, hız modülüne",
@@ -1298,24 +1312,12 @@
 "",
 ""
 ]
-},
-{
-"renk": "mavi",
-"a": "bilgisayar.can0/G",
-"aUç": "CAN0 yuvası, GND",
-"b": "fd124.x1a/3",
-"bUç": "X1A, uç 3 (GND)",
-"mm2": 0.25,
-"aralık": [
-"",
-""
-]
 }
 ],
 "grup": "CAN veri hattı",
 "uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
 "soru": 1,
-"not": "Bilgisayarın CAN0 fişindeki uç sırası belgede okunamadı, Seeed'e sorulacak. İçindeki 120 ohm uç direnci anahtarla (SW1) açılır."
+"not": "Yalnız H ve L gider. Sürücünün CAN eksisi bağlanmaz: 48 V eksisi gevşerse motor akımı bu ince telden bilgisayara geçerdi. Ortak eksi X8 ve X9'dan geliyor, Kinco bu ucu yalnız uzun hatlarda istiyor. Bilgisayarın CAN0 fişindeki uç sırası belgede okunamadı, Seeed'e sorulacak. İçindeki 120 ohm uç direnci anahtarla (SW1) açılır."
 },
 {
 "ad": "CAN, sürücüler arası",
@@ -1349,22 +1351,11 @@
 "",
 ""
 ]
-},
-{
-"renk": "mavi",
-"a": "fd124.x1b/3",
-"aUç": "X1B, uç 3 (GND)",
-"b": "fd144.x1a/3",
-"bUç": "X1A, uç 3 (GND)",
-"mm2": 0.25,
-"aralık": [
-"",
-""
-]
 }
 ],
 "grup": "CAN veri hattı",
-"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden."
+"uyum": "Denetlendi: fiş ve uç sırası tutuyor, çıkış ile giriş aynı türden.",
+"not": "Yalnız H ve L gider, nedeni öbür CAN kablosunda yazıyor."
 },
 {
 "ad": "CAN, bilgisayardan X9'a",
@@ -1406,6 +1397,7 @@
 "b": "x9.5A",
 "bUç": "5A (0 V)",
 "mm2": 0.25,
+"iki": 1,
 "aralık": [
 "",
 "0,25-4"
@@ -2642,7 +2634,8 @@
 }
 ],
 "grup": "Güvenlik",
-"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden."
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, çıkış ile giriş aynı türden.",
+"not": "Mavi damarın X8 ucuna 4 A hat sigortası girer."
 },
 {
 "ad": "Fren, emniyet rölesinden",
@@ -2742,7 +2735,8 @@
 }
 ],
 "grup": "24 V ve 5 V",
-"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun."
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.",
+"not": "Mavi damarın X8 ucuna 4 A hat sigortası girer."
 },
 {
 "ad": "Şarj algılama",
@@ -2861,30 +2855,30 @@
 "not": "Emniyet rölesinin dördüncü kontağından geçer. Röle bırakınca iniş vanası kapanır, pompanın rölesi de açılır."
 },
 {
-"ad": "48 V, yarı iletken rölelere",
+"ad": "48 V, vana ve pompa rölesine",
 "tür": "48",
-"çap": 2.8,
+"çap": 2.4,
 "a": "rly3",
 "aAd": "Emniyet rölesi",
-"b": "dra1a",
-"bAd": "Vana rölesi",
+"b": "pompa",
+"bAd": "Hidrolik ünite",
 "damar": [
 {
 "renk": "kırmızı",
 "a": "rly3.44",
 "aUç": "44",
-"b": "dra1a.1",
-"bUç": "1 (yük +)",
-"mm2": 1.5,
-"iki": 1,
+"b": "pompa.ek1",
+"bUç": "ek klemens D, 1. delik",
+"mm2": 1,
 "aralık": [
 "0,14-1,5",
-""
+"0,2-4"
 ]
 }
 ],
 "grup": "48 V güç",
-"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: Vana rölesi."
+"uyum": "Denetlendi: tel kalınlığı klemense uyuyor, hattın gerilimi iki cihaza uygun.",
+"not": "Hidrolik ünitenin bloğuna yapışan üç delikli WAGO 221-413 ek klemenste ikiye ayrılır. Vananın artısı emniyet rölesinden, eksisi yarı iletken röleden geçer. Tek bir kısa devre çatalı indiremez."
 },
 {
 "ad": "Vana rölesi komutu",
@@ -2938,7 +2932,7 @@
 },
 {
 "ad": "İniş vanası",
-"tür": "48",
+"tür": "0",
 "çap": 2.4,
 "a": "pompa",
 "aAd": "Hidrolik ünite",
@@ -2946,11 +2940,11 @@
 "bAd": "Vana rölesi",
 "damar": [
 {
-"renk": "kırmızı",
-"a": "pompa.vana",
-"aUç": "iniş vanası 1",
-"b": "dra1a.2",
-"bUç": "2 (yük -)",
+"renk": "siyah",
+"a": "pompa.vana2",
+"aUç": "iniş vanası 2",
+"b": "dra1a.1",
+"bUç": "1 (yük +)",
 "mm2": 1,
 "aralık": [
 "",
@@ -2958,13 +2952,13 @@
 ]
 }
 ],
-"grup": "48 V güç",
-"uyum": "Denetlendi: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: Vana rölesi.",
+"grup": "Eksi hatlar",
+"uyum": "Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: Vana rölesi.",
 "not": "Vana iki ucundaki ters diyotla korunur."
 },
 {
 "ad": "Pompa rölesi",
-"tür": "48",
+"tür": "0",
 "çap": 2.4,
 "a": "pompa",
 "aAd": "Hidrolik ünite",
@@ -2972,11 +2966,11 @@
 "bAd": "Pompa rölesi",
 "damar": [
 {
-"renk": "kırmızı",
-"a": "pompa.röle bobini",
-"aUç": "motor rölesi bobini 1",
-"b": "dra1b.2",
-"bUç": "2 (yük -)",
+"renk": "siyah",
+"a": "pompa.röle bobini 2",
+"aUç": "motor rölesi bobini 2",
+"b": "dra1b.1",
+"bUç": "1 (yük +)",
 "mm2": 1,
 "aralık": [
 "",
@@ -2984,27 +2978,28 @@
 ]
 }
 ],
-"grup": "48 V güç",
-"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: hattın gerilimi iki cihaza uygun. Klemensin tel aralığı belgede yok: Pompa rölesi.",
+"grup": "Eksi hatlar",
+"uyum": "Üretici onayı bekliyor. Bilinen kadarıyla: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: Pompa rölesi.",
 "soru": 1,
 "not": "Bobin voltajı belgede yok, Bucher'e sorulacak. Bobinin iki ucunda ters diyot var."
 },
 {
-"ad": "Vana eksisi",
+"ad": "Vana ve pompa rölesi eksisi",
 "tür": "0",
 "çap": 2.4,
-"a": "pompa",
-"aAd": "Hidrolik ünite",
+"a": "dra1a",
+"aAd": "Vana rölesi",
 "b": "pompa",
 "bAd": "Hidrolik ünite",
 "damar": [
 {
 "renk": "siyah",
-"a": "pompa.vana2",
-"aUç": "iniş vanası 2",
+"a": "dra1a.2",
+"aUç": "2 (yük -)",
 "b": "pompa.-2",
 "bUç": "motor -, ikinci pabuç",
 "mm2": 1,
+"iki": 1,
 "aralık": [
 "",
 ""
@@ -3012,32 +3007,7 @@
 }
 ],
 "grup": "Eksi hatlar",
-"uyum": "Denetlendi: doğru eksiye gidiyor."
-},
-{
-"ad": "Pompa rölesi eksisi",
-"tür": "0",
-"çap": 2.4,
-"a": "pompa",
-"aAd": "Hidrolik ünite",
-"b": "pompa",
-"bAd": "Hidrolik ünite",
-"damar": [
-{
-"renk": "siyah",
-"a": "pompa.röle bobini 2",
-"aUç": "motor rölesi bobini 2",
-"b": "pompa.-3",
-"bUç": "motor -, üçüncü pabuç",
-"mm2": 1,
-"aralık": [
-"",
-""
-]
-}
-],
-"grup": "Eksi hatlar",
-"uyum": "Denetlendi: doğru eksiye gidiyor."
+"uyum": "Denetlendi: doğru eksiye gidiyor. Klemensin tel aralığı belgede yok: Vana rölesi."
 },
 {
 "ad": "Ön sol tarayıcı, besleme damarı",
@@ -3189,7 +3159,7 @@
 ],
 "grup": "24 V ve 5 V",
 "uyum": "Denetlendi: tel kalınlığı klemense uyuyor, gerilim iki uçta uygun.",
-"not": "\"Yön açısı\" kablosunun damarı, kılıfın ucunda ayrılır."
+"not": "\"Yön açısı\" kablosunun damarı, kılıfın ucunda ayrılır. Kırmızı damarın X8 ucuna 1 A hat sigortası girer."
 },
 {
 "ad": "Ağ anahtarı beslemesi, siyah damar",
@@ -4447,6 +4417,11 @@
 ],
 "köprüler": [
 {
+"a": "Bilgisayar, CAN0 yuvası, GND",
+"b": "Bilgisayar, CAN1 yuvası, GND",
+"mm2": 0.25
+},
+{
 "a": "Güvenlik ana modülü, A1 (24 V)",
 "b": "Güvenlik modülü 1, A1 (24 V)",
 "mm2": 0.5
@@ -4537,9 +4512,19 @@
 "mm2": 0.5
 },
 {
-"a": "Vana rölesi, 1 (yük +)",
-"b": "Pompa rölesi, 1 (yük +)",
-"mm2": 1.5
+"a": "Vana rölesi, 2 (yük -)",
+"b": "Pompa rölesi, 2 (yük -)",
+"mm2": 1
+},
+{
+"a": "Hidrolik ünite, ek klemens D, 2. delik",
+"b": "Hidrolik ünite, iniş vanası 1",
+"mm2": 1
+},
+{
+"a": "Hidrolik ünite, ek klemens D, 3. delik",
+"b": "Hidrolik ünite, motor rölesi bobini 1",
+"mm2": 1
 },
 {
 "a": "Vana rölesi, 4 (kontrol -)",

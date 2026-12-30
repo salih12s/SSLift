@@ -22,10 +22,10 @@ aux = aux24 / 0.91 / 48
 drive = (H["kütle"]["yüklü kg"] * (s.ACC + s.G * (s.CRR + s.RAMP))) * s.SPEED / 0.75 / 48
 pump = H["kaldırma"]["güç W"] / 48
 CHARGE = 25
-LINES = {"ana hat": (max(drive + 5.7, pump) + aux, 63, 16), "yürüme": (drive, 50, 8.4), "pompa": (pump, 30, 6), "yön": (5.7, 10, 2.5), "24 V çevirici": (aux, 10, 2.5), "şarj": (CHARGE, 63, 10)}
+LINES = {"ana hat": (max(drive + 5.7, pump) + aux, 63, 16), "yürüme": (drive, 50, 8.4), "pompa": (pump, 30, 6), "yön": (5.7, 10, 2.5), "24 V çevirici": (aux, 10, 2.5), "şarj": (CHARGE, 63, 16)}
 for k, (a, f, w) in LINES.items():
     assert a < f and a < AMP[w], (k, a, f, AMP[w])
-    assert f <= AMP[w] or k == "şarj", (k, f, AMP[w])  # the charge line is watched by the charger itself, see the open points
+    assert f <= AMP[w], (k, f, AMP[w])
 # what each device may be fed with, volt: (lowest, highest), fed from the battery or from 24 V
 FEED = [("Yürüme sürücüsü FD144S", 24, 70, 48), ("Yön sürücüsü FD124S", 24, 70, 48), ("24 V çevirici DDR-240C-24", 33.6, 67.2, 48), ("Akü şalteri ED125, B seçenekli", 0, 96, 48), ("K1, K2: C310S", 0, 60, 48), ("K3, K4: ALEV100", 12, 900, 48), ("Yarı iletken röle DRA1", 1, 100, 48),
         ("Bilgisayar J4012", 19, 54, 24), ("Yönlendirici RUTX10", 9, 50, 24), ("Ağ anahtarı TSW100", 7, 57, 24), ("Tarayıcı nanoScan3", 16.8, 30, 24), ("Güvenlik Flexi Soft", 16.8, 30, 24), ("Modüller ioLogik", 12, 36, 24), ("5 V çevirici DDR-15G-5", 9, 36, 24), ("Yön açısı AHM36", 10, 30, 24), ("Hız tekeri DBV50", 7, 30, 24), ("Basınç A-10", 8, 30, 24)]
@@ -42,7 +42,6 @@ FOUND = [
     "Ağ anahtarının fişleri önündeki modüllere dayanıyordu, modül sırası 28 mm geriye alındı.",
     "Arka kameranın fişi sesli uyarıya bakıyordu, dirsekli USB-C fiş seçildi.",
     "Hız modülünün kodlayıcı fişi motor kablolarının önünü kapatıyordu, yandan çıkışlı fiş seçildi.",
-    "Ana sigorta artı baranın tam üstünde, aradaki bağlantı kablo yerine bakır lama oldu.",
     "Tel tel bakınca güvenlik röle devresinde artı ile eksinin birleştiği görüldü. Devre yeniden kuruldu.",
     "Tahrik frenini yalnız yürüme sürücüsü açıp kapatıyordu. Fren akımı artık emniyet rölesinden de geçiyor, sürücü bozulsa da fren kapanıyor.",
     "Tahrik kodlayıcısının B hattı hız modülünde yanlış uçlara gidiyordu, ayırıcının kimlik teli de eksikti. İkisi düzeltildi.",
@@ -50,6 +49,9 @@ FOUND = [
     "Fren direncinin ikinci teli unutulmuştu, yürüme sigortasının çıkışına bağlandı.",
     "Moxa modüllerinin uç numaraları el kitabına göre düzeltildi.",
     "Bir uca ikiden çok tel düşen yerler vardı. X8 ve X9 dağıtım klemensleri eklendi, artık klemenslerde bir uçta en çok iki tel var.",
+    "Ana sigorta şalterden sonraydı, akü ile şalter arasındaki kablo korumasız kalıyordu. Sigorta akü kutbunun yanına alındı.",
+    "Şarj hattı artı baraya bağlıydı, K4 yapışırsa şarj cihazı robotu beslemeye devam ederdi. Hat şalterin akü tarafına alındı.",
+    "İniş vanasının artısını da eksisini de tek yarı iletken röle taşıyordu. Artık artısını emniyet rölesi, eksisini yarı iletken röle kesiyor.",
     "Tarayıcının ışık düzleminde hiçbir kablo geçmiyor, kablo yolları buna göre arandı.",
 ]
 STOPS = [
@@ -73,7 +75,7 @@ for g in GROUPS:
 md += ["## Hatlar", "", "| Hat | En yüksek akım A | Sigorta A | Kablo mm² |", "|---|---|---|---|"] + [f"| {k} | {a:.0f} | {f} | {num(w, 1) if w % 1 else w} |" for k, (a, f, w) in LINES.items()]
 low = {k: a * 48 / EMPTY for k, (a, _, _) in LINES.items() if k != "şarj"}  # the same power from an empty battery
 assert all(a < LINES[k][1] and a < AMP[LINES[k][2]] for k, a in low.items()), low
-md += ["", f"Akımlar 48 V içindir. Akü en boş hâline, 40 V'a inerse yürüme {low['yürüme']:.0f} A, ana hat {low['ana hat']:.0f} A olur, yine sigortanın altında ama pay azdır. Robot o noktaya gelmeden şarja gider.", "", "Yürürken kaldırma yapılmaz, bu yüzden ana hatta ikisi toplanmaz. Şarj hattında akımı şarj cihazı sınırlar (25 A), kısa devrede ana sigorta keser. Bu hatta ayrı 32 A sigorta konması açık nokta."]
+md += ["", f"Akımlar 48 V içindir. Akü en boş hâline, 40 V'a inerse yürüme {low['yürüme']:.0f} A, ana hat {low['ana hat']:.0f} A olur, yine sigortanın altında ama pay azdır. Robot o noktaya gelmeden şarja gider.", "", "Yürürken kaldırma yapılmaz, bu yüzden ana hatta ikisi toplanmaz. Şarj hattında akımı şarj cihazı sınırlar (25 A), kısa devrede ana sigorta keser. Kablosu bu yüzden 16 mm²."]
 md += ["", "## 24 V bütçesi", "", "| Tüketen | W |", "|---|---|"] + [f"| {k} | {num(v, 0 if v == int(v) else 1)} |" for k, v in LOAD.items()] + [f"| Toplam | {num(aux24)}, çevirici 240 veriyor |", "", "Değerlerin çoğu tahmin, prototipte ölçülecek."]
 md += ["", "## Gerilim uyumu", "", f"Akü boşken {num(EMPTY)} V, doluyken {num(FULL, 1)} V alındı (16 hücreden hesap, belgede yazmıyor).", "", "| Cihaz | Dayandığı V | Bağlandığı hat |", "|---|---|---|"] + [f"| {n} | {num(a, 1 if a % 1 else 0)}-{num(b, 1 if b % 1 else 0)} | {'akü' if v == 48 else '24 V'}{', aküye bağlansa yanardı' if burn and b >= 48 else ''} |" for n, a, b, v, _, burn in fits]
 md += ["", "## Çizerken bulunan uyumsuzluklar ve çözümü", ""] + [f"- {t}" for t in FOUND]
@@ -120,9 +122,9 @@ def label(x, y, t):
     out.append(f'<text x="{x}" y="{y}" fill="#c3c9d2" font-size="13">{t}</text>')
 SAFE, CUT = "#4d3c06", "#5b1a1a"
 # power, left to right
-wire("150,59 180,59", red, 5); wire("310,59 340,59", red, 5); wire("470,59 520,59", red, 5); wire("495,59 495,309 520,309", red, 5); wire("495,139 520,139", red, 4); wire("495,224 520,224", red, 4)
+wire("150,59 180,59", red, 5); wire("310,59 340,59", red, 5); wire("470,59 520,59", red, 5); wire("495,59 495,309 520,309", red, 5); wire("495,139 520,139", red, 4); wire("150,224 180,224", red, 4)
 wire("690,59 730,59", red, 5); wire("710,59 710,139 730,139", red, 3); wire("900,59 990,59", red, 5); wire("900,139 950,139 950,84 990,84", red, 3)
-wire("690,139 700,139 700,190 990,190", red, 4); wire("690,309 730,309", red, 4); wire("350,224 520,224", red, 4)
+wire("690,139 700,139 700,190 990,190", red, 4); wire("690,309 730,309", red, 4); wire("310,224 325,224 325,59", red, 4)
 # 24 V spreads
 wire("900,309 960,309", yellow, 4); wire("960,280 960,637", yellow, 3)
 for y in (280, 362, 444, 526, 608):
@@ -133,9 +135,9 @@ wire("150,430 200,430 200,455 240,455", blue, 2.5, True); wire("150,512 240,512 
 wire("335,425 335,390 470,390 470,95 600,95 600,88", blue, 2.5, True); wire("430,470 480,470 480,168 560,168", blue, 2.5, True)
 wire("730,430 712,430 712,100 760,100 760,88", green, 2.5, True); wire("712,168 760,168", green, 2.5, True)
 wire("430,440 730,440", blue, 2.5, True); wire("815,458 815,520", blue, 2.5, True); wire("730,550 690,550", blue, 2.5, True); wire("730,632 710,632 710,550", blue, 2.5, True)
-box(20, 30, 130, "Akü", "51,2 V, 105 Ah"); box(180, 30, 130, "Akü şalteri", "kırmızı düğme", CUT); box(340, 30, 130, "Ana sigorta", "63 A, 16 mm²")
-box(520, 30, 170, "K1 ve K2", "yürümeyi keser", CUT); box(520, 110, 170, "Sigorta 30 A, K3", "kaldırmayı keser", CUT); box(520, 195, 170, "K4", "akü şalteri de keser", CUT); box(520, 280, 170, "Sigorta 10 A", "24 V hattı")
-box(180, 195, 170, "Şarj kontakları", "arkada, 25 A"); box(730, 30, 170, "Sigorta, FD144S", "yürüme sürücüsü"); box(730, 110, 170, "Sigorta, FD124S", "yön sürücüsü")
+box(20, 30, 130, "Akü", "51,2 V, 105 Ah"); box(180, 30, 130, "Ana sigorta", "63 A, 16 mm²"); box(340, 30, 130, "Akü şalteri", "kırmızı düğme", CUT)
+box(520, 30, 170, "K1 ve K2", "yürümeyi keser", CUT); box(520, 110, 170, "Sigorta 30 A, K3", "kaldırmayı keser", CUT); box(180, 195, 130, "K4", "şarj ucunu açar", CUT); box(520, 280, 170, "Sigorta 10 A", "24 V hattı")
+box(20, 195, 130, "Şarj kontakları", "arkada, 25 A"); box(730, 30, 170, "Sigorta, FD144S", "yürüme sürücüsü"); box(730, 110, 170, "Sigorta, FD124S", "yön sürücüsü")
 box(990, 30, 230, "HW210 tahrik", "yürüme 1 kW, yön 200 W, fren", h=76); box(990, 161, 230, "Hidrolik ünite", "0,8 kW pompa, 48 V iniş vanası"); box(730, 280, 170, "48/24 V çevirici", "240 W, 8 sigortalı yol")
 box(990, 251, 230, "Fren, ışık, ses", "freni emniyet rölesi keser"); box(990, 333, 230, "Tarayıcılar ve Flexi Soft", "24 V", SAFE); box(990, 415, 230, "Wi-Fi ve ağ", "RUTX10, TSW100"); box(990, 497, 230, "Giriş çıkış modülleri", "ioLogik E1242, E1214"); box(990, 579, 230, "5 V çevirici", "çatal ucu, dönüş ölçer")
 box(20, 401, 130, "3 tarayıcı", "çevreyi görür", SAFE); box(20, 483, 130, "2 acil stop", "ve başlatma", SAFE); box(20, 565, 130, "2 hız ölçümü", "motor ve ayrı teker", SAFE)

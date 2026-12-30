@@ -154,7 +154,7 @@ def job(a):
         if a[2][4] < -0.8 and not drive:
             bad[a[0] + " / zemin"] = round(a[2][4], 1)
         for b in now[i + 1:]:
-            if {a[1], b[1]} == {"Skin"} or a[4] and a[4] == b[4] or not hit(a[2], b[2]):  # inside one device overlaps mean nothing
+            if {a[1], b[1]} == {"Skin"} and bool(a[4]) == bool(b[4]) or a[4] and a[4] == b[4] or not hit(a[2], b[2]):  # inside one device overlaps mean nothing
                 continue
             if (rise or drive or turned) and a[1] == b[1] and a[1] != "Rod":
                 continue
@@ -177,6 +177,7 @@ if __name__ == "__main__":
     jobs = [(r, 0.0, 0.0, k, 4) for r in rises for k in range(4)]
     if not sys.argv[1:]:
         jobs += [(0, d, 0.0, 0, 1) for d in (-5.0, 5.0)] + [(0, 0.0, a, 0, 1) for a in (-110.0, -75.0, -40.0, 40.0, 75.0, 110.0, 180.0)]
+        jobs += [(r, d, a, 0, 1) for r, d, a in ((s.RISE, 0.0, 110.0), (s.RISE, 0.0, -110.0), (s.RISE, 5.0, 0.0), (s.RISE, -5.0, 0.0), (0, 5.0, 110.0), (0, -5.0, -110.0))]  # two movements at once: only the pairs that both move
     jobs = [(*q, "kablo", 0) for q in sorted({j[:3] for j in jobs})] + jobs
     found = {}
     with get_context("spawn").Pool(2, initializer=init) as pool:

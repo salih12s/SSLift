@@ -191,6 +191,9 @@ for rise in (15, s.RISE):
     # balance of the frame about the ram: load, own weight, front wheels up, rear levers pulled down by the body
     mo = s.LOAD * SHOCK * G * s.RAM["x"] + kg(up) * G * (s.RAM["x"] - up["x"]) - nn * (s.RAM["x"] - xf) + nn * (s.RAM["x"] - xr)
     roll = max(roll, abs(mo) / (s.RAIL["z"][1] - s.RAIL["z"][0]) / 2)
+solid_ = HERE / "data/kati-catal.json"
+if solid_.exists():  # a load off the middle does not share evenly between the four rollers, the solid model knows by how much
+    roll = max(roll, *(abs(v[0]) for c_ in json.loads(solid_.read_text())["durumlar"] for v in c_["makara N"].values()))
 out["kızak makarası kN"] = round(roll / 1e3, 1)
 # a load off the middle tilts the frame to the side. Only the two pads at the ends of the rollers hold that
 side = s.LOAD * SHOCK * G * OFF / (s.RAIL["z"][1] - s.RAIL["z"][0])
@@ -266,7 +269,7 @@ if len(solid) == 3 and not hasattr(s, "NO_SOLID"):
     top = {k: max(y["MPa"] for r in v for y in r["yerler"]) for k, v in solid.items() if k != "catal"}
     hole = max(r["delik kenarı MPa"] for r in solid["catal"])
     crest = max(w["tepe MPa"] for r in solid["catal"] for w in r["kaynak"])
-    seams = {kind: max((w["dikiş MPa"] / (SHOCK if r["kalkış mm"] == s.RISE else 1.1), w["yer"], r["kalkış mm"]) for r in solid["catal"] for w in r["kaynak"] if w["tür"] == kind) for kind in ("kaynak", "kesim kenarı")}
+    seams = {kind: max((w["dikiş MPa"] / (SHOCK if r["kalkış mm"] == s.RISE else 1.1), w["yer"], r["kalkış mm"]) for r in solid["catal"] for w in r["kaynak"] if w["tür"] == kind) for kind in ("kaynak", "kesim kenarı", "cep sacı")}
     weld, stub_root = seams["kaynak"], max(r["makara mili kökü MPa"] for r in solid["catal"])
     out["katı model"] = {"kaldırma kolu MPa": top["kol"], "çekme çubuğu MPa": top["cubuk"], "çatal delik kenarı MPa": hole, "çatal ve kızak, en yüksek köşe MPa": crest, "kaynak dikişi (darbesiz) MPa": round(weld[0]), "kaynak yeri": weld[1], "çatal ucu sehimi mm": max(r["en çok sehim mm"] for r in solid["catal"])}
     need("katı model: kol", S700 / top["kol"], 1.2, f"{top['kol']} MPa, yalnız köşede")
@@ -277,6 +280,7 @@ if len(solid) == 3 and not hasattr(s, "NO_SOLID"):
     need("katı model: çatal deliği yorulma", local(510) / (hole / 1.1 * WEAR), 1.1, "S355, işlenmiş")
     need("katı model: makara mili yorulma", local(780) / (stub_root / 1.1 * WEAR), 1.1, f"{stub_root} MPa, S700, işlenmiş")
     need("katı model: kesim kenarı yorulma", fat(125) / seams["kesim kenarı"][0], 1.1, f"{seams['kesim kenarı'][0]:.0f} MPa, yer {seams['kesim kenarı'][1]}, sınıf 125")
+    need("katı model: cep sacı yorulma", local(510) / (seams["cep sacı"][0] * WEAR), 1.1, f"{seams['cep sacı'][0]:.0f} MPa, yer {seams['cep sacı'][1]}, S355, işlenmiş 1 mm sac, yük doğrudan üstüne basarsa")
     need("katı model: kaynak yorulma", fat(90) / weld[0], 1.1, f"{weld[0]:.0f} MPa, yer {weld[1]}, sınıf 90")
 
 # ---- one pallet: 60 m with it, 60 m without

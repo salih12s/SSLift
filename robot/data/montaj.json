@@ -83,12 +83,12 @@
     {
      "ad": "Kızak rayı pimi",
      "adet": 6,
-     "i": 421
+     "i": 420
     },
     {
      "ad": "Cıvata",
      "adet": 12,
-     "i": 415
+     "i": 414
     }
    ],
    "metin": "İki çelik ray ön duvara 12 adet M8 cıvata ve 6 geçme pimle bağlanır. Çatallar bu raylarda kayar.",
@@ -139,7 +139,7 @@
     {
      "ad": "Cıvata",
      "adet": 8,
-     "i": 432
+     "i": 431
     }
    ],
    "metin": "İki döner teker alttan takılır, dörder M8 cıvata.",
@@ -170,22 +170,22 @@
     {
      "ad": "Tahrik ünitesi",
      "adet": 1,
-     "i": 385
+     "i": 384
     },
     {
      "ad": "Yön açısı kodlayıcısı",
      "adet": 1,
-     "i": 399
+     "i": 398
     },
     {
      "ad": "Hız ölçüm tekeri",
      "adet": 1,
-     "i": 404
+     "i": 403
     },
     {
      "ad": "Cıvata",
      "adet": 8,
-     "i": 407
+     "i": 406
     }
    ],
    "metin": "Tahrik ünitesi koluna tezgâhta bağlanır, ikisi birlikte üstten iner.",
@@ -216,7 +216,7 @@
     {
      "ad": "Cıvata",
      "adet": 8,
-     "i": 424
+     "i": 423
     }
    ],
    "metin": "Kolun iki mili ve yayların bastığı kulaklar yandan girer.",
@@ -253,7 +253,7 @@
     {
      "ad": "Cıvata",
      "adet": 8,
-     "i": 426
+     "i": 425
     }
    ],
    "metin": "Yaylar ve küçük silindirler tahrik tekerini yere bastırır.",
@@ -280,17 +280,17 @@
     {
      "ad": "Yükseklik sensörü",
      "adet": 1,
-     "i": 376
+     "i": 375
     },
     {
      "ad": "Hortum kopma vanası",
      "adet": 1,
-     "i": 608
+     "i": 609
     },
     {
      "ad": "Cıvata",
      "adet": 3,
-     "i": 599
+     "i": 598
     }
    ],
    "metin": "Silindir üstten yuvasına oturur. İçinde hortum kopma vanası var. Yanına kaldırma yüksekliğini telle ölçen sensör bağlanır.",
@@ -376,22 +376,22 @@
     {
      "ad": "Palet kamerası",
      "adet": 1,
-     "i": 335
+     "i": 334
     },
     {
      "ad": "Sol çatal ucu",
      "adet": 1,
-     "i": 368
+     "i": 367
     },
     {
      "ad": "Sağ çatal ucu",
      "adet": 1,
-     "i": 375
+     "i": 374
     },
     {
      "ad": "Cıvata",
      "adet": 5,
-     "i": 406
+     "i": 405
     }
    ],
    "metin": "Önce arka makaralar şasideki yuvalarına konur. Sonra çatallı kızak rayların üstünden iner ve silindirin miline bağlanır. Robot sehpanın üstündedir.",
@@ -495,7 +495,7 @@
     {
      "ad": "Cıvata",
      "adet": 8,
-     "i": 453
+     "i": 452
     }
    ],
    "metin": "Kollar ve ikişer yük tekeri tezgâhta birleşir, alttan yerine kalkar ve çubukları iki yandan kavrar.",
@@ -536,7 +536,7 @@
     {
      "ad": "Cıvata",
      "adet": 22,
-     "i": 442
+     "i": 441
     }
    ],
    "metin": "Çatal vinçle en üste kaldırılır, böylece miller açıkta kalır. Büyük miller yandan, küçük pimler içeriden sürülür. Her birini ayrı bir vida tutar.",
@@ -578,7 +578,7 @@
     {
      "ad": "Cıvata",
      "adet": 4,
-     "i": 534
+     "i": 533
     }
    ],
    "metin": "Büyük motor sürücüsü ve sigortası önce girer, üstlerine köprü gelecek.",
@@ -622,12 +622,12 @@
     {
      "ad": "Arka kontaktör rafı",
      "adet": 1,
-     "i": 297
+     "i": 296
     },
     {
      "ad": "Cıvata",
      "adet": 24,
-     "i": 526
+     "i": 525
     }
    ],
    "metin": "Cihazların oturacağı ince sac raflar ve klemens rayları vidalanır.",
@@ -648,37 +648,37 @@
     {
      "ad": "Hidrolik ünite",
      "adet": 1,
-     "i": 304
+     "i": 303
     },
     {
      "ad": "Pompa ayağı",
      "adet": 1,
-     "i": 316
+     "i": 315
     },
     {
      "ad": "Basınç sensörü",
      "adet": 1,
-     "i": 319
+     "i": 318
     },
     {
      "ad": "Yağ borusu",
      "adet": 1,
-     "i": 605
+     "i": 606
     },
     {
      "ad": "Yağ hortumu",
      "adet": 1,
-     "i": 606
+     "i": 607
     },
     {
      "ad": "Hortum rakoru",
      "adet": 1,
-     "i": 607
+     "i": 608
     },
     {
      "ad": "Cıvata",
      "adet": 3,
-     "i": 579
+     "i": 578
     }
    ],
    "metin": "Pompa, yağ deposu ve vana tek parça gelir. Boru ve hortum silindire bağlanır, yağ doldurulur.",
@@ -717,7 +717,7 @@
     {
      "ad": "Cıvata",
      "adet": 2,
-     "i": 436
+     "i": 435
     }
    ],
    "metin": "50 kg'lık akü vinçle üstten iner, iki tutucu sağdaki yuvaya geçer, solda birer cıvatayla sıkılır.",
@@ -757,7 +757,7 @@
     {
      "ad": "Cıvata",
      "adet": 12,
-     "i": 508
+     "i": 507
     }
    ],
    "metin": "İki güvenlik tarayıcısı braketleriyle ön köşelere takılır.",
@@ -796,7 +796,7 @@
     {
      "ad": "Cıvata",
      "adet": 6,
-     "i": 530
+     "i": 529
     }
    ],
    "metin": "Sağ tarafa bilgisayar, yön sürücüsü ve kodlayıcı ayırıcı yerleşir.",
@@ -870,7 +870,7 @@
     {
      "ad": "Cıvata",
      "adet": 1,
-     "i": 546
+     "i": 545
     }
    ],
    "metin": "Sol tarafa ağ anahtarı, kablosuz yönlendirici ve raya dizili modüller gelir.",
@@ -967,7 +967,7 @@
     {
      "ad": "Cıvata",
      "adet": 2,
-     "i": 557
+     "i": 556
     }
    ],
    "metin": "Sigortalar ve baralar yerleşir. Akü en son bağlanır.",
@@ -984,37 +984,37 @@
     {
      "ad": "Kontaktör rafı",
      "adet": 1,
-     "i": 283
+     "i": 282
     },
     {
      "ad": "K1 kontaktörü",
      "adet": 1,
-     "i": 286
+     "i": 285
     },
     {
      "ad": "K2 kontaktörü",
      "adet": 1,
-     "i": 292
+     "i": 291
     },
     {
      "ad": "K3 kontaktörü",
      "adet": 1,
-     "i": 298
+     "i": 297
     },
     {
      "ad": "K4 kontaktörü",
      "adet": 1,
-     "i": 301
+     "i": 300
     },
     {
      "ad": "Fren direnci",
      "adet": 1,
-     "i": 321
+     "i": 320
     },
     {
      "ad": "Cıvata",
      "adet": 14,
-     "i": 565
+     "i": 564
     }
    ],
    "metin": "K1 ve K2 yürümeyi, K3 pompayı, K4 şarj ucunu açıp kapatır.",
@@ -1053,47 +1053,47 @@
     {
      "ad": "Şalter braketi",
      "adet": 1,
-     "i": 274
+     "i": 273
     },
     {
      "ad": "Akü şalteri",
      "adet": 1,
-     "i": 275
+     "i": 274
     },
     {
      "ad": "Dönüş ölçer",
      "adet": 1,
-     "i": 322
+     "i": 321
     },
     {
      "ad": "Şarj braketi",
      "adet": 1,
-     "i": 324
+     "i": 323
     },
     {
      "ad": "Şarj kontakları",
      "adet": 1,
-     "i": 325
+     "i": 324
     },
     {
      "ad": "Arka kamera",
      "adet": 1,
-     "i": 329
+     "i": 328
     },
     {
      "ad": "Kamera braketi",
      "adet": 1,
-     "i": 341
+     "i": 340
     },
     {
      "ad": "Üst kapak fişi",
      "adet": 1,
-     "i": 342
+     "i": 341
     },
     {
      "ad": "Cıvata",
      "adet": 25,
-     "i": 520
+     "i": 519
     }
    ],
    "metin": "Arka tarayıcı, akü şalteri, dönüş ölçer, şarj kontakları ve arka kamera takılır.",
@@ -1114,7 +1114,7 @@
     {
      "ad": "Kablo",
      "adet": 109,
-     "i": 925
+     "i": 927
     }
    ],
    "metin": "Her kablo önceden kesilip fişlenmiş gelir, iki ucu etiketlidir. Döşendikten sonra bağla sabitlenir.",
@@ -1151,7 +1151,7 @@
     {
      "ad": "Cıvata",
      "adet": 4,
-     "i": 438
+     "i": 437
     }
    ],
    "metin": "Plastik köşeler yanlardan takılır.",
@@ -1188,7 +1188,7 @@
     {
      "ad": "Cıvata",
      "adet": 5,
-     "i": 503
+     "i": 502
     }
    ],
    "metin": "Alt kapak arkadan sürülür.",
@@ -1243,37 +1243,37 @@
     {
      "ad": "Üst kapak fişi",
      "adet": 1,
-     "i": 343
+     "i": 342
     },
     {
      "ad": "Sol acil stop",
      "adet": 1,
-     "i": 344
+     "i": 343
     },
     {
      "ad": "Sağ acil stop",
      "adet": 1,
-     "i": 350
+     "i": 349
     },
     {
      "ad": "Sesli uyarı",
      "adet": 1,
-     "i": 358
+     "i": 357
     },
     {
      "ad": "Başlatma düğmesi",
      "adet": 1,
-     "i": 361
+     "i": 360
     },
     {
      "ad": "Kapağın kabloları",
      "adet": 5,
-     "i": 1308
+     "i": 1312
     },
     {
      "ad": "Cıvata",
      "adet": 6,
-     "i": 497
+     "i": 496
     }
    ],
    "metin": "Üst kapak üstten iner. Arkası aralıkken tek fişi elle takılır, sonra 6 cıvata sıkılır.",
