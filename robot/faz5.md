@@ -1,5 +1,7 @@
 # SSLift: simülasyon ve katı model sonuçları
 
+> **31.12.2026:** Bağımsız bir inceleme, simülasyondaki tahrik kolunun çizimdekinden basit olduğunu gösterdi. Çizimdeki kolla teker bazı durumlarda kayıyor. Kolu yeniden tasarlıyoruz, bu yüzden eski palet taşıma sayılarını kaldırdık. Yeni denemeler bitince sonuçları yazacağız.
+
 28.12.2026. Buradaki her şey hesap ya da simülasyondur. Robot üretilmedi, hiçbir parça denenmedi.
 
 ## Simülasyon ne yapıyor?
@@ -12,14 +14,6 @@ Her işte rastgele seçilenler: paletin yeri ve ölçü sapması, yük (100 ile 
 
 | Deneme | Sonuç |
 |---|---|
-| Rastgele iş | 100 / 100 başarılı |
-| Zor iş: hatası iki kat kamera, 2,5 kat gürültü, sürtünme 0,35 ile 0,5, iki kat eğim | 40 / 40 başarılı |
-| Paletin altına girerken palete ya da komşuya değme | 140 işte hiç yok |
-| Çatalla palet arasında kalan en az yan boşluk | 20,8 mm, zor işte 13,7 mm |
-| Bırakma yerinin hatası | ortalama 11 mm, en çok 29 mm; zor işte en çok 39 mm |
-| Bir işin süresi | ortalama 67 s |
-| Yanlış sipariş: palet yok, palet 90° dönük, yerinde koli var, palet 0,9 m yanda | 24 / 24 işte hiçbir şeye değmeden vazgeçti |
-| İnsan yolda duruyor ya da yandan giriyor | 72 denemede hiç değmedi, en az boşluk 354 mm |
 | İnsan 1,6 m/s ile durmadan robota yürüyor | 36 denemenin 33'ünde değme oldu, robotun hızı en çok 0,18 m/s (30.12.2026'da düzeltildi: 36'nın hepsi, en çok 0,5 m/s, bkz. faz6.md) |
 
 Başarılı sayılması için: palet hedefe her yönde 50 mm'den yakın, çatalda 20 mm'den az kaymış, komşuya değmemiş olmalı.

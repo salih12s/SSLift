@@ -2,7 +2,7 @@
 <p align="center"><b>Yerdeki paletin altına girip kaldıran otonom taşıma robotu.</b><br>Saydam Robotics · <a href="README.en.md">English</a></p>
 
 <p align="center"><a href="docs/SSLift-film.mp4"><img src="docs/film.webp" width="860" alt="SSLift fabrikada paletle ilerliyor, bilgisayar çizimi"></a></p>
-<p align="center"><b><a href="docs/SSLift-film.mp4">Fabrika filmini izle</a></b> (85 saniye). Robotun yolu simülasyon kaydıdır, fabrika bilgisayarda çizildi.</p>
+<p align="center"><b><a href="docs/SSLift-film.mp4">Fabrika filmini izle</a></b> (85 saniye). Filmde yazan simülasyon sayıları eski, denemeler yenileniyor. Robotun yolu simülasyon kaydıdır, fabrika bilgisayarda çizildi.</p>
 
 <p align="center"><img src="docs/kosu.webp" width="760" alt="SSLift paleti buluyor, altına giriyor, kaldırıyor, dönüşlü bir yoldan götürüp sarı çerçeveye bırakıyor"></p>
 <p align="center">Simülasyondaki bir koşunun kaydı: 1.320 kg yük, hızlandırılmış.</p>
@@ -25,14 +25,10 @@ Robot tek alçak gövde ve iki yassı çataldan oluşur. Çatallar EPAL paletin 
 
 Her işte paletin yeri, yük, ağırlık merkezi, zemin ve kamera hatası rastgele seçildi. Robot paleti kendi kamerasıyla buldu.
 
+> Bağımsız bir inceleme, simülasyondaki tahrik kolunun çizimdekinden basit olduğunu gösterdi. Çizimdeki kolla teker bazı durumlarda kayıyor. Kolu yeniden tasarlıyoruz, bu yüzden eski palet taşıma sayılarını kaldırdık. Yeni denemeler bitince sonuçları yazacağız.
+
 | Deneme | Sonuç |
 |---|---|
-| Paleti bul, al, götür, bırak | 100 / 100 başarılı |
-| Aynı iş, kötü kamera, kaygan ve daha eğimli zemin | 40 / 40 başarılı |
-| Girerken palete ya da komşu palete değme | hiç yok |
-| Bırakma hatası | ortalama 11 mm, en çok 28 mm (zor işte 37 mm) |
-| Yanlış sipariş (palet yok, dönük, koli var, yanlış yerde) | 24 / 24 işte dokunmadan vazgeçti |
-| Yolda duran ya da yandan giren insan | 72 denemede hiç değmedi |
 | Durmadan robota yürüyen insan | 36 denemenin hepsinde robota değdi, robot o anda en çok 0,5 m/s hızdaydı |
 
 ## İçindekiler gerçek ürünler

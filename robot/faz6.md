@@ -1,5 +1,7 @@
 # SSLift: gerçek parçalar, kablo, cıvata, montaj
 
+> **31.12.2026:** Bağımsız bir inceleme, simülasyondaki tahrik kolunun çizimdekinden basit olduğunu gösterdi. Çizimdeki kolla teker bazı durumlarda kayıyor. Kolu yeniden tasarlıyoruz, bu yüzden eski palet taşıma sayılarını kaldırdık. Yeni denemeler bitince sonuçları yazacağız.
+
 30.12.2026. Buradaki her şey çizim, hesap ya da simülasyondur. Robot üretilmedi, hiçbir parça denenmedi.
 
 ## Ne yapıldı?
@@ -9,7 +11,7 @@
 | Elektronik ve hidrolik | 51 ürün, 69 adet. Ölçü ve soketleri belgelerinden çizildi | `urunler.py`, `cihaz.py`, `data/elektrik.md` |
 | Kablolar | 123 kablo parçası ve boru, toplam 68 m. Yolları bilgisayar buldu, kalınlık ve bükülme hesaba katıldı | `kablo.py`, `yol.py`, `yumusat.py` |
 | Bağlantılar | 114 kablo, 238 damar, 23 köprü teli. Her telin iki ucu, rengi ve kalınlığı yazılı. Program her teli bir kez silip fark ediyor mu diye kendini de dener, 13 güvenlik durumuna ayrıca bakar | `baglanti.py`, `data/kablo-rehberi.md` |
-| Çakışma | 19 konumda yok: kaldırma yükseklikleri, direksiyon açıları, tahrik tekerinin ±5 mm hareketi ve bunların birlikte olduğu durumlar | `cakisma.py` |
+| Çakışma | 31.12.2026: kontrol daha sıkı kurallarla yenileniyor, küçük çakışmalar bulundu. Bakılan 19 konum: kaldırma yükseklikleri, direksiyon açıları, tahrik tekerinin ±5 mm hareketi ve bunların birlikte olduğu durumlar | `cakisma.py` |
 | Cıvata | Yük taşıyan 9 bağlantının hepsi istenen payı geçti | `civata.py`, `data/civata.json` |
 | Montaj | 26 adım. Her parça yerine düz bir yoldan giriyor, 190 cıvatanın hepsine anahtar yetişiyor (6 geçme pim ayrıca) | `montaj.py`, `data/montaj.json` |
 
@@ -57,12 +59,6 @@ Bu değerler orta incelikteki ağdan. Faz 5'te ağ inceltilince değerler %2 ile
 
 | Deneme | Sonuç |
 |---|---|
-| Rastgele iş | 100 / 100 başarılı |
-| Zor iş: kötü kamera, kaygan zemin, iki kat eğim | 40 / 40 başarılı |
-| Girerken palete ya da komşuya değme | 140 işte hiç yok |
-| Bırakma hatası | ortalama 11 mm, en çok 28 mm; zor işte en çok 37 mm |
-| Yanlış sipariş | 24 / 24 işte dokunmadan vazgeçti |
-| İnsan yolda duruyor ya da yandan giriyor | 72 denemede hiç değmedi, en az boşluk 354 mm |
 | İnsan 1,6 m/s ile durmadan robota yürüyor | 36 denemenin hepsinde insan robota değdi. Robotun o andaki hızı gövde öndeyken en çok 0,12, yüklü çatal öndeyken 0,3, boş çatal öndeyken 0,5 m/s |
 
 Simülasyon robotun ağırlığını, tekerlerini ve kaldırma düzenini yeni çizimden alır. Kablo ve cıvata gibi ayrıntılar fizikte ayrı ayrı yoktur.

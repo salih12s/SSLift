@@ -2,7 +2,7 @@
 <p align="center"><b>An autonomous mobile robot that slides under a pallet on the floor and lifts it.</b><br>Saydam Robotics · <a href="README.md">Türkçe</a></p>
 
 <p align="center"><a href="docs/SSLift-film-en.mp4"><img src="docs/film.webp" width="860" alt="SSLift carrying a pallet through a factory, computer rendering"></a></p>
-<p align="center"><b><a href="docs/SSLift-film-en.mp4">Watch the factory film</a></b> (85 seconds). The robot's route is a simulation recording, the factory is a computer rendering.</p>
+<p align="center"><b><a href="docs/SSLift-film-en.mp4">Watch the factory film</a></b> (85 seconds). The simulation figures shown in the film are out of date, the trials are being repeated. The robot's route is a simulation recording, the factory is a computer rendering.</p>
 
 <p align="center"><img src="docs/kosu.webp" width="760" alt="SSLift finds the pallet, slides under it, lifts it, drives a path with a turn and sets it down in the yellow frame"></p>
 <p align="center">Recording of one simulation run: 1,320 kg load, sped up.</p>
@@ -25,14 +25,10 @@ One low body and two flat forks. The forks fit the 100 mm opening of an EPAL pal
 
 Pallet position, load, centre of gravity, floor and camera error are random in every job. The robot finds the pallet with its own camera.
 
+> An independent review showed that the drive arm in the simulation was simpler than the one in the design. With the arm as drawn, the wheel slips in some situations. We are redesigning it and have removed the earlier pallet transport figures. New results will follow after new trials.
+
 | Test | Result |
 |---|---|
-| Find, pick up, carry, set down | 100 of 100 successful |
-| Same job, poor camera, slippery floor with more slope | 40 of 40 successful |
-| Contact with the pallet or its neighbours while entering | none |
-| Placement error | 11 mm on average, 28 mm at most (37 mm in the hard jobs) |
-| Wrong order (no pallet, pallet turned, carton, wrong place) | gave up without contact in 24 of 24 |
-| Person standing in the way or stepping in from the side | no contact in 72 tests |
 | Person who keeps walking into the robot | contact in all 36 tests, robot at 0.5 m/s or less at that moment |
 
 ## Real products inside
